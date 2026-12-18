@@ -11,3 +11,11 @@ paper/*.blg
 cache/
 
 .ruff_cache/
+discovery/training/.venv/
+discovery/paper/*.log
+discovery/paper/*.blg
+discovery/paper/*.aux
+discovery/paper/*.out
+discovery/paper/*.bbl
+discovery/deploy/.venv/
+dist/

@@ -1,0 +1,1519 @@
+{
+  "results": [
+    {
+      "id": "scores Random 0",
+      "value": "73.55",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'73.55' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 1",
+      "value": "67.27",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'67.27' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 2",
+      "value": "44.12",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'44.12' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 3",
+      "value": "61.59",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'61.59' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 4",
+      "value": "56.67",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'56.67' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 5",
+      "value": "37.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'37.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 6",
+      "value": "26.20",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'26.20' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 7",
+      "value": "23.02",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'23.02' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 8",
+      "value": "9.92",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'9.92' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 9",
+      "value": "53.78",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'53.78' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 10",
+      "value": "48.99",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'48.99' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Random 11",
+      "value": "30.39",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'30.39' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 0",
+      "value": "82.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'82.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 1",
+      "value": "79.75",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'79.75' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 2",
+      "value": "60.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'60.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 3",
+      "value": "90.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'90.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 4",
+      "value": "79.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'79.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 5",
+      "value": "63.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'63.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 6",
+      "value": "29.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'29.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 7",
+      "value": "26.93",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'26.93' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 8",
+      "value": "13.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'13.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 9",
+      "value": "67.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'67.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 10",
+      "value": "62.13",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'62.13' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Fixed 11",
+      "value": "45.81",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'45.81' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 0",
+      "value": "85.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'85.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 1",
+      "value": "83.82",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.82' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 2",
+      "value": "70.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 3",
+      "value": "68.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'68.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 4",
+      "value": "67.80",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'67.80' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 5",
+      "value": "53.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'53.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 6",
+      "value": "32.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'32.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 7",
+      "value": "32.05",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'32.05' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 8",
+      "value": "19.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'19.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 9",
+      "value": "62.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'62.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 10",
+      "value": "61.23",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'61.23' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Full 11",
+      "value": "47.62",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'47.62' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 0",
+      "value": "96.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'96.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 1",
+      "value": "76.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'76.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 2",
+      "value": "48.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'48.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 3",
+      "value": "95.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'95.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 4",
+      "value": "71.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'71.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 5",
+      "value": "44.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'44.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 6",
+      "value": "48.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'48.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 7",
+      "value": "30.46",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'30.46' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 8",
+      "value": "9.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'9.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 9",
+      "value": "79.90",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'79.90' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 10",
+      "value": "59.30",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'59.30' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Clean 11",
+      "value": "34.19",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.19' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 0",
+      "value": "96.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'96.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 1",
+      "value": "94.68",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.68' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 2",
+      "value": "90.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'90.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 3",
+      "value": "94.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 4",
+      "value": "90.64",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'90.64' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 5",
+      "value": "83.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 6",
+      "value": "47.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'47.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 7",
+      "value": "42.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'42.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 8",
+      "value": "30.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'30.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 9",
+      "value": "79.48",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'79.48' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 10",
+      "value": "76.01",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'76.01' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Mean 11",
+      "value": "68.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'68.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 0",
+      "value": "95.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'95.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 1",
+      "value": "94.96",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.96' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 2",
+      "value": "92.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 3",
+      "value": "91.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 4",
+      "value": "88.18",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'88.18' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 5",
+      "value": "83.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 6",
+      "value": "44.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'44.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 7",
+      "value": "41.18",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'41.18' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 8",
+      "value": "31.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'31.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 9",
+      "value": "77.52",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'77.52' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 10",
+      "value": "74.77",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'74.77' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Worst 11",
+      "value": "69.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'69.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 0",
+      "value": "96.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'96.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 1",
+      "value": "94.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 2",
+      "value": "91.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 3",
+      "value": "93.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'93.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 4",
+      "value": "90.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'90.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 5",
+      "value": "83.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 6",
+      "value": "46.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'46.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 7",
+      "value": "42.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'42.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 8",
+      "value": "31.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'31.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 9",
+      "value": "78.76",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'78.76' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 10",
+      "value": "75.81",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'75.81' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Product 11",
+      "value": "68.81",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'68.81' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 0",
+      "value": "84.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 1",
+      "value": "83.46",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.46' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 2",
+      "value": "82.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'82.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 3",
+      "value": "76.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'76.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 4",
+      "value": "75.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'75.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 5",
+      "value": "74.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'74.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 6",
+      "value": "33.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'33.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 7",
+      "value": "31.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'31.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 8",
+      "value": "28.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'28.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 9",
+      "value": "64.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'64.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 10",
+      "value": "63.49",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'63.49' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Size 11",
+      "value": "61.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'61.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 0",
+      "value": "91.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 1",
+      "value": "91.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 2",
+      "value": "90.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'90.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 3",
+      "value": "80.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'80.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 4",
+      "value": "80.64",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'80.64' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 5",
+      "value": "80.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'80.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 6",
+      "value": "34.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 7",
+      "value": "33.89",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'33.89' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 8",
+      "value": "30.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'30.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 9",
+      "value": "68.90",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'68.90' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 10",
+      "value": "68.65",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'68.65' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Tree 11",
+      "value": "66.95",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'66.95' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 0",
+      "value": "94.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 1",
+      "value": "93.82",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'93.82' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 2",
+      "value": "92.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 3",
+      "value": "87.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'87.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 4",
+      "value": "85.82",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'85.82' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 5",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 6",
+      "value": "39.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'39.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 7",
+      "value": "38.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'38.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 8",
+      "value": "34.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 9",
+      "value": "73.67",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'73.67' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 10",
+      "value": "72.55",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'72.55' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Shared 11",
+      "value": "70.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 0",
+      "value": "92.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 1",
+      "value": "92.68",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.68' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 2",
+      "value": "91.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 3",
+      "value": "86.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'86.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 4",
+      "value": "85.61",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'85.61' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 5",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 6",
+      "value": "36.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'36.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 7",
+      "value": "36.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'36.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 8",
+      "value": "33.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'33.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 9",
+      "value": "72.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'72.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 10",
+      "value": "71.48",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'71.48' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores reinforce17 11",
+      "value": "69.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'69.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 0",
+      "value": "94.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 1",
+      "value": "94.25",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.25' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 2",
+      "value": "93.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'93.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 3",
+      "value": "87.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'87.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 4",
+      "value": "85.96",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'85.96' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 5",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 6",
+      "value": "39.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'39.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 7",
+      "value": "38.07",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'38.07' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 8",
+      "value": "34.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 9",
+      "value": "73.81",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'73.81' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 10",
+      "value": "72.76",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'72.76' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores hybrid17 11",
+      "value": "70.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 0",
+      "value": "94.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 1",
+      "value": "94.04",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'94.04' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 2",
+      "value": "92.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 3",
+      "value": "87.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'87.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 4",
+      "value": "85.96",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'85.96' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 5",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 6",
+      "value": "39.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'39.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 7",
+      "value": "37.82",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'37.82' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 8",
+      "value": "34.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 9",
+      "value": "73.67",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'73.67' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 10",
+      "value": "72.61",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'72.61' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Release 11",
+      "value": "70.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 0",
+      "value": "91.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 1",
+      "value": "90.89",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'90.89' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 2",
+      "value": "89.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'89.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 3",
+      "value": "86.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'86.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 4",
+      "value": "85.75",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'85.75' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 5",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 6",
+      "value": "26.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'26.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 7",
+      "value": "25.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'25.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 8",
+      "value": "23.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'23.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 9",
+      "value": "68.05",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'68.05' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 10",
+      "value": "67.50",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'67.50' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Transfer 11",
+      "value": "65.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'65.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 0",
+      "value": "99.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'99.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 1",
+      "value": "97.32",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'97.32' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 2",
+      "value": "95.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'95.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 3",
+      "value": "96.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'96.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 4",
+      "value": "88.79",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'88.79' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 5",
+      "value": "84.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 6",
+      "value": "64.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'64.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 7",
+      "value": "48.39",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'48.39' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 8",
+      "value": "39.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'39.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 9",
+      "value": "86.76",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'86.76' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 10",
+      "value": "78.17",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'78.17' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "scores Oracle 11",
+      "value": "73.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'73.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised17 0",
+      "value": "92.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised17 1",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised17 2",
+      "value": "34.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised17 3",
+      "value": "70.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised41 0",
+      "value": "92.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised41 1",
+      "value": "83.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised41 2",
+      "value": "34.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised41 3",
+      "value": "70.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised83 0",
+      "value": "92.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised83 1",
+      "value": "83.86",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.86' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised83 2",
+      "value": "34.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds supervised83 3",
+      "value": "70.19",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.19' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce17 0",
+      "value": "91.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce17 1",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce17 2",
+      "value": "33.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'33.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce17 3",
+      "value": "69.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'69.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce41 0",
+      "value": "91.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce41 1",
+      "value": "84.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce41 2",
+      "value": "33.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'33.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce41 3",
+      "value": "69.57",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'69.57' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce83 0",
+      "value": "91.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'91.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce83 1",
+      "value": "83.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'83.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce83 2",
+      "value": "33.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'33.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds reinforce83 3",
+      "value": "69.48",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'69.48' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid17 0",
+      "value": "93.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'93.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid17 1",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid17 2",
+      "value": "34.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.29' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid17 3",
+      "value": "70.43",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.43' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid41 0",
+      "value": "92.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid41 1",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid41 2",
+      "value": "34.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid41 3",
+      "value": "70.24",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.24' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid83 0",
+      "value": "92.71",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'92.71' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid83 1",
+      "value": "84.00",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'84.00' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid83 2",
+      "value": "34.14",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'34.14' found in discovery/research/numbers.txt"
+    },
+    {
+      "id": "seeds hybrid83 3",
+      "value": "70.29",
+      "source": "discovery/research/numbers.txt",
+      "status": "verified",
+      "detail": "'70.29' found in discovery/research/numbers.txt"
+    }
+  ],
+  "summary": {
+    "verified": 216
+  }
+}

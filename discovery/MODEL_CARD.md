@@ -1,0 +1,11 @@
+# Evidence toolkit router 1.0.0
+
+**Intended use.** Integrate into a controlled English document retrieval pipeline. Given a question and 4–20 distinct candidate documents, return a four-module policy, nominal passage selections and alternatives for removal of each module. Training covered pools of 10 and 20. Other sizes are supported by the interface but have not been benchmarked. This model neither searches the web nor generates a final answer.
+
+**Artifacts.** [Manifest](runtime/manifest.json) records the selected checkpoint and SHA-256 hashes for the 28-input Deep Sets head, MiniLM ONNX encoder and tokenizer. All parameters are local. Head weights are numeric NumPy arrays loaded without pickle. Production inference uses NumPy and ONNX Runtime. No PyTorch or hosted model is required.
+
+**Selection.** Pooled hybrid seed 41, epoch 16, initialized from evidence supervision then fine-tuned by a leave-one-out REINFORCE objective. Joint validation success was 70.33%. Test joint success was 70.24% overall, 92.71% on HotpotQA, 84.00% on 2Wiki and 34.00% on MuSiQue. Pure reinforcement learning was weaker. Training was performed on an RTX 3090. The matching supervised reference reached the same overall joint score.
+
+**Recommended checks.** Monitor clean and joint success separately on labeled traffic, as well as context length, empty or short intersections, frequency of each tool, latency and error rates. Review routes with insufficient_common_evidence. When one passage suffices, several disjoint support sets are valid, or more than four passages are needed, the support prior is unsuitable. The encoder truncates at 80 tokens while lexical features use the full input. Test on your own data and budget before changing the default objective weight.
+
+**Serving.** The caller supplies text, never executable code. The service does not invoke external tools. All module scores are computed locally and outages disable votes. Gateway authentication, TLS, request-size limits, per-client quotas, logging policy, operational alerting and failover are deployment responsibilities. The model does not compensate for a shared encoder outage. A warm single-request benchmark with six short documents cannot predict production throughput.

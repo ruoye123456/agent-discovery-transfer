@@ -1,3 +1,11 @@
+# Agent discovery under tool failures
+
+**[New paper PDF](discovery/paper/main.pdf)** · **[Download the CPU model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz)** · [Code and reproduction](discovery/README.md) · [Test results](discovery/results/scores.csv)
+
+The new study trains and evaluates a router for eight executable retrieval modules. It compares supervised learning, REINFORCE and hybrid training on 6,300 questions. The release contains the trained head, local ONNX encoder, tokenizer and a self-contained HTTP service. It works on a supplied passage pool. The earlier AgentSelect research is retained below.
+
+---
+
 # When Agent History Misleads
 ### Estimating Reuse Bias in Toolkit Discovery
 

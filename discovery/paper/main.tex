@@ -1,0 +1,176 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}
+\fi
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=MidnightBlue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\title{Which Tools Can an Agent Afford to Lose?\\Routing Multi-Hop Retrieval through Shared Evidence}
+\author{ruoye123456\\Independent course project\\
+{\small\url{https://github.com/ruoye123456/agent-discovery-transfer}}}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+A research assistant finds the designer of a building in one passage and the designer's birthplace in another. A search module then goes offline. The assistant may still return four relevant-looking passages, yet lose the only one linking the building to its designer. A directory that promises a backup path must ask whether the \emph{same required evidence} survives each failure.
+
+This is a configuration selection problem. The directory has several retrieval modules, each proposing passages based on the question and the documents selected so far. It must choose four modules before learning which one may disappear. Losing a module can change the first retrieved passage and hence the ranking of later passages. We run the policy again from the beginning for each removal.
+
+The key distinction is between the lowest success probability across outages and the probability of succeeding in every outage. These objectives need not rank configurations in the same order. A single unknown support set is shared by all executions of one question. For complete evidence retrieval, success under every intervention has an exact representation as coverage by the intersection of their outputs.
+
+We make three contributions. First, we define a test of toolkit discovery with paired execution outcomes under a fixed failure budget. Second, we derive a selection rule that uses the shared evidence set, including a tractable model for uncertainty over supporting documents. Third, we compare evidence supervision and policy gradient training under identical interventions. We include a CPU service that returns both a toolkit and its per-removal retrieval paths. The scope is a directory of local retrieval policies with inspectable inputs. We do not evaluate arbitrary remote services or claim that finding the evidence guarantees a correct final answer.
+
+\section{Related work}
+AgentSelect~\cite{agent} represents agents through capability profiles and historical interactions. Recovering a recorded profile cannot by itself reveal what would happen if a component disappeared. ToolRobustBench~\cite{robust} studies perturbations at multiple stages of tool use, and ToolChoiceConfusion~\cite{tool} investigates filtering the tools exposed to an agent. We fix an explicit local policy so that every deletion can be executed and checked against the same evidence annotation.
+
+Multi-hop datasets~\cite{hot,wiki,music} make retrieval of complementary passages measurable. Recent work also learns to score passage sets jointly~\cite{set}. Our decision variable is the module set. A single decision induces multiple passage sets through the policy. We compare ways of combining them while holding the underlying passage scorer fixed.
+
+\section{A shared target under intervention}
+\label{sec:shared}
+Let $q$ be a request, $D$ a candidate pool, $G\subseteq D$ its unobserved required evidence, and $A$ a toolkit. The deterministic retriever returns a set $R(q,B)$ of four passages when the available modules are $B$. The intervention family is
+\begin{equation}
+ \mathcal{F}(A)=\{A\}\cup\{A\setminus\{t\}:t\in A\}.
+\end{equation}
+All five runs start with empty retrieval state. Define $Y_B=\mathbf{1}[G\subseteq R(q,B)]$ and the common evidence $C_A=\bigcap_{B\in\mathcal F(A)} R(q,B)$.
+
+\paragraph{Proposition 1 (shared evidence).}
+For any fixed request, pool and support annotation,
+\begin{equation}
+ J_A=\min_{B\in\mathcal F(A)}Y_B
+     =\mathbf{1}[G\subseteq C_A].
+ \label{eq:core}
+\end{equation}
+Indeed, every required document must belong to every output. Exchanging the order of these two universal quantifiers gives the result. The argument allows arbitrary interactions between tools and does not assume that adding tools helps. For a distribution over $G$ conditional on the observed inputs, the Bayes decision maximizes $\Pr(G\subseteq C_A\mid q,D)$. If $C_A\subseteq C_{A'}$, then $A'$ weakly dominates $A$ for this objective, independently of the distribution. An intersection smaller than the minimum support size cannot succeed.
+
+\paragraph{Why a minimum of probabilities can fail.}
+Suppose $G$ has three possible values $\{x,a\}$, $\{x,b\}$ and $\{x,c\}$ with probabilities 0.4, 0.35 and 0.25. A first toolkit alternates between outputs containing $\{x,a,b\}$ and $\{x,b,c\}$, with irrelevant padding. Its worst individual probability is 0.60, but joint success is only 0.35. A second toolkit always covers $\{x,a\}$ and neither other alternative. Its minimum and joint probabilities are both 0.40. Choosing by the minimum favors the first toolkit, even though the second has higher joint success. Multiplying marginal success probabilities likewise ignores the shared target.
+
+\paragraph{A tractable evidence distribution.}
+A network predicts a real logit $l_i$ for each passage. Set $w_i=\exp(l_i)$ and define
+\begin{equation}
+ Z(S)=\sum_{k=2}^{4}\ \sum_{\substack{U\subseteq S\\ |U|=k}}
+                 \prod_{i\in U}w_i.
+\end{equation}
+Independent Bernoulli membership with logits $l_i$, conditioned on $2\leq |G|\leq4$, assigns probability $\prod_{i\in G}w_i/Z(D)$ to a valid support set. Thus the predicted joint probability is $Z(C_A)/Z(D)$. The denominator is identical across actions. Only eleven nonempty products of order two through four are needed for a four-document output, including zero terms for missing entries. The model assumes a cardinality range shared across tasks and never receives the true cardinality. The identity in Eq.~\ref{eq:core} is exact even if the distribution is misspecified.
+
+\paragraph{Routing algorithm.}
+For eight modules and four active slots there are 70 candidate toolkits. Their nominal and removal runs require only $\binom84+\binom83=126$ distinct masks instead of 350 separate runs. At each step we group masks with identical previously selected sets, compute module rankings once per distinct state, then apply each mask's own votes. We encode outputs as bitsets and intersect five bitsets per action. The service chooses the largest $Z(C_A)$, breaking ties by nominal mass and then catalog order. The number of masks is still combinatorial in the panel size. Replaying all masks is practical here because modules are local, all scores are accessible and the expensive passage encoder runs once per request.
+
+\section{Policies and optimization}
+\paragraph{Retrieval environment.}
+Each policy selects four distinct passages in sequence. A module gives three, two and one vote to its highest three remaining passages with positive scores. It may abstain. The largest vote total wins. Input documents are ordered by a hash of question, title and body, independent of support annotation. Ties favor earlier positions. A tool outage sets that module's votes to zero throughout the run. It does not remove information from the pool.
+
+Four static modules use BM25, query overlap with title terms, matching adjacent word pairs, and cosine similarity from a frozen sentence encoder~\cite{sentence}. A fifth scores BM25 contributions from query terms still uncovered. Two modules count mentions of a candidate title in selected text and partial matches to title words outside the question. The last adds similarity to selected passages to query similarity. These mechanisms can reinforce a relevant bridge or amplify an early distraction. All eight depend on the same pool. The experiment removes a voting module and assumes the underlying text, embeddings and router remain available.
+
+\paragraph{Evidence network.}
+We concatenate 28 features for each passage. They include the four static scores and their normalized versions, 15 summaries of five directed text and similarity relations, log length, query coverage, a title match indicator, question length and pool size. For each relation we use the incoming maximum, mean and maximum weighted by source relevance. We standardize using fitting data only. A shared ReLU layer maps 28 inputs to 64 dimensions. We concatenate the mean representation over the pool with each local vector, apply a 48-unit ReLU layer and emit one logit, clipped to $[-12,12]$. This construction follows the permutation-equivariant set architecture of Zaheer et al.~\cite{deep}.
+
+\paragraph{Three learning signals.}
+Supervised learning minimizes binary cross-entropy on passage membership. The contextual bandit instead samples toolkits with probability proportional to $Z(C_A)+10^{-9}$ and observes reward $J_A+0.1Y_A$. We draw eight actions with replacement for each request and use REINFORCE~\cite{reinforce,loo} with the mean reward of the other seven as baseline. This baseline is independent of the corresponding draw conditional on the request. Hybrid starts from the selected supervised checkpoint and adds 0.25 times the supervised loss during policy optimization. The bandit sees precomputed rewards for sampled actions. The environment is fully enumerable, so this design tests the learning signal rather than claiming a sampling advantage.
+
+We use AdamW, batches of up to 128 questions per corpus per update, equal corpus loss weights and gradient norm clipping at one. Supervised and pure bandit runs use 36 epochs at 0.002. Hybrid uses 16 further epochs at 0.0004. Every two epochs we evaluate validation joint success, then nominal success to break ties. We use seeds 17, 41 and 83. The released head is selected across all nine runs by these validation metrics alone.
+
+\section{Experiments}
+\paragraph{Data protocol.}
+We sample from the public distractor validation split of HotpotQA~\cite{hot}, the 2WikiMultiHopQA development set~\cite{wiki} and the answerable MuSiQue development set~\cite{music}. We require ten candidate passages for the first two and twenty for MuSiQue. We match supporting titles to distinct candidate titles for the first two corpora and use paragraph support flags for MuSiQue. We keep two to four distinct supports. We deduplicate lowercased question word sequences within and across corpora in the order listed above. We take 2,100 eligible questions per corpus in salted SHA-256 order of source ID. The first 1,100 form the fit set, the next 300 validation and the last 700 test. This is a controlled study on internal splits of public development data. It does not represent official leaderboard performance. Related questions and repeated passages can cross partitions. The model never receives answers, original document positions, question decompositions or dataset identifiers.
+
+\paragraph{Outcome definitions.}
+Clean success requires all supporting documents in the nominal four passages. Deletion success averages the same indicator over the four removal runs. Joint success requires all five runs to succeed on the same question. We report percentages. The pooled test assigns equal weight to the corpora. Paired intervals use 10,000 resamples of questions with replacement within each corpus, holding the trained scorers fixed. These are descriptive intervals for individual contrasts without multiple-testing adjustment.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr}
+\toprule
+&\multicolumn{3}{c}{HotpotQA}&\multicolumn{3}{c}{2WikiMultiHopQA}&\multicolumn{3}{c}{MuSiQue}&\multicolumn{3}{c}{Pooled}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Router & Clean & Del. & Joint & Clean & Del. & Joint & Clean & Del. & Joint & Clean & Del. & Joint\\
+\midrule
+\tableinput scores.tex
+\bottomrule
+\end{tabular*}
+\caption{Test success in percent. Del. averages the individual outages. Full uses eight modules and eight deletions. Other policies use four modules. Oracle knows the support annotation and maximizes joint success with clean tie breaking. Transfer excludes the evaluated corpus from training and validation.}
+\label{tab:main}
+\end{table*}
+
+\paragraph{Controls.}
+Random averages all 70 four-module choices. Best fixed maximizes joint training success separately per corpus. Full activates all eight modules, so its failure family differs. For the primary matched comparisons we keep the supervised seed-17 head fixed. Clean maximizes nominal support mass with catalog-order ties. Mean, Minimum and Product aggregate the five individual masses. Size maximizes intersection cardinality. Shared uses the intersection mass. We break aggregate ties using nominal mass, then toolkit order. An additional histogram gradient boosting classifier trains on the joint success of every candidate action. It receives module indicators, nominal and aggregate log-transformed masses, common-set size and mass, and summed common logits. It uses 70 rounds and up to 15 leaves. Its in-sample evidence features come from the same fitting partition as the seed-17 supervised head.
+
+\paragraph{Model selection and transfer.}
+For the cross-corpus test we train the three variants at seed 17 on two corpora and choose the best validation checkpoint there. We repeat for each excluded corpus. The main release uses the pooled hybrid model at seed 41, epoch 16, with 70.33\% validation joint success. We used an RTX 3090 for training. The release runs on CPU using a quantized ONNX MiniLM encoder with mean pooling~\cite{sentence}. We truncate each question and each title-plus-passage to 80 tokens for this encoder. Lexical features see the complete text.
+
+\section{Results}
+\paragraph{The value of accounting for a shared target.}
+Table~\ref{tab:main} isolates the decision rule using the same evidence logits. Shared gains 27 requests over Minimum and loses six, for a net 21 out of 2,100. Against Mean the gain is 2.00 points $[1.29,2.71]$, and against Product it is 1.43 points $[0.81,2.10]$. Counting stable passages without scoring their contents reaches only 61.57\%. The largest improvement over Minimum occurs on MuSiQue, with 21 gains and five losses, or 2.29 points $[1.00,3.71]$. In contrast, the 2Wiki difference is one net question. These gains are substantially smaller than a comparison against a fixed toolkit would suggest.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\linewidth]{gap.pdf}
+\caption{Nominal success (open circles) and joint success (filled circles) for the matched supervised head. A short segment indicates that relatively few clean successes are lost to a single removal. Each panel uses its own vertical scale.}
+\label{fig:gap}
+\end{figure*}
+
+\paragraph{The price of stability.}
+For the matched head, Minimum achieves 77.52\% nominal success compared with 73.67\% for Shared. Mean has even higher average deletion success, 76.01\% versus 72.55\%. Shared sacrifices some easy nominal wins in exchange for more requests with no failing removal (Fig.~\ref{fig:gap}). If exactly one outage occurs uniformly at random, the mean is the more natural objective. Joint success is appropriate when any single failure is unacceptable.
+
+\paragraph{Training and domain shift.}
+Table~\ref{tab:seed} shows that reward-only learning trails the supervised head on average. Hybrid has small gains on some seeds. The validation-selected hybrid and the matched supervised head each solve thirteen joint cases missed by the other. Their net difference is zero, with a paired interval of $[-0.48,0.48]$ points. We find no persuasive evidence that reinforcement learning is necessary. Cross-corpus joint success reaches 65.71\%. MuSiQue drops from 34.00\% to 23.86\% when its examples are excluded. It alone has twenty candidates and includes three-document targets. The experiment does not isolate which difference matters.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Training & Seed & Hotpot & 2Wiki & MuSiQue & All\\
+\midrule
+\tableinput seeds.tex
+\bottomrule
+\end{tabular}
+\caption{Joint success across independently initialized training runs. Each hybrid run continues its corresponding supervised checkpoint.}
+\label{tab:seed}
+\end{table}
+
+\paragraph{Execution audit.}
+For 6,300 requests we store all 255 nonempty masks, yielding 1,606,500 four-step paths through shared computation. For the released toolkit choices, 4,486 of 8,400 single deletions change the ordered test path. A deletion turns success into failure in 125 cases and rescues a failed clean run in 36 cases. These counts are conditional on the selected toolkit. They do not describe an intrinsic causal value for a module across all possible partners. A separate scalar voting loop reproduced 630 sampled paths, and 126 end-to-end CPU replays matched the stored toolkit and joint indicator.
+
+\input{cases}
+\section{Deployment and limitations}
+\paragraph{An adjustable objective.}
+The service offers a weight $\rho$ for the utility
+\begin{equation}
+ (1-\rho)Z(R(q,A))+\rho Z(C_A).
+\end{equation}
+At $\rho=0$ we break nominal ties by shared mass. With the released head, this tie rule gives 59.00\% joint success, illustrating the sensitivity of the nominal-only control to arbitrary ties. At $\rho=0.5$, nominal and joint success are 80.33\% and 68.71\%. The default $\rho=1$ yields 73.67\% and 70.24\%. The sweep in Fig.~\ref{fig:curve} is descriptive. No weight was fit to test performance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tradeoff.pdf}
+\caption{Post-training utility sweep for the released head. Larger joint weights can preserve more evidence under removal while sacrificing nominal success.}
+\label{fig:curve}
+\end{figure}
+
+\paragraph{What if the directory can return any passage?}
+Selecting the four highest individual logits directly achieves 80.86\% nominal success. This bypasses the module policy entirely. Where the directory can serve arbitrary documents and its own scorer remains available, such a reranker is a strong simpler alternative. Our motivation is a constrained directory that must name an executable toolkit, with auditable paths for the permitted interventions.
+
+\input{runtime}
+\paragraph{Scope and failure modes.}
+The service assumes a supplied English candidate pool, inspectable local module behavior and an intact encoder. Removal disables voting, without simulating loss of shared infrastructure, latency, permissions or corrupt tool responses. Because the router can inspect all proposed paths, selecting fewer modules does not imply a lower total inference cost. The set identity relies on a single required annotation. If several disjoint evidence sets can answer the question, every run may be sufficient even with an empty intersection. Our labels do not capture that case. No result here establishes robustness of generated answers or unconstrained language model agents.
+
+\section{Conclusion}
+Treating the evidence requirement as shared across interventions gives an exact decision target and a modest, measurable advantage over optimizing the weakest individual run. The benefit depends on how a deployment values uninterrupted coverage relative to nominal quality. The clearest next test is a directory with multiple acceptable support sets and genuine service failures.
+
+\paragraph{Research process.}
+This course project used Codex with the
+\href{https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep}{ARIS}
+workflow for planning, execution, evidence checks and writing. All intervention outcomes are computed against public annotations.
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+\end{document}

@@ -1,0 +1,54 @@
+# Which Tools Can an Agent Afford to Lose?
+
+[English paper](paper/main.pdf) · [Standalone service](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Trained head and CPU encoder](runtime/) · [Test outcomes](results/scores.csv) · [Model card](MODEL_CARD.md)
+
+This study selects four of eight executable local retrieval modules for an English question and a supplied passage pool. A route succeeds jointly when it covers every annotated support on the nominal run and all four one-module removals. If the evidence target is shared, joint success is exactly coverage by the intersection of the five retrieved sets. A learned set model scores those intersections with a truncated subset distribution.
+
+## Quick start
+
+Run these commands from the repository root with uv. No training, API key or dataset download is needed for serving.
+
+```bash
+uv sync --locked
+uv run --locked python discovery/smoke.py
+uv run --locked uvicorn api:app --app-dir discovery --host 127.0.0.1 --port 8000 --limit-concurrency 16
+```
+
+In a second shell run
+
+```bash
+curl -fsS http://127.0.0.1:8000/healthz
+curl -fsS http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' --data-binary @discovery/example.json
+```
+
+The example is fictional. Read [the standalone package instructions](deploy/README.md) for response semantics, limits and gateway controls. The Dockerfile expects the extracted archive as its build context. The uv service has been tested directly. A Docker build has not been validated.
+
+## Reproduction
+
+All commands use paths relative to the repository root. To regenerate the main test tables with saved execution masks and selected actions only, run the following.
+
+```bash
+uv run --locked python discovery/report.py
+uv run --locked python discovery/verify.py
+```
+
+To reproduce from raw data, run the following in a clean clone. Training overwrites model files and evaluation updates the runtime head. Use a CUDA-enabled machine or leave the training code to fall back to CPU. The training environment is separate from serving and uses uv with Python 3.11 and PyTorch 2.15.0. The training lock uses the Tsinghua PyPI mirror. Set CUDA_VISIBLE_DEVICES to an available GPU before training. QA_WORKERS sets the number of CPU processes in data preparation.
+
+```bash
+bash discovery/prepare.sh
+bash discovery/train.sh
+for job in evaluate report tradeoff replay audit smoke; do
+  uv run --locked python "discovery/$job.py"
+done
+tectonic discovery/paper/main.tex
+uv run --locked python discovery/verify.py
+bash discovery/package.sh
+```
+
+Data are fetched from pinned revisions of [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa), [2WikiMultiHopQA](https://huggingface.co/datasets/voidful/2WikiMultihopQA) and [MuSiQue](https://huggingface.co/datasets/dgslibisey/MuSiQue). Refer to upstream terms before reuse. The [encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) is bundled with its [notice](runtime/NOTICE). Raw examples remain outside Git. Each corpus contributes 1,100 fit, 300 validation and 700 test requests, all drawn from public development partitions. These are custom splits. See [split IDs](results/split.csv), [data hashes](research/data.sha256), [plan](research/plan.md) and [findings](research/findings.md).
+
+## Result formats
+
+- Each corpus NPZ stores support bitmasks in gold, returned document masks in states and ordered passages in path. Tool bit positions follow TOOLS in engine.py. State column m corresponds to tool mask m, with zero reserved for the empty set. Path column m-1 corresponds to nonempty mask m. Document bits use hash-sorted positions from run.py. Each row of an actions file identifies a test question and each array indexes the 70 lexicographic combinations in SETS.
+- [Paired intervals](results/paired.csv) stratify by dataset. [Deletion counts](results/deletions.csv) distinguish lost from rescued successes. [Trade-off sweep](results/tradeoff.csv) varies the objective weight on the released head. Release uses a hybrid checkpoint selected on validation data. The mean and minimum controls use the same supervised head as Shared.
+- [Training traces](model/validation.csv) record validation metrics every two epochs. The without-* directories contain transfer runs trained and selected with the named corpus excluded. The reward is computed from actual retrieval and annotation membership. No text generator judges correctness.

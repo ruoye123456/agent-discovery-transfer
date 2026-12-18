@@ -1,0 +1,4 @@
+\paragraph{Serving measurements.}
+We extracted the standalone package into a fresh environment and loaded a 34~KiB routing head alongside a roughly 22~MiB encoder. We timed 60 sequential HTTP requests on loopback after one warmup request. Each used the same six short synthetic passages on a Xeon Silver 4210R host with a single ONNX inference thread. Median latency was 52.3~ms and the nearest-rank 95th percentile was 58.0~ms. This measurement excludes startup and gives no throughput guarantee for long passages or concurrent clients.
+
+The endpoint returns zero-based passage positions for the normal run and every deletion, plus their intersection. For an input panel restricted to $m$ available modules, it selects among $\binom m4$ feasible toolkits. An intersection smaller than two raises a structural warning. Larger intersections can still omit the true evidence and should not be interpreted as a guarantee of correctness.
