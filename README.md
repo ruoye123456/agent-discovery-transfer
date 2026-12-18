@@ -1,21 +1,57 @@
-# Agent discovery under tool failures
+# Which Tools Can an Agent Afford to Lose?
 
-**[New paper PDF](discovery/paper/main.pdf)** · **[Download the CPU model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz)** · [Code and reproduction](discovery/README.md) · [Test results](discovery/results/scores.csv)
+[中文阅读](discovery/docs/README.zh-CN.md) · [Paper (PDF)](discovery/paper/main.pdf) · [Download the model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Reproduce the study](discovery/README.md)
 
-The new study trains and evaluates a router for eight executable retrieval modules. It compares supervised learning, REINFORCE and hybrid training on 6,300 questions. The release contains the trained head, local ONNX encoder, tokenizer and a self-contained HTTP service. It works on a supplied passage pool. The earlier AgentSelect research is in [agentselect/](agentselect/).
+**Two retrieval agents return the same four passages. If one tool goes offline, which agent still finds everything needed to answer the question?**
 
-## Repository guide
+We built a router that chooses four of eight local retrieval tools for each English question. It checks what evidence would survive the loss of any one selected tool. On 2,100 held-out questions, this rule kept all the required evidence in all five runs for **21 more questions** than a rule that optimizes the worst individual run. The trade-off was lower accuracy when every tool worked.
 
-| Directory | Contents |
-| --- | --- |
-| [discovery](discovery/) | Current study, training, service and evaluation |
-| [discovery/paper](discovery/paper/) | English paper and LaTeX sources |
-| [discovery/runtime](discovery/runtime/) | Inference weights, encoder, tokenizer and checksums |
-| [agentselect](agentselect/) | Earlier study on reuse bias, with separate results and reproduction guide |
+## A failure hidden by the first result
 
-## Local service
+One MuSiQue question requires linking Sambas to Indonesia, Indonesia to a joint commission with East Timor, and East Timor to its president. Both toolkits initially find all three supporting passages. When title matching disappears, one toolkit loses the passage that places Sambas in Indonesia. The other uses a tool that searches for question terms still missing from the retrieved text. It recovers that passage on its fourth step.
 
-Run from the repository root. The bundled model needs no GPU or API key.
+![Both toolkits start with passages 19, 7, 12 and 18. Without title matching, only shared evidence routing retains passage 7.](discovery/docs/replay-en.svg)
+
+The numbers are passage IDs in retrieval order. The last column counts successes in the normal run and all four single-tool removals. This is the first MuSiQue win in test order. The [paper’s case study](discovery/paper/cases.tex) also examines a loss.
+
+## How the router decides
+
+1. **Try the alternatives.** Eight modules give 70 four-tool combinations. We run each combination normally, then start over four times, disabling a different tool each time. Reusing identical configurations reduces 350 runs to 126.
+2. **Find the common evidence.** A question has one annotated set of required passages. All five runs succeed exactly when their intersection contains that set.
+3. **Choose before seeing the answer.** A learned passage scorer estimates how likely the required set is to lie inside each intersection. The router chooses the highest-scoring toolkit and returns its five retrieval paths.
+
+The distinction matters because different runs can look promising for different reasons. Maximizing the lowest individual probability (**Maximin**) can give a toolkit a high score even when each run relies on different passages. **Shared evidence** rewards the documents that survive every run.
+
+## What improved, and what it cost
+
+We tested 700 questions each from HotpotQA, 2WikiMultiHopQA and MuSiQue using internal splits of public development data. Every row below uses the **same supervised passage scorer**. Only the toolkit selection rule changes.
+
+| Selection rule | All tools working | Average after one removal | All five runs succeed |
+| --- | ---: | ---: | ---: |
+| Optimize the nominal run | **79.90%** | 59.30% | 34.19% |
+| Maximize the five-run average | 79.48% | **76.01%** | 68.24% |
+| Maximin | 77.52% | 74.77% | 69.24% |
+| Shared evidence | 73.67% | 72.55% | **70.24%** |
+
+Against Maximin, shared evidence gained 27 questions and lost 6. The net gain was **1.00 percentage point** (paired 95% bootstrap interval 0.48–1.57). Normal success fell by **3.85 points**. MuSiQue accounted for 16 of the 21 net wins. [Full results](discovery/results/scores.csv) · [Paired comparisons](discovery/results/paired.csv)
+
+**Which setting should I use?** If every single-tool outage must be covered, the released service defaults to `robust_weight=1`. If normal performance also matters, `0.5` achieved 80.33% normal and 68.71% joint success in the [weight sweep](discovery/results/tradeoff.csv). The release uses a different checkpoint trained with supervision and REINFORCE. It tied the supervised reference at 70.24% joint success.
+
+## How this relates to other work
+
+These papers study different tasks. The numerical comparisons above come from our controlled experiment. The table below compares what each approach lets a user decide.
+
+| Related research | Question it addresses | What this project adds |
+| --- | --- | --- |
+| [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) | Which agent profile matches a request? | We execute candidate configurations and show exactly which evidence each removal loses or recovers. |
+| [ToolRobustBench](https://arxiv.org/abs/2608.23635) | Where do perturbations disrupt tool use? | We use removal outcomes to choose a toolkit before an outage occurs. |
+| [Scoring a Set, Not Summing Passage Scores](https://arxiv.org/abs/2607.05712) | Which passages are useful together? | We score the passages shared across multiple executions of the same toolkit. |
+
+**Scope.** This works when a directory can simulate local modules over supplied documents. A shared encoder failure is outside the experiment. We measure retrieval of annotated evidence, not final answer accuracy. If different evidence sets can each support a correct answer, the intersection rule can be too strict.
+
+## Run locally
+
+From the repository root, with [uv](https://docs.astral.sh/uv/). The bundled CPU model requires no GPU or API key.
 
 ```bash
 uv sync --locked
@@ -23,4 +59,10 @@ uv run --locked python -m discovery.tests.smoke
 uv run --locked uvicorn discovery.inference.api:app --host 127.0.0.1 --port 8000
 ```
 
-See the [model card](discovery/MODEL_CARD.md) and [reproduction guide](discovery/README.md). For the published v1.0.0 archive, use the README inside that archive.
+Open [the API docs](http://127.0.0.1:8000/docs) or try the [sample question](discovery/example.json) in another shell.
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' --data-binary @discovery/example.json
+```
+
+[Model card](discovery/MODEL_CARD.md) · [Inference code](discovery/inference/) · [Training](discovery/training/) · [Evaluation](discovery/evaluation/) · [Earlier study on agent reuse bias](agentselect/)

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 346" width="1000" height="346" font-family="Arial, sans-serif">
+<rect x="0" y="0" width="1000" height="346" rx="16" fill="#f4f7fa"/>
+<text x="26" y="38" font-size="23" font-weight="700" text-anchor="start" fill="#19324c">MuSiQue   /   Three-hop retrieval</text>
+<text x="974" y="38" font-size="20" font-weight="700" text-anchor="end" fill="#006c61">Required passages   7  ·  12  ·  19</text>
+<text x="27" y="82" font-size="18" font-weight="600" text-anchor="start" fill="#50647b">Selection rule</text>
+<text x="338" y="82" font-size="18" font-weight="600" text-anchor="middle" fill="#50647b">All tools active</text>
+<text x="625" y="82" font-size="18" font-weight="600" text-anchor="middle" fill="#50647b">Title matching off</text>
+<text x="888" y="82" font-size="18" font-weight="600" text-anchor="middle" fill="#50647b">All five runs</text>
+<rect x="14" y="98" width="972" height="77" rx="10" fill="#ffffff"/>
+<text x="27" y="143" font-size="20" font-weight="700" text-anchor="start" fill="#19324c">Maximin</text>
+<rect x="226" y="113" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="251.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">19</text>
+<rect x="283" y="113" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="308.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">7</text>
+<rect x="340" y="113" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="365.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">12</text>
+<rect x="397" y="113" width="51" height="47" rx="8" fill="#e9eff5"/>
+<text x="422.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#465e74">18</text>
+<rect x="513" y="113" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="538.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">19</text>
+<rect x="570" y="113" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="595.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">12</text>
+<rect x="627" y="113" width="51" height="47" rx="8" fill="#e9eff5"/>
+<text x="652.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#465e74">18</text>
+<rect x="684" y="113" width="51" height="47" rx="8" fill="#fce0d8"/>
+<text x="709.5" y="144" font-size="23" font-weight="700" text-anchor="middle" fill="#a43b22">2</text>
+<text x="479" y="144" font-size="24" font-weight="500" text-anchor="middle" fill="#688198">→</text>
+<text x="888" y="144" font-size="25" font-weight="700" text-anchor="middle" fill="#a43b22">4 / 5</text>
+<rect x="14" y="185" width="972" height="77" rx="10" fill="#ffffff"/>
+<text x="27" y="230" font-size="20" font-weight="700" text-anchor="start" fill="#19324c">Shared evidence</text>
+<rect x="226" y="200" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="251.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">19</text>
+<rect x="283" y="200" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="308.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">7</text>
+<rect x="340" y="200" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="365.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">12</text>
+<rect x="397" y="200" width="51" height="47" rx="8" fill="#e9eff5"/>
+<text x="422.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#465e74">18</text>
+<rect x="513" y="200" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="538.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">19</text>
+<rect x="570" y="200" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="595.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">12</text>
+<rect x="627" y="200" width="51" height="47" rx="8" fill="#e9eff5"/>
+<text x="652.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#465e74">18</text>
+<rect x="684" y="200" width="51" height="47" rx="8" fill="#d0f3e9"/>
+<text x="709.5" y="231" font-size="23" font-weight="700" text-anchor="middle" fill="#006457">7</text>
+<text x="479" y="231" font-size="24" font-weight="500" text-anchor="middle" fill="#688198">→</text>
+<text x="888" y="231" font-size="25" font-weight="700" text-anchor="middle" fill="#006457">5 / 5</text>
+<text x="27" y="311" font-size="19" font-weight="500" text-anchor="start" fill="#19324c">Passage 7 locates Sambas. In the first row, an unrelated passage about Kenya (2) takes its place.</text>
+</svg>

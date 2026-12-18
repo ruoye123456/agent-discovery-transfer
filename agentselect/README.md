@@ -3,9 +3,26 @@
 
 [English paper (PDF)](paper/main.pdf) · [Results](results/rerank.csv) · [Paired comparisons](results/contrasts.csv) · [ARIS record](research/findings.md)
 
-A directory learns to reuse familiar agents. What happens when fewer users want those agents? This project uses the history membership of text retrieval winners to estimate a change in demand from an unlabeled batch. It separates this effect from the contribution of individual tools with a matched local regression experiment.
+[Back to the main study](../README.md) · [Reproduction](#reproduction)
 
-On the first profile-disjoint AgentSelect holdout, prior correction raises Hit@1 from 33.87% to 47.43%. The adjusted pooled model reaches 47.36%. In the second holdout, the same correction raises Hit@1 from 36.25% to 49.08%. The main gain comes from correcting the reuse preference. These are custom retrieval experiments on recorded toolkit labels. No execution success or conference acceptance is implied.
+## Why history can hurt discovery
+
+A directory has often recommended an agent that combines weather lookup and calendar updates. A user now asks for a forecast by text message. Both tools may be familiar, yet the weather-and-messaging combination has no past requests. How much weight should the directory give to its history?
+
+[AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) connects requests to capability profiles. We use its toolkit-only catalog to study what happens when the share of requests for unfamiliar profiles changes. We estimate that change from how often the best text match has a history, then adjust the ranking without seeing the new batch’s labels.
+
+## What changed at rank one?
+
+We held out whole profiles from training and calibration. Hit@1 measures how often the first recommendation matches the recorded toolkit.
+
+| Test partition | Requests | Before correction | After correction | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| Profile holdout I | 15,500 | 33.87% | 47.43% | +13.55 points |
+| Profile holdout II | 14,724 | 36.25% | 49.08% | +12.82 points |
+
+Gains use unrounded counts. On ordinary mixed splits the same correction changed Hit@1 by less than 0.12 points. The benefit was concentrated in the setting where unfamiliar profiles dominated.
+
+These results measure agreement with recorded labels. The [follow-up study](../discovery/) runs local retrieval agents and checks what happens when a tool fails.
 
 ## Reproduction
 

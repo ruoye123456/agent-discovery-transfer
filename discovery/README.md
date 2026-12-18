@@ -2,7 +2,15 @@
 
 [English paper](paper/main.pdf) · [Standalone service](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Trained head and CPU encoder](runtime/) · [Test outcomes](results/scores.csv) · [Model card](MODEL_CARD.md)
 
-This study selects four of eight executable local retrieval modules for an English question and a supplied passage pool. A route succeeds jointly when it covers every annotated support on the nominal run and all four one-module removals. If the evidence target is shared, joint success is exactly coverage by the intersection of the five retrieved sets. A learned set model scores those intersections with a truncated subset distribution.
+[Research overview](../README.md) · [中文研究介绍](docs/README.zh-CN.md) · [Quick start](#quick-start) · [Reproduction](#reproduction)
+
+## Why check five retrieval paths?
+
+A toolkit can find every required passage while all its tools work, yet lose a crucial link when one tool goes offline. We choose four of eight retrieval modules for a supplied English question and passage pool. We run the toolkit once normally and four more times with a different module removed. The router scores the evidence retained in **all five paths**.
+
+![A MuSiQue example where two toolkits return identical passages until title matching is removed.](docs/replay-en.svg)
+
+With the same supervised scorer, ranking by shared evidence improved joint success from **69.24% to 70.24%** over maximizing the weakest individual run. Normal success fell from 77.52% to 73.67%. The released hybrid model lets callers adjust that trade-off with `robust_weight`. See the [weight sweep](results/tradeoff.csv) and [comparison with related work](../README.md#how-this-relates-to-other-work).
 
 ## Source layout
 
