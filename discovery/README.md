@@ -4,14 +4,26 @@
 
 This study selects four of eight executable local retrieval modules for an English question and a supplied passage pool. A route succeeds jointly when it covers every annotated support on the nominal run and all four one-module removals. If the evidence target is shared, joint success is exactly coverage by the intersection of the five retrieved sets. A learned set model scores those intersections with a truncated subset distribution.
 
+## Source layout
+
+| Folder | Purpose |
+| --- | --- |
+| [inference](inference/) | Retrieval engine, encoder, scoring, router and FastAPI |
+| [experiments](experiments/) | Dataset preparation and intervention execution |
+| [training](training/) | GPU training code and Python 3.11 environment |
+| [evaluation](evaluation/) | Checkpoint selection, metrics, plots and replays |
+| [tests](tests/) | Smoke tests, service parity and PDF verification |
+| [scripts](scripts/) | Data fetching, training and packaging commands |
+| [deploy](deploy/) | Standalone package dependencies and Dockerfile |
+
 ## Quick start
 
 Run these commands from the repository root with uv. No training, API key or dataset download is needed for serving.
 
 ```bash
 uv sync --locked
-uv run --locked python discovery/smoke.py
-uv run --locked uvicorn api:app --app-dir discovery --host 127.0.0.1 --port 8000 --limit-concurrency 16
+uv run --locked python -m discovery.tests.smoke
+uv run --locked uvicorn discovery.inference.api:app --host 127.0.0.1 --port 8000 --limit-concurrency 16
 ```
 
 In a second shell run
@@ -21,28 +33,28 @@ curl -fsS http://127.0.0.1:8000/healthz
 curl -fsS http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' --data-binary @discovery/example.json
 ```
 
-The example is fictional. Read [the standalone package instructions](deploy/README.md) for response semantics, limits and gateway controls. The Dockerfile expects the extracted archive as its build context. The uv service has been tested directly. A Docker build has not been validated.
+The example is fictional. For a fresh build, read [the standalone package instructions](deploy/README.md) for response semantics, limits and gateway controls. For the original v1.0.0 release follow the README shipped in its archive. The Dockerfile expects the extracted archive as its build context. The uv service has been tested directly. A Docker build has not been validated.
 
 ## Reproduction
 
 All commands use paths relative to the repository root. To regenerate the main test tables with saved execution masks and selected actions only, run the following.
 
 ```bash
-uv run --locked python discovery/report.py
-uv run --locked python discovery/verify.py
+uv run --locked python -m discovery.evaluation.report
+uv run --locked python -m discovery.tests.verify
 ```
 
 To reproduce from raw data, run the following in a clean clone. Training overwrites model files and evaluation updates the runtime head. Use a CUDA-enabled machine or leave the training code to fall back to CPU. The training environment is separate from serving and uses uv with Python 3.11 and PyTorch 2.15.0. The training lock uses the Tsinghua PyPI mirror. Set CUDA_VISIBLE_DEVICES to an available GPU before training. QA_WORKERS sets the number of CPU processes in data preparation.
 
 ```bash
-bash discovery/prepare.sh
-bash discovery/train.sh
-for job in evaluate report tradeoff replay audit smoke; do
-  uv run --locked python "discovery/$job.py"
+bash discovery/scripts/prepare.sh
+bash discovery/scripts/train.sh
+for job in evaluation.evaluate evaluation.report evaluation.tradeoff evaluation.replay tests.audit tests.smoke; do
+  uv run --locked python -m "discovery.$job"
 done
 tectonic discovery/paper/main.tex
-uv run --locked python discovery/verify.py
-bash discovery/package.sh
+uv run --locked python -m discovery.tests.verify
+bash discovery/scripts/package.sh
 ```
 
 Data are fetched from pinned revisions of [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa), [2WikiMultiHopQA](https://huggingface.co/datasets/voidful/2WikiMultihopQA) and [MuSiQue](https://huggingface.co/datasets/dgslibisey/MuSiQue). Refer to upstream terms before reuse. The [encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) is bundled with its [notice](runtime/NOTICE). Raw examples remain outside Git. Each corpus contributes 1,100 fit, 300 validation and 700 test requests, all drawn from public development partitions. These are custom splits. See [split IDs](results/split.csv), [data hashes](research/data.sha256), [plan](research/plan.md) and [findings](research/findings.md).

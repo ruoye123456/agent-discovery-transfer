@@ -2,12 +2,12 @@
 Dataset/
 *.zip
 __pycache__/
-paper/probe.*
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.bbl
-paper/*.blg
+agentselect/paper/probe.*
+agentselect/paper/*.aux
+agentselect/paper/*.log
+agentselect/paper/*.out
+agentselect/paper/*.bbl
+agentselect/paper/*.blg
 cache/
 
 .ruff_cache/
