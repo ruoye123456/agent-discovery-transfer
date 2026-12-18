@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 452" width="1000" height="452" font-family="Arial, sans-serif">
+<title>From five retrieval paths to a shared evidence score</title>
+<rect x="0" y="0" width="1000" height="452" rx="16" fill="#f4f7fa"/>
+<text x="25" y="37" font-size="23" fill="#19324c" font-weight="700" text-anchor="start">(a)  Replay one four-tool candidate</text>
+<text x="544" y="37" font-size="23" fill="#19324c" font-weight="700" text-anchor="start">(b)  Score the surviving evidence</text>
+<rect x="20" y="58" width="444" height="311" rx="8" fill="white"/>
+<rect x="524" y="58" width="456" height="311" rx="8" fill="white"/>
+<text x="36" y="88" font-size="18" fill="#50647b" font-weight="600" text-anchor="start">Tool removed</text>
+<rect x="187" y="66" width="48" height="232" rx="8" fill="#d0f3e9"/>
+<text x="211" y="89" font-size="20" fill="#006c61" font-weight="700" text-anchor="middle">7</text>
+<rect x="241" y="66" width="48" height="232" rx="8" fill="#d0f3e9"/>
+<text x="265" y="89" font-size="20" fill="#006c61" font-weight="700" text-anchor="middle">12</text>
+<rect x="295" y="66" width="48" height="232" rx="8" fill="#d0f3e9"/>
+<text x="319" y="89" font-size="20" fill="#006c61" font-weight="700" text-anchor="middle">19</text>
+<text x="373" y="89" font-size="20" fill="#50647b" font-weight="700" text-anchor="middle">18</text>
+<text x="427" y="89" font-size="20" fill="#50647b" font-weight="700" text-anchor="middle">9</text>
+<text x="36" y="129" font-size="19" fill="#19324c" font-weight="700" text-anchor="start">None</text>
+<circle cx="211" cy="122" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="265" cy="122" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="319" cy="122" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="373" cy="122" r="10" fill="#74869d" stroke="none" stroke-width="2"/>
+<circle cx="427" cy="122" r="10" fill="white" stroke="#bdcad7" stroke-width="2"/>
+<text x="36" y="168" font-size="19" fill="#19324c" font-weight="400" text-anchor="start">Title</text>
+<circle cx="211" cy="161" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="265" cy="161" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="319" cy="161" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="373" cy="161" r="10" fill="#74869d" stroke="none" stroke-width="2"/>
+<circle cx="427" cy="161" r="10" fill="white" stroke="#bdcad7" stroke-width="2"/>
+<text x="36" y="207" font-size="19" fill="#19324c" font-weight="400" text-anchor="start">Residual</text>
+<circle cx="211" cy="200" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="265" cy="200" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="319" cy="200" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="373" cy="200" r="10" fill="#74869d" stroke="none" stroke-width="2"/>
+<circle cx="427" cy="200" r="10" fill="white" stroke="#bdcad7" stroke-width="2"/>
+<text x="36" y="246" font-size="19" fill="#19324c" font-weight="400" text-anchor="start">Bridge</text>
+<circle cx="211" cy="239" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="265" cy="239" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="319" cy="239" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="373" cy="239" r="10" fill="white" stroke="#bdcad7" stroke-width="2"/>
+<circle cx="427" cy="239" r="10" fill="#74869d" stroke="none" stroke-width="2"/>
+<text x="36" y="285" font-size="19" fill="#19324c" font-weight="400" text-anchor="start">Expansion</text>
+<circle cx="211" cy="278" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="265" cy="278" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="319" cy="278" r="10" fill="#006c61" stroke="none" stroke-width="2"/>
+<circle cx="373" cy="278" r="10" fill="white" stroke="#bdcad7" stroke-width="2"/>
+<circle cx="427" cy="278" r="10" fill="#74869d" stroke="none" stroke-width="2"/>
+<rect x="36" y="308" width="411" height="1" rx="0" fill="#ced9e1"/>
+<text x="36" y="345" font-size="19" fill="#006c61" font-weight="700" text-anchor="start">All five runs</text>
+<text x="287" y="346" font-size="23" fill="#006c61" font-weight="700" text-anchor="middle">C = {7, 12, 19}</text>
+<path fill="#50647b" d="M473 210.5h32v-5l10 6.5 -10 6.5v-5H473Z"/>
+<text x="752" y="91" font-size="20" fill="#19324c" font-weight="600" text-anchor="middle">Question + candidate passages</text>
+<rect x="548" y="110" width="147" height="43" rx="8" fill="#e6eefb"/>
+<text x="621" y="138" font-size="20" fill="#355998" font-weight="700" text-anchor="middle">Deep Sets</text>
+<path fill="#50647b" d="M706 130.5h32v-5l10 6.5 -10 6.5v-5H706Z"/>
+<text x="854" y="138" font-size="20" fill="#355998" font-weight="600" text-anchor="middle">Passage weights</text>
+<text x="752" y="187" font-size="19" fill="#50647b" font-weight="600" text-anchor="middle">Possible support sets inside C</text>
+<text x="580" y="226" font-size="20" fill="#006c61" font-weight="600" text-anchor="middle">{7, 12}</text>
+<path d="M580 237v20m-5-5 5 5 5-5" fill="none" stroke="#74869d" stroke-width="2"/>
+<text x="559.5" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="572.5" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">7</text>
+<text x="590.5" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="603.5" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">12</text>
+<text x="631" y="284" font-size="20" fill="#50647b" font-weight="600" text-anchor="middle">+</text>
+<text x="682" y="226" font-size="20" fill="#006c61" font-weight="600" text-anchor="middle">{7, 19}</text>
+<path d="M682 237v20m-5-5 5 5 5-5" fill="none" stroke="#74869d" stroke-width="2"/>
+<text x="661.5" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="674.5" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">7</text>
+<text x="692.5" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="705.5" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">19</text>
+<text x="733" y="284" font-size="20" fill="#50647b" font-weight="600" text-anchor="middle">+</text>
+<text x="784" y="226" font-size="20" fill="#006c61" font-weight="600" text-anchor="middle">{12, 19}</text>
+<path d="M784 237v20m-5-5 5 5 5-5" fill="none" stroke="#74869d" stroke-width="2"/>
+<text x="763.5" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="776.5" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">12</text>
+<text x="794.5" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="807.5" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">19</text>
+<text x="838" y="284" font-size="20" fill="#50647b" font-weight="600" text-anchor="middle">+</text>
+<text x="905" y="226" font-size="20" fill="#006c61" font-weight="600" text-anchor="middle">{7, 12, 19}</text>
+<path d="M905 237v20m-5-5 5 5 5-5" fill="none" stroke="#74869d" stroke-width="2"/>
+<text x="869" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="882" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">7</text>
+<text x="900" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="913" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">12</text>
+<text x="931" y="285" font-size="22" fill="#355998" font-weight="500" text-anchor="middle"><tspan font-style="italic">w</tspan></text>
+<text x="944" y="290" font-size="13" fill="#355998" font-weight="600" text-anchor="middle">19</text>
+<rect x="542" y="308" width="420" height="45" rx="8" fill="#e6eefb"/>
+<text x="752" y="338" font-size="21" fill="#355998" font-weight="700" text-anchor="middle">Z(C) = sum of the four products</text>
+<rect x="20" y="386" width="960" height="51" rx="10" fill="#19324c"/>
+<text x="500" y="419" font-size="20" fill="white" font-weight="600" text-anchor="middle">Choose 4 of 8 tools    →    Rank all 70 toolkits by Z(C)    →    Return the best toolkit and its paths</text>
+</svg>

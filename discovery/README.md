@@ -8,7 +8,7 @@
 
 A toolkit can find every required passage while all its tools work, yet lose a crucial link when one tool goes offline. We choose four of eight retrieval modules for a supplied English question and passage pool. We run the toolkit once normally and four more times with a different module removed. The router scores the evidence retained in **all five paths**.
 
-![A MuSiQue example where two toolkits return identical passages until title matching is removed.](docs/replay-en.svg)
+![Filled circles mark retrieved passages. The three passages shared by all five runs yield three possible pairs and one triple for the default routing score.](docs/overview-en.svg)
 
 With the same supervised scorer, ranking by shared evidence improved joint success from **69.24% to 70.24%** over maximizing the weakest individual run. Normal success fell from 77.52% to 73.67%. The released hybrid model lets callers adjust that trade-off with `robust_weight`. See the [weight sweep](results/tradeoff.csv) and [comparison with related work](../README.md#how-this-relates-to-other-work).
 

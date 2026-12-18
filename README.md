@@ -20,7 +20,11 @@ The numbers are passage IDs in retrieval order. The last column counts successes
 2. **Find the common evidence.** A question has one annotated set of required passages. All five runs succeed exactly when their intersection contains that set.
 3. **Choose before seeing the answer.** A learned passage scorer estimates how likely the required set is to lie inside each intersection. The router chooses the highest-scoring toolkit and returns its five retrieval paths.
 
-The distinction matters because different runs can look promising for different reasons. Maximizing the lowest individual probability (**Maximin**) can give a toolkit a high score even when each run relies on different passages. **Shared evidence** rewards the documents that survive every run.
+![In the MuSiQue example, passages 7, 12 and 19 survive all five runs. Deep Sets supplies weights for three pairs and one triple. Their products sum to the toolkit score.](discovery/docs/overview-en.svg)
+
+**Reading the figure.** Each filled circle marks a retrieved passage. Only 7, 12 and 19 appear in every row. The model considers support sets of two to four passages, so this intersection allows three pairs and one triple. It multiplies the learned weights within each set and adds the four products. At inference time, the router has no labels telling it which passages are required.
+
+**Maximin** scores the weakest run, even if different runs rely on different passages. **Shared evidence** scores only the sets that survive every run.
 
 ## What improved, and what it cost
 
