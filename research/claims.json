@@ -1,0 +1,2477 @@
+[
+  {
+    "id": "primary TF--IDF 0",
+    "value": "33.22",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 1",
+    "value": "61.80",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 2",
+    "value": "42.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 3",
+    "value": "31.44",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 4",
+    "value": "60.40",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 5",
+    "value": "40.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 6",
+    "value": "36.86",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 7",
+    "value": "64.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary TF--IDF 8",
+    "value": "45.52",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 0",
+    "value": "30.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 1",
+    "value": "56.20",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 2",
+    "value": "38.48",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 3",
+    "value": "25.98",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 4",
+    "value": "53.96",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 5",
+    "value": "34.82",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 6",
+    "value": "38.54",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 7",
+    "value": "60.80",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary BM25 8",
+    "value": "45.99",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 0",
+    "value": "36.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 1",
+    "value": "61.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 2",
+    "value": "44.37",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 3",
+    "value": "33.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 4",
+    "value": "60.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 5",
+    "value": "41.94",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 6",
+    "value": "41.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 7",
+    "value": "65.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Profile 8",
+    "value": "49.33",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 0",
+    "value": "46.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 1",
+    "value": "59.90",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 2",
+    "value": "51.29",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 3",
+    "value": "69.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 4",
+    "value": "89.12",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 5",
+    "value": "76.31",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 6",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 7",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary History 8",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 0",
+    "value": "9.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 1",
+    "value": "32.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 2",
+    "value": "15.44",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 3",
+    "value": "2.40",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 4",
+    "value": "18.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 5",
+    "value": "5.64",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 6",
+    "value": "24.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 7",
+    "value": "60.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain alone 8",
+    "value": "35.52",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 0",
+    "value": "9.44",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 1",
+    "value": "32.14",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 2",
+    "value": "14.84",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 3",
+    "value": "2.30",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 4",
+    "value": "19.90",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 5",
+    "value": "5.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 6",
+    "value": "24.07",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 7",
+    "value": "57.24",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted alone 8",
+    "value": "33.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 0",
+    "value": "47.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 1",
+    "value": "77.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 2",
+    "value": "56.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 3",
+    "value": "70.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 4",
+    "value": "88.20",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 5",
+    "value": "76.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 6",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 7",
+    "value": "54.82",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Direct 8",
+    "value": "14.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 0",
+    "value": "47.61",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 1",
+    "value": "82.15",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 2",
+    "value": "58.71",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 3",
+    "value": "70.58",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 4",
+    "value": "89.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 5",
+    "value": "77.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 6",
+    "value": "0.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 7",
+    "value": "66.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Plain 8",
+    "value": "20.27",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 0",
+    "value": "47.65",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 1",
+    "value": "81.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 2",
+    "value": "58.52",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 3",
+    "value": "70.64",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 4",
+    "value": "89.52",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 5",
+    "value": "77.48",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 6",
+    "value": "0.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 7",
+    "value": "66.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "primary Weighted 8",
+    "value": "19.65",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 0",
+    "value": "32.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 1",
+    "value": "61.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 2",
+    "value": "41.92",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 3",
+    "value": "30.39",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 4",
+    "value": "59.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 5",
+    "value": "39.90",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 6",
+    "value": "36.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 7",
+    "value": "65.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat TF--IDF 8",
+    "value": "46.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 0",
+    "value": "29.81",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 1",
+    "value": "55.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 2",
+    "value": "37.91",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 3",
+    "value": "25.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 4",
+    "value": "52.24",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 5",
+    "value": "33.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 6",
+    "value": "39.85",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 7",
+    "value": "61.99",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat BM25 8",
+    "value": "47.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 0",
+    "value": "35.13",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 1",
+    "value": "61.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 2",
+    "value": "43.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 3",
+    "value": "31.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 4",
+    "value": "59.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 5",
+    "value": "40.57",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 6",
+    "value": "42.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 7",
+    "value": "66.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Profile 8",
+    "value": "50.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 0",
+    "value": "47.40",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 1",
+    "value": "60.17",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 2",
+    "value": "51.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 3",
+    "value": "69.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 4",
+    "value": "88.40",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 5",
+    "value": "76.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 6",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 7",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat History 8",
+    "value": "0.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 0",
+    "value": "9.83",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 1",
+    "value": "32.20",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 2",
+    "value": "15.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 3",
+    "value": "2.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 4",
+    "value": "18.77",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 5",
+    "value": "5.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 6",
+    "value": "25.61",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 7",
+    "value": "60.81",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain alone 8",
+    "value": "36.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 0",
+    "value": "9.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 1",
+    "value": "31.77",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 2",
+    "value": "14.55",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 3",
+    "value": "2.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 4",
+    "value": "19.44",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 5",
+    "value": "5.75",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 6",
+    "value": "23.49",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 7",
+    "value": "58.03",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted alone 8",
+    "value": "33.33",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 0",
+    "value": "47.69",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 1",
+    "value": "77.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 2",
+    "value": "56.71",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 3",
+    "value": "70.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 4",
+    "value": "87.50",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 5",
+    "value": "76.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 6",
+    "value": "0.04",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 7",
+    "value": "56.04",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Direct 8",
+    "value": "14.69",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 0",
+    "value": "48.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 1",
+    "value": "81.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 2",
+    "value": "59.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 3",
+    "value": "70.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 4",
+    "value": "88.94",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 5",
+    "value": "77.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 6",
+    "value": "0.98",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 7",
+    "value": "66.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Plain 8",
+    "value": "20.58",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 0",
+    "value": "48.06",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 1",
+    "value": "81.64",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 2",
+    "value": "58.83",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 3",
+    "value": "70.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 4",
+    "value": "88.98",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 5",
+    "value": "77.13",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 6",
+    "value": "0.57",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 7",
+    "value": "65.99",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "repeat Weighted 8",
+    "value": "19.83",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 0",
+    "value": "36.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 1",
+    "value": "61.69",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 2",
+    "value": "44.37",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 3",
+    "value": "35.13",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 4",
+    "value": "61.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 5",
+    "value": "43.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 6",
+    "value": "35.92",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 7",
+    "value": "60.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores TextPool 8",
+    "value": "43.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 0",
+    "value": "47.61",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 1",
+    "value": "81.44",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 2",
+    "value": "58.58",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 3",
+    "value": "48.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 4",
+    "value": "80.91",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 5",
+    "value": "58.92",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 6",
+    "value": "0.50",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 7",
+    "value": "61.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores PlainPool 8",
+    "value": "17.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 0",
+    "value": "61.62",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 1",
+    "value": "84.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 2",
+    "value": "69.99",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 3",
+    "value": "62.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 4",
+    "value": "84.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 5",
+    "value": "70.15",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 6",
+    "value": "32.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 7",
+    "value": "70.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Pooled 8",
+    "value": "45.86",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 0",
+    "value": "61.73",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 1",
+    "value": "84.65",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 2",
+    "value": "70.12",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 3",
+    "value": "62.52",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 4",
+    "value": "84.31",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 5",
+    "value": "70.57",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 6",
+    "value": "34.09",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 7",
+    "value": "69.93",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Marginal 8",
+    "value": "46.49",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 0",
+    "value": "62.24",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 1",
+    "value": "84.69",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 2",
+    "value": "70.44",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 3",
+    "value": "62.39",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 4",
+    "value": "84.21",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 5",
+    "value": "70.39",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 6",
+    "value": "33.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 7",
+    "value": "69.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Ridge 8",
+    "value": "46.59",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 0",
+    "value": "61.82",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 1",
+    "value": "84.54",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 2",
+    "value": "70.13",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 3",
+    "value": "62.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 4",
+    "value": "84.36",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 5",
+    "value": "70.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 6",
+    "value": "35.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 7",
+    "value": "70.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Joint 8",
+    "value": "47.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 0",
+    "value": "62.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 1",
+    "value": "84.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 2",
+    "value": "70.51",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 3",
+    "value": "62.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 4",
+    "value": "84.18",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 5",
+    "value": "70.33",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 6",
+    "value": "47.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 7",
+    "value": "72.15",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores Odds 8",
+    "value": "56.88",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 0",
+    "value": "61.65",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 1",
+    "value": "84.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 2",
+    "value": "70.03",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 3",
+    "value": "61.94",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 4",
+    "value": "84.24",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 5",
+    "value": "70.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 6",
+    "value": "47.36",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 7",
+    "value": "72.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptPooled 8",
+    "value": "56.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 0",
+    "value": "62.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 1",
+    "value": "84.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 2",
+    "value": "70.51",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 3",
+    "value": "62.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 4",
+    "value": "84.18",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 5",
+    "value": "70.33",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 6",
+    "value": "47.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 7",
+    "value": "72.15",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "scores AdaptRidge 8",
+    "value": "56.88",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 0",
+    "value": "33.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 1",
+    "value": "60.02",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 2",
+    "value": "41.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 3",
+    "value": "41.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 4",
+    "value": "65.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 5",
+    "value": "49.33",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 6",
+    "value": "42.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 7",
+    "value": "66.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold TextPool 8",
+    "value": "50.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 0",
+    "value": "70.58",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 1",
+    "value": "89.08",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 2",
+    "value": "77.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 3",
+    "value": "0.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 4",
+    "value": "65.76",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 5",
+    "value": "20.16",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 6",
+    "value": "0.98",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 7",
+    "value": "65.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold PlainPool 8",
+    "value": "20.47",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 0",
+    "value": "68.88",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 1",
+    "value": "88.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 2",
+    "value": "76.02",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 3",
+    "value": "46.74",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 4",
+    "value": "76.01",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 5",
+    "value": "57.62",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 6",
+    "value": "47.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 7",
+    "value": "75.65",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Pooled 8",
+    "value": "57.75",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 0",
+    "value": "68.62",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 1",
+    "value": "88.82",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 2",
+    "value": "76.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 3",
+    "value": "47.60",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 4",
+    "value": "76.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 5",
+    "value": "58.07",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 6",
+    "value": "48.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 7",
+    "value": "75.65",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Marginal 8",
+    "value": "58.94",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 0",
+    "value": "69.18",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 1",
+    "value": "88.84",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 2",
+    "value": "76.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 3",
+    "value": "48.01",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 4",
+    "value": "76.18",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 5",
+    "value": "58.51",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 6",
+    "value": "48.08",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 7",
+    "value": "75.41",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Ridge 8",
+    "value": "58.40",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 0",
+    "value": "68.72",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 1",
+    "value": "89.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 2",
+    "value": "76.07",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 3",
+    "value": "47.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 4",
+    "value": "75.40",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 5",
+    "value": "57.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 6",
+    "value": "47.80",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 7",
+    "value": "75.45",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Joint 8",
+    "value": "58.38",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 0",
+    "value": "69.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 1",
+    "value": "88.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 2",
+    "value": "76.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 3",
+    "value": "48.71",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 4",
+    "value": "76.22",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 5",
+    "value": "59.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 6",
+    "value": "47.59",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 7",
+    "value": "75.29",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold Odds 8",
+    "value": "57.99",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 0",
+    "value": "68.56",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 1",
+    "value": "88.36",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 2",
+    "value": "75.76",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 3",
+    "value": "47.48",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 4",
+    "value": "76.14",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 5",
+    "value": "58.28",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 6",
+    "value": "46.45",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 7",
+    "value": "75.49",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptPooled 8",
+    "value": "57.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 0",
+    "value": "69.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 1",
+    "value": "88.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 2",
+    "value": "76.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 3",
+    "value": "48.71",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 4",
+    "value": "76.22",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 5",
+    "value": "59.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 6",
+    "value": "47.59",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 7",
+    "value": "75.29",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "cold AdaptRidge 8",
+    "value": "57.99",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 0",
+    "value": "31.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 1",
+    "value": "59.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 2",
+    "value": "40.57",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 3",
+    "value": "35.92",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 4",
+    "value": "60.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 5",
+    "value": "43.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 6",
+    "value": "35.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 7",
+    "value": "62.52",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts TextPool 8",
+    "value": "44.30",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 0",
+    "value": "70.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 1",
+    "value": "88.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 2",
+    "value": "76.97",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 3",
+    "value": "0.50",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 4",
+    "value": "61.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 5",
+    "value": "17.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 6",
+    "value": "0.77",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 7",
+    "value": "63.48",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts PlainPool 8",
+    "value": "18.64",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 0",
+    "value": "69.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 1",
+    "value": "88.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 2",
+    "value": "75.96",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 3",
+    "value": "32.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 4",
+    "value": "70.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 5",
+    "value": "45.86",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 6",
+    "value": "32.62",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 7",
+    "value": "71.48",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Pooled 8",
+    "value": "45.91",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 0",
+    "value": "69.08",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 1",
+    "value": "88.37",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 2",
+    "value": "76.03",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 3",
+    "value": "34.09",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 4",
+    "value": "69.93",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 5",
+    "value": "46.49",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 6",
+    "value": "34.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 7",
+    "value": "71.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Marginal 8",
+    "value": "47.18",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 0",
+    "value": "69.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 1",
+    "value": "88.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 2",
+    "value": "76.01",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 3",
+    "value": "33.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 4",
+    "value": "69.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 5",
+    "value": "46.59",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 6",
+    "value": "36.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 7",
+    "value": "72.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Ridge 8",
+    "value": "48.66",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 0",
+    "value": "69.59",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 1",
+    "value": "88.54",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 2",
+    "value": "76.45",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 3",
+    "value": "35.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 4",
+    "value": "70.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 5",
+    "value": "47.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 6",
+    "value": "35.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 7",
+    "value": "71.67",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Joint 8",
+    "value": "47.72",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 0",
+    "value": "69.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 1",
+    "value": "88.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 2",
+    "value": "76.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 3",
+    "value": "47.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 4",
+    "value": "72.15",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 5",
+    "value": "56.88",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 6",
+    "value": "49.08",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 7",
+    "value": "75.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts Odds 8",
+    "value": "58.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 0",
+    "value": "69.21",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 1",
+    "value": "88.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 2",
+    "value": "76.08",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 3",
+    "value": "47.36",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 4",
+    "value": "72.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 5",
+    "value": "56.78",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 6",
+    "value": "45.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 7",
+    "value": "74.06",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptPooled 8",
+    "value": "56.54",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 0",
+    "value": "69.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 1",
+    "value": "88.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 2",
+    "value": "76.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 3",
+    "value": "47.43",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 4",
+    "value": "72.15",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 5",
+    "value": "56.88",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 6",
+    "value": "49.08",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 7",
+    "value": "75.11",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "holdouts AdaptRidge 8",
+    "value": "58.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 0",
+    "value": "80.07",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 1",
+    "value": "96.21",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 2",
+    "value": "86.06",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 3",
+    "value": "91.58",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 4",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 5",
+    "value": "94.47",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 6",
+    "value": "88.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 7",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external TextPool 8",
+    "value": "93.16",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 0",
+    "value": "1.84",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 1",
+    "value": "74.00",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 2",
+    "value": "19.61",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 3",
+    "value": "1.05",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 4",
+    "value": "87.37",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 5",
+    "value": "28.85",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 6",
+    "value": "6.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 7",
+    "value": "93.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external PlainPool 8",
+    "value": "38.82",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 0",
+    "value": "19.39",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 1",
+    "value": "63.81",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 2",
+    "value": "31.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 3",
+    "value": "31.58",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 4",
+    "value": "78.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 5",
+    "value": "47.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 6",
+    "value": "46.32",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 7",
+    "value": "92.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Pooled 8",
+    "value": "65.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 0",
+    "value": "7.80",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 1",
+    "value": "47.35",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 2",
+    "value": "16.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 3",
+    "value": "24.21",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 4",
+    "value": "65.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 5",
+    "value": "35.34",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 6",
+    "value": "44.21",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 7",
+    "value": "92.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Marginal 8",
+    "value": "62.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 0",
+    "value": "15.93",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 1",
+    "value": "53.85",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 2",
+    "value": "26.48",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 3",
+    "value": "32.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 4",
+    "value": "75.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 5",
+    "value": "46.47",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 6",
+    "value": "50.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 7",
+    "value": "88.42",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Ridge 8",
+    "value": "66.53",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 0",
+    "value": "23.19",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 1",
+    "value": "65.87",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 2",
+    "value": "34.68",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 3",
+    "value": "34.74",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 4",
+    "value": "84.21",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 5",
+    "value": "49.88",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 6",
+    "value": "55.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 7",
+    "value": "94.74",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Joint 8",
+    "value": "70.72",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 0",
+    "value": "59.91",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 1",
+    "value": "90.25",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 2",
+    "value": "70.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 3",
+    "value": "75.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 4",
+    "value": "97.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 5",
+    "value": "84.31",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 6",
+    "value": "85.26",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 7",
+    "value": "96.84",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Odds 8",
+    "value": "89.51",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 0",
+    "value": "86.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 1",
+    "value": "98.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 2",
+    "value": "91.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 3",
+    "value": "95.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 4",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 5",
+    "value": "97.37",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 6",
+    "value": "96.84",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 7",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptPooled 8",
+    "value": "97.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 0",
+    "value": "86.46",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 1",
+    "value": "98.70",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 2",
+    "value": "91.10",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 3",
+    "value": "95.79",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 4",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 5",
+    "value": "97.37",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 6",
+    "value": "96.84",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 7",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external AdaptRidge 8",
+    "value": "97.89",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 0",
+    "value": "84.83",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 1",
+    "value": "96.75",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 2",
+    "value": "89.23",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 3",
+    "value": "92.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 4",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 5",
+    "value": "95.61",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 6",
+    "value": "92.63",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 7",
+    "value": "98.95",
+    "source": "research/recomputed.txt"
+  },
+  {
+    "id": "external Dense 8",
+    "value": "95.61",
+    "source": "research/recomputed.txt"
+  }
+]

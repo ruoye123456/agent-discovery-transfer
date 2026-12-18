@@ -1,0 +1,54 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}
+\fi
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=MidnightBlue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\title{When Agent History Misleads:\\Estimating Reuse Bias in Toolkit Discovery}
+\author{ruoye123456\\Independent course project\\
+{\small\url{https://github.com/ruoye123456/agent-discovery-transfer}}}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\section{Introduction}
+\input{proxyfig}
+Consider a user who wants to retrieve a weather forecast and send a message. A directory may already have handled many requests for weather and calendar updates, and others for messaging and translation. The exact weather--messaging combination may never have received a request. A recommender that reuses entire configurations can learn from those earlier interactions only for configurations it has already observed. Yet each interaction also tells us something about a tool shared with the new configuration.
+
+There is a competing effect. If users frequently request one particular combination, spreading their votes to other profiles can displace the right answer. Even for an unseen combination, a common tool can connect a request to hundreds of irrelevant profiles. The useful question is how much transfer buys over a system that can already read every tool description, and which queries pay for that gain.
+
+We study this question on the toolkit-only part of AgentSelect~\cite{agent}. We restrict input to the first user turn so that the recommender cannot read subsequent assistant responses. The candidate pool includes every profile, including those absent from historical interactions. We separate exact reuse from shared-tool evidence by removing self-edges from a profile graph. This lets us measure a change in the ranking of unseen targets while observing the cost on seen ones.
+
+\input{preview}
+
+\section{Related work}
+\paragraph{Tool and agent discovery.}
+ToolRet~\cite{shi-etal-2025-retrieval} studies retrieval of tools for language model use. AgentSelect~\cite{agent} extends recommendation to profiles that can combine a backbone and multiple tools. A useful individual tool may belong to several profiles with different companion tools. Our evaluation therefore requires the specific recorded combination. We focus on a single part of the benchmark to keep the meaning of a shared component consistent.
+
+\paragraph{Text and interaction evidence.}
+Term weighting~\cite{tf} and probabilistic retrieval~\cite{bm} provide ways to match requests against a catalog without historical labels. A different approach projects a bipartite network to relate items that share neighbors~\cite{projection}. We adapt this established idea to a profile--tool graph. The graph receives a fresh set of votes for each request, derived from similar historical requests. Our contribution is an empirical test of this transfer mechanism under a controlled split and an analysis of where its gains and failures occur.
+
+\paragraph{Set inference and distribution shift.}
+CrossCBR~\cite{cbr} couples item and bundle views in recommendation. HYSET~\cite{hyset} uses a hypergraph to predict query-dependent tool sets. We rank existing configurations and study a different failure mode. The fraction of requests served by previously observed profiles can change even if the catalog stays fixed. We adapt black-box label-shift estimation~\cite{shift} to this binary property. A text retriever provides a proxy for reuse. The proposed check asks whether the proxy rate is compatible with any mixture observed during calibration.
+
+\input{method}
+\input{newresults}
+\paragraph{Research process.}
+This course project used Codex with the open-source
+\href{https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep}{ARIS}
+workflow for planning, implementation, evidence checks and manuscript preparation. The repository records the workflow and its limitations.
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+\clearpage
+\appendix
+\section{Full-catalog diagnostics}
+\label{sec:sup}
+\input{results}
+\end{document}

@@ -1,0 +1,29 @@
+\paragraph{A better shortlist.}
+Table~\ref{tab:results} shows that the two validation searches select the same coefficients on both splits. Direct uses $\alpha=1$ and both graph variants use $(\alpha,\beta)=(1,0.5)$. Thus the fixed controls and tuned systems coincide. On the primary split, Plain recovers 440 targets missed by Direct and loses 76 previously retrieved targets. The net gain of 364 records corresponds to 4.89 percentage points. Seen requests contribute 75 of these additional hits. The remaining 289 come from the 2,439 unseen requests, which account for about one third of the test set.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{coverage.pdf}
+\caption{Primary test Hit@10 by availability of historical evidence. The last three groups contain unseen targets with all, some or none of their tools observed in history. Counts in parentheses denote requests.}
+\label{fig:coverage}
+\end{figure}
+
+\paragraph{What is actually new?}
+Among unseen targets, 2,253 of 2,439 have every tool represented somewhere in history. Figure~\ref{fig:coverage} shows that Plain improves Hit@10 from 55.13\% to 67.69\% for this group. It gains 323 hits and loses 40. Thus 283 of the 289 net additional unseen hits concern new combinations of familiar tools. This decomposition describes the observed mix of requests. It cannot separate the effect of coverage from differences in request difficulty.
+
+With partial coverage, Plain gains eleven hits and loses five. The resulting 3.51 point advantage has a paired record bootstrap interval of $[-1.17,8.19]$ points. Weighted loses three net hits in that group. Only fifteen queries have no coverage. All three combined methods retrieve three of those targets in the top ten. The lack of improvement agrees with the bound in Sec.~\ref{sec:method}, but this group is too small to estimate general performance reliably.
+
+\paragraph{The choice of baseline matters.}
+On unseen targets, Profile alone attains 65.11\% Hit@10. Adding direct votes lowers this to 54.82\%. Plain recovers the loss and exceeds Profile by only 1.56 points. This is a much smaller advantage than its 11.85 point improvement over Direct. The graph also performs poorly by itself on seen requests. Removing self-edges deprives these queries of evidence from an exact profile match, leaving Plain alone at 18.70\% compared with 89.12\% for History. The channels serve complementary subsets of the catalog.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{sensitivity.pdf}
+\caption{Validation sensitivity at fixed direct weight. Solid and dashed curves denote the primary and second splits. Tick positions enumerate the grid. Large transfer coefficients displace useful direct and textual evidence.}
+\label{fig:sensitivity}
+\end{figure}
+
+\paragraph{Sensitivity.}
+Figure~\ref{fig:sensitivity} shows how the graph coefficient affects validation retrieval. On the primary split, increasing $\beta$ from zero to one half lifts Plain from 77.17\% to 81.29\%. At four it falls to 48.07\%. Normalizing the transferred vector gives even weak overlaps a full-scale maximum, which can overwhelm stronger evidence. This is one plausible explanation for the decline. An alternative would be to calibrate transfer magnitude to the confidence of the original neighbors.
+
+\input{robust}

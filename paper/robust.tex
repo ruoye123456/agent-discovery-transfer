@@ -1,0 +1,8 @@
+\paragraph{Uncertainty.}
+We use 10,000 paired bootstrap draws with seed 1220. For the main comparisons we resample target profiles with replacement and retain all records of each sampled profile. We recompute the difference of record-level hit rates in each draw and use the 2.5 and 97.5 percentiles. The partial-coverage diagnostic uses paired records. These intervals condition on the fitted systems and exclude uncertainty from training histories or model selection.
+
+\paragraph{Split sensitivity.}
+The primary gain of Plain over Direct has a 95\% profile bootstrap interval of $[4.28,5.52]$ points overall and $[10.32,13.35]$ on unseen targets. On the second split the corresponding gains are 4.22 points $[3.61,4.84]$ and 10.15 points $[8.67,11.68]$. Against Profile on unseen targets, the primary interval is $[0.00,3.09]$ and the second difference is $-0.04$ points $[-1.63,1.51]$. The evidence supports improvement over Direct, while an advantage over text alone on unseen targets remains unresolved. Weighted differs from Plain by $-0.20$ points overall on the primary split $[-0.51,0.11]$. We find no clear benefit from degree weighting.
+
+\paragraph{Two examples.}
+Consider the first unseen gain and loss in primary test file order. Request 10191 asks for language identification and English synonyms. Its two-tool profile moves from outside the shortlist to fifth. Request 11409 asks about house plants suitable for gifts. The recorded pair of category and origin lookups drops from tenth to outside the shortlist. Both examples concern exact catalog recovery. The labels cannot tell us whether a different plant search would have met the user's needs.

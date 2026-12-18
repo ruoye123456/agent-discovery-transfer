@@ -1,0 +1,13 @@
+group,clusters,method,reference,delta,lo,hi
+All,5883,Overlap,Direct,4.89,4.28,5.52
+All,5883,Discount,Direct,4.69,4.07,5.32
+All,5883,Discount,Overlap,-0.2,-0.51,0.11
+All,5883,Overlap,Profile,20.47,18.99,21.99
+Seen,3514,Overlap,Direct,1.5,1.03,1.98
+Seen,3514,Discount,Direct,1.32,0.87,1.77
+Seen,3514,Discount,Overlap,-0.18,-0.42,0.06
+Seen,3514,Overlap,Profile,29.7,27.88,31.6
+Unseen,2369,Overlap,Direct,11.85,10.32,13.35
+Unseen,2369,Discount,Direct,11.6,10.01,13.16
+Unseen,2369,Discount,Overlap,-0.25,-1.07,0.53
+Unseen,2369,Overlap,Profile,1.56,0.0,3.09

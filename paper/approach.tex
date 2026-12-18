@@ -1,0 +1,41 @@
+\section{Separating tool evidence from reuse bias}
+\label{sec:approach}
+The additive score in Eq.~\ref{eq:score} has a structural defect at rank one. If $\alpha=1$, $\beta=0$ and $\max h>10^{-12}$, some seen profile scores at least one. An unseen profile scores at most one. It cannot win outright. Even when $\beta>0$, the full unit of direct evidence gives the most familiar profile a substantial advantage. We use two stages to address this issue. The first estimates local evidence for individual tools. The second adjusts how much the ranker trusts prior interactions across a batch of requests.
+
+\subsection{Local attribution of neighbor similarity}
+\paragraph{Shortlist.}
+Use $S$ with $\gamma=0,\alpha=1,\beta=0.5$. We retain the 64 largest values of $\max\{m(P),m(S)\}$ elementwise, or the entire catalog if smaller. Both text and history can nominate candidates. No target is inserted during training or testing.
+
+\paragraph{Separating recurring companions.}
+A vote for a pair of tools credits both equally. If a tool occurs in many low-similarity neighbors as well as a few high-similarity ones, the sum can obscure this distinction. Let $Z$ stack the unit-length binary tool vectors of the 64 nearest historical requests and $s$ stack their raw cosine similarities. A repeated profile contributes a row for each retrieved request. The marginal evidence is $u=Z^\top s$. We instead fit a signed coefficient for each tool by ridge regression~\cite{kernel},
+\begin{align}
+ w &= \arg\min_v \|Zv-s\|_2^2+\lambda\|v\|_2^2,\\
+   &= Z^\top(ZZ^\top+\lambda I)^{-1}s,\quad\lambda=1/4.
+\end{align}
+This follows by substitution into the normal equations. We solve a $64\times64$ system per query. Sparse block multiplication forms all local Gram matrices in a batch without constructing a dense tool-by-tool matrix. With $K$ neighbors and $r$ distinct local tools, a dense upper bound is $O(K^2r+K^3)$ time and $O(Kr+K^2)$ working memory per solve. Catalog search still has its own cost.
+
+For example, suppose $\{a,b\}$ and $\{a,c\}$ have similarities 1 and 0. Marginal voting assigns equal evidence to $a$ and $b$. The dual system has diagonal 1.25 and off-diagonal 0.5, giving $w_b>w_a>0>w_c$. If two tools always co-occur, their columns coincide and the unique regularized solution assigns them equal weight. These coefficients explain local similarity. They cannot identify causal utility or whether a tool actually ran.
+
+\paragraph{Matched ranking models.}
+For every candidate, Pooled uses raw TF--IDF, BM25, $P$, $h$, $Gh$, $S$, historical frequency, set size, and query maxima of TF--IDF, BM25, $h$, $Gh$ and $s$. Marginal adds the minimum, maximum, sum and mean of $u$ over its tools. Ridge uses the same summaries of $w$. Joint uses both. The minimum exposes weakly supported components that a sum can hide. All four models fit the same histogram gradient boosting classifier with 80 rounds, at most 15 leaves per tree, 30 records per leaf minimum, learning rate 0.1, seed 1220 and no early stopping. Each shortlisted pair contributes binary log loss against recorded membership. An omitted positive yields an all-zero list. We rank by decision score $f(q,a)$. No raw ID enters the model.
+
+\subsection{Estimating reuse without target labels}
+Let $Y$ indicate that the target has historical support. We observe a proxy $A$ by looking up the history membership of the text winner. This winner is available before reranking. On calibration data estimate $l=\Pr(A=1\mid Y=0)$, $h_1=\Pr(A=1\mid Y=1)$ and the prior $\pi_0=\Pr(Y=1)$. For an unlabeled batch of size $n$ with average proxy $\bar A$, use
+\begin{equation}
+ \widehat\pi=\operatorname{clip}_{[0,1]}
+ \left((\bar A-l)/(h_1-l)\right).
+\end{equation}
+Under stable conditional rates, total probability gives $\mathbb{E}\bar A=l+(h_1-l)\pi$. This is binary label-shift estimation~\cite{shift} with a directory-specific proxy. A small separation $h_1-l$ magnifies sampling error. All fitted splits have positive separation. A deployment with indistinguishable rates should abstain from correction.
+
+\paragraph{Prior correction.}
+Odds adds $\operatorname{logit}(\tilde\pi)-\operatorname{logit}(\pi_0)$ to seen candidates, with $\tilde\pi$ clipped to $[0.01,0.99]$. Under pure prior shift this is the change in log odds between a seen and an unseen hypothesis. Our pairwise comparison uses pointwise tree logits as a surrogate for log posterior scores. This approximation gives no guarantee of improved ranking.
+
+\paragraph{When to distrust the correction.}
+An observed rate far outside $[l,h_1]$ is evidence against the assumed shift model itself. Write $r(m)=\sqrt{\log(120)/(2m)}$. Use a fallback when
+\begin{align}
+ \bar A+r(n)&<l-r(n_0)\quad\text{or}\\
+ \bar A-r(n)&>h_1+r(n_1),
+\end{align}
+where $n_j$ counts calibration requests in group $j$. In the first case we place unseen candidates first and in the second we place seen candidates first. Each partition is ordered by $P$. Otherwise we retain Odds. We call the resulting rankers AdaptRidge and AdaptPooled according to the base scorer.
+
+To see the motivation, under independent Bernoulli observations the two-sided Hoeffding bound for any one estimated rate is $2\exp(-2mr(m)^2)=1/60$. A union bound over three rates gives at most 5\% probability of a false trigger when their population means satisfy the mixture model. Requests can share templates and targets, so we treat this as a design rule. The argument does not establish that the fallback order is correct. Tests below expose cases where a simpler boundary rule fails.

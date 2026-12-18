@@ -1,0 +1,45 @@
+\section{Retrieval through shared tools}
+\label{sec:method}
+For a request $q$, a catalog $\mathcal A$ and a history of request--profile pairs $(q_i,a_i)$, the task is to return ten profiles. Each profile $a$ is a set of tools $T_a$. The catalog is known in advance, including all tools of profiles that have yet to receive a request. A profile is \emph{seen} when it occurs as a target in the history. The system has no access to the seen status of the correct answer at inference time.
+
+\paragraph{Profile evidence.}
+We concatenate tool names and descriptions in catalog order. One scorer uses cosine similarity between unigram TF--IDF vectors with logarithmic term frequency~\cite{tf}. The second uses BM25~\cite{bm} with $k_1=1.2$, $b=0.75$, and inverse document frequency $\log((N+1)/(n_w+0.5))$ for a term appearing in $n_w$ of $N$ profiles. Repeated query terms count repeatedly in BM25. We lowercase and retain word tokens of at least two characters. A profile score $P$ averages these two score vectors after separate normalization. Throughout, $m(x)=x/\max(10^{-12},\max_j x_j)$ normalizes a vector for a single request.
+
+\paragraph{Direct history.}
+A separate TF--IDF model uses unigrams and bigrams occurring in at least two historical requests. Let $s_i$ denote cosine similarity to $q_i$ and $K$ index the 64 largest similarities. We assign profile $a$ the vote
+\begin{equation}
+ h_a=\sum_{i\in K}\mathbf{1}[a_i=a]s_i^4.
+\end{equation}
+The exponent concentrates mass on close matches. For example, doubling similarity multiplies a vote by sixteen. Both 64 and the exponent are fixed design choices. The direct baseline scores $P+\alpha m(h)$. An unseen profile has $h_a=0$, even when every tool it offers appears in the history.
+
+\paragraph{Cross-profile votes.}
+Let $B_{at}=\mathbf{1}[t\in T_a]$ and $d_t=\sum_a B_{at}$ be the number of catalog profiles offering tool $t$. Define
+\begin{align}
+ z_{at} &= \frac{B_{at}d_t^{-\gamma/2}}
+ {\sqrt{\sum_{u\in T_a}d_u^{-\gamma}}},\\
+ G_{ab} &= \mathbf{1}[a\ne b]\sum_t z_{at}z_{bt}.
+\end{align}
+The plain projection ($\gamma=0$) uses cosine similarity between binary tool sets. The weighted projection ($\gamma=1$) reduces the numerator contribution of a widely shared tool, with a corresponding change in the two norms. Removing the diagonal prevents a historical profile from voting for itself through this channel. Distinct profiles can still reinforce one another. We score all catalog entries with
+\begin{equation}
+ S=P+\alpha m(h)+\beta m(Gh).
+ \label{eq:score}
+\end{equation}
+We store the symmetric $G$ as a sparse matrix with 2,609,970 nonzero off-diagonal entries. Each request activates at most 64 columns before projection. The graph depends only on public catalog membership. All query-dependent history scores use the training partition.
+
+\paragraph{When can transfer help?}
+Suppose the target contains tools $\{x,y\}$ and a neighbor votes for $\{x,z\}$. Plain projection sends half the vote to the target before score normalization. It sends exactly the same amount to $\{x,w\}$, so textual evidence may still be needed to distinguish the two. More generally, if no historical tool overlaps the target, its transfer score is zero. For fixed $\alpha$ and nonnegative $\beta$, adding transfer then leaves its own score unchanged and can only increase competitors' scores. Its rank cannot improve under a fixed tie rule. This prediction is testable with the fixed-weight controls. It does not apply when $\alpha$ is retuned.
+
+\input{approach}
+\section{Experimental protocol}
+\paragraph{Data and scope.}
+We use the cleaned JSONL release of AgentSelect Part II~\cite{agent}. It contains 76,143 query records and 76,139 rankings. We join by query ID and exclude the four requests without rankings. Each retained ranking identifies one toolkit. The full catalog contains 34,230 distinct sets built from 12,099 tool names. We look up descriptions in the released tool dictionary. Every name has an entry. Profiles have no varying backbone in this experiment.
+
+\paragraph{First-turn evaluation.}
+Some source records contain assistant responses, which could reveal actions taken after the request. We remove the initial user prefix, truncate at the first newline-delimited assistant marker (\texttt{AI:}), strip a trailing \texttt{Begin!} marker, lowercase and collapse whitespace. This yields 75,598 distinct nonempty texts. Grouping exact matches prevents identical normalized requests from crossing partitions. Near duplicates and common templates can still cross.
+
+We interpret the SHA-256 digest of each normalized UTF-8 request as an integer modulo ten. Residues 0--7 form history, 8 validation and 9 test. The primary split has 61,047, 7,653 and 7,439 records respectively. A second split prepends the literal string \texttt{replication} before hashing and yields 60,686, 7,775 and 7,678 records. It reuses the same corpus and measures split sensitivity. Neither split reproduces the original leaderboard protocol.
+
+\paragraph{Selection and metrics.}
+We choose $\alpha$ and $\beta$ on validation Hit@10 from $\{0,1/8,1/4,1/2,1,2,4\}$, breaking ties by smaller $\alpha$ then smaller $\beta$. Direct fixes $\beta=0$. The two fixed controls use the selected direct $\alpha$ and $\beta=1/2$. Standalone scores isolate individual channels. Each split is tuned separately without adding validation records to history.
+
+We compute the labeled target's rank against every catalog entry. Equal scores favor earlier catalog rows. A nonpositive target score counts as a miss, preventing arbitrary credit for absent evidence. Hit@$k$ is the fraction ranked within $k$. MRR@10 averages reciprocal rank, assigning zero beyond ten. Because each record has one label, Hit@10 also equals recall at ten for the recorded target. Other configurations may succeed in practice. We measure recovery of the recorded set and perform no tool calls.

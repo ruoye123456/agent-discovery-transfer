@@ -1,0 +1,13 @@
+.venv/
+Dataset/
+*.zip
+__pycache__/
+paper/probe.*
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+cache/
+
+.ruff_cache/

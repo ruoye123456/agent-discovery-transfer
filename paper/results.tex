@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+&\multicolumn{3}{c}{All profiles}&\multicolumn{3}{c}{Seen targets}&\multicolumn{3}{c}{Unseen targets}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR\\
+\midrule
+\multicolumn{10}{l}{\textit{Primary split \quad 7,439 test records}}\\
+\tableinput primary.tex
+\midrule
+\multicolumn{10}{l}{\textit{Second split \quad 7,678 test records}}\\
+\tableinput repeat.tex
+\bottomrule
+\end{tabular}
+\caption{Full-catalog test results. H denotes Hit and MRR is truncated at ten. All values are multiplied by 100. Profile averages the two text scores. Direct adds historical votes. Plain and Weighted add cross-profile votes to Direct with independent validation tuning. Alone uses only the indicated graph channel. Fixed controls match the tuned ranks exactly and share their rows.}
+\label{tab:results}
+\end{table*}
+
+\input{discussion}

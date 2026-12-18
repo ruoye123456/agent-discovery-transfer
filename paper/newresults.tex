@@ -1,0 +1,79 @@
+\paragraph{Reranking and leakage controls.}
+In the follow-up experiments we freeze the shortlist recipe and use residue 8 for supervised calibration. The two mixed splits are exploratory because their aggregate results motivated the follow-up. We separately reserve entire target profiles using SHA-256 of the string \texttt{blocked/} followed by the source agent ID, keeping residues 0 and 1 modulo ten for testing. We purge non-test records whose normalized request occurs in test. Among the remainder, query residue 9 supplies calibration and all other residues supply history. In a repeat we prepend \texttt{confirm} before both hashes. The first partition has 54,555 historical, 5,866 calibration, 15,500 test and 218 purged records. The repeat has 55,234, 6,090, 14,724 and 91 respectively. We fixed the method before running the repeat. Records can recur across experiments.
+
+\paragraph{Evaluation.}
+TextPool and PlainPool rerank the common pool by $P$ and $S$. Given a shortlist we break score ties by catalog order even for zero scores. Missed targets receive zero credit throughout. The two candidate-selection steps use array partitioning with the locked NumPy version. We estimate one prior per test batch, so adaptation requires unlabeled batch access. Intervals use 10,000 paired bootstrap draws of target profiles with replacement, retaining all associated requests. Scores and fitted priors are fixed during resampling. Intervals describe test variation conditional on those fits.
+
+\newcommand{\panel}[4]{%
+\multicolumn{10}{l}{\textit{#1}}\\
+&\multicolumn{3}{c}{#2}&\multicolumn{3}{c}{#3}&\multicolumn{3}{c}{#4}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR\\
+\midrule}
+\begin{table*}[t]
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr}
+\toprule
+\panel{A. All test requests}{Primary}{Second}{Profile holdout}
+\tableinput scores.tex
+\midrule
+\panel{B. Conditional performance}{Primary seen}{Primary unseen}{Second unseen}
+\tableinput cold.tex
+\bottomrule
+\end{tabular*}
+\caption{AgentSelect retrieval, in percent. H denotes Hit and MRR is truncated at ten. All methods share the same candidate generator. Odds and AdaptRidge coincide here because the fallback does not trigger. The holdout has no seen targets. Table~\ref{tab:results} reports the underlying full-catalog retrieval experiments.}
+\label{tab:main}
+\end{table*}
+
+\section{What changes when reuse becomes rare?}
+\paragraph{Mixed requests.}
+Table~\ref{tab:main} shows why top-one and shortlist retrieval should be reported together. PlainPool achieves 81.44\% Hit@10 on the primary split but ranks just 0.53\% of unseen targets first. Pooled lifts the latter to 46.74\%, while seen Hit@1 falls from 70.58\% to 68.88\%. The pool covers 86.75\% of all primary targets and 78.02\% of unseen ones. Improving reranking alone cannot recover the missing 21.98\% of unseen targets.
+
+\paragraph{Attribution ablation.}
+Replacing Pooled with Ridge adds 0.62 points of primary Hit@1, with a 95\% interval of $[0.07,1.17]$. Against the matched Marginal representation the difference is 0.51 points $[-0.04,1.05]$. Marginal slightly outperforms Ridge on the second split. The results do not establish a systematic advantage of signed attribution over ordinary tool voting. The adjusted Pooled control lets us isolate the value of reuse correction even if attribution contributes little.
+
+\paragraph{Profile holdout.}
+The primary mixed split estimates a seen fraction of 0.645 compared with the observed 0.672. The second estimates 0.697 compared with 0.681. The corresponding Hit@1 changes from Ridge to AdaptRidge are small, $+0.11$ and $-0.07$ points. On the profile holdout, the text winner has history for 46.77\% of queries. Calibration rates are 43.23\% and 82.80\%, implying a seen fraction of 8.95\% although the true value is zero. This imperfect estimate still raises Hit@1 from 33.87\% to 47.43\%, a paired improvement of 13.55 points $[12.10,14.81]$. AdaptPooled reaches 47.36\%. Thus most of the benefit comes from changing the preference for reuse.
+
+\input{confirmation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.9\linewidth]{stress.pdf}
+\caption{Controlled shifts in the seen fraction. Each point averages 30 subsamples of 1,000 requests from a mixed split. Bars show one standard deviation across overlapping subsamples. Boundary switches to partitioned text ranking whenever the estimated prior clips to zero or one.}
+\label{fig:shift}
+\end{figure*}
+\paragraph{Changing only the test mixture.}
+To distinguish a shift in reuse from a change in historical data, we keep the trained model and historical index fixed. For each fraction in Fig.~\ref{fig:shift} we sample seen and unseen requests without replacement within each batch. Only the evaluation sampler accesses labels. At 25\% seen, AdaptRidge raises mean Hit@1 from 53.07\% to 58.23\% on the primary split and from 53.14\% to 58.51\% on the second. At 75\% seen it loses 0.26 points on the second split. Adjustment has little to offer near the calibration mix.
+
+A preliminary rule switched to partitioned text ranking as soon as the estimated prior reached either boundary. In the all-seen second split this drops mean Hit@1 to 37.01\%. Sampling variation can push the proxy just past the calibration endpoint even under valid label shift. This observation motivated the interval check, which retains historical ranking in that setting and yields 71.08\%. This experiment informed design and should be interpreted as a diagnostic.
+
+\input{holdtable}
+\section{Transfer to a different directory}
+\paragraph{External data.}
+We freeze the primary trees and calibration statistics and use the AgentSelect authors' MuleRun release~\cite{agent}. It pairs marketplace-derived profiles with synthetic requests. Of 1,080 inputs, 989 normalized strings remain after lowercasing and collapsing whitespace. We discard 66 strings associated with multiple agents and retain the first record of each remaining string. This leaves 923 requests for 50 targets among 59 candidates. Removing ambiguous requests may make the task easier.
+
+We partition by target ID hash modulo five. Each fold supplies test queries while the other four provide disjoint historical profiles. We rebuild the lexical index and graph on the new catalog. We pool the resulting out-of-fold proxy indicators to estimate a single external prior. No external label trains a tree. The external failure of the unadjusted model motivated the correction, so this is an exploratory transfer study.
+
+\paragraph{Paraphrases and dense baseline.}
+We sampled every tenth source record starting at the first and passed only the input strings to GLM-5.3-Flash via OpenCode Go. The prompt requests concise English reformulations preserving constraints. Of 108 outputs, 95 correspond to retained original IDs. We evaluate these with the original folds, a separate unlabeled prior and unchanged labels. Semantic equivalence is unverified. We include a cosine baseline using \texttt{text-embedding-3-small} embeddings of each request and the concatenated profile text. This baseline uses no local interaction history.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr}
+\toprule
+\panel{Frozen transfer to MuleRun}{Original (923)}{Matched original (95)}{Paraphrase (95)}
+\tableinput external.tex
+\bottomrule
+\end{tabular*}
+\caption{Cross-directory evaluation. All 59 candidates enter every ranking. Matched originals and paraphrases share IDs. AdaptPooled and AdaptRidge use the same fallback. The paired subset is easier than the full set for text retrieval.}
+\label{tab:mule}
+\end{table*}
+
+\paragraph{What drives recovery?}
+On the external originals (Fig.~\ref{fig:proxy}) the proxy is 0.122, well below the source interval between 0.515 and 0.921. Even odds correction leaves Ridge at 59.91\% Hit@1. The fallback reaches 86.46\% by prioritizing historically absent candidates and using profile text within each partition (Table~\ref{tab:mule}). Its advantage over TextPool is 6.39 points $[2.99,10.64]$. All external targets are absent from history by construction. This design strongly favors prioritizing unseen profiles once the shift is detected. It does not establish a general advantage over dense retrieval. On the matched pairs, the fallback retrieves 91 originals and 92 rewrites at rank one. One extra hit is insufficient evidence of improved paraphrase robustness.
+
+\section{Limitations and conclusion}
+The experiments distinguish identifying a recorded toolkit from executing a task. They establish neither tool compatibility nor the causal contribution of any tool. Near duplicates can survive exact grouping. The catalog is fully visible, supervision is positive-only, and cross-catalog labels are synthetic. We have no dense baseline on the large catalog. The confidence check can fail if the text winner becomes unreliable for reasons unrelated to reuse. A single incoming request also cannot provide a stable estimate of a new batch distribution.
+
+The clearest improvement comes from reconsidering how much historical support should count when the request mix changes. Learned reranking repairs a rank-one failure of direct voting. Estimating reuse then helps under profile holdout, while the extra value of local tool attribution is modest. A prospective test on time-ordered requests with execution outcomes would separate changing popularity from changes in actual capability.
