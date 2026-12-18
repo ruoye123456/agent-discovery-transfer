@@ -1,0 +1,578 @@
+[
+  [
+    "Check whether the campus gym is open this Saturday, then book a badminton court for two hours.",
+    "Look up current opening hours for university sports facilities.",
+    "Reserve a sports court for a specified date and duration.",
+    "Search the campus events calendar for upcoming activities"
+  ],
+  [
+    "Find out when my final exam is scheduled and add a reminder to my calendar the day before.",
+    "Retrieve a student's personal exam timetable from the university system.",
+    "Create a calendar event with a specified date and title.",
+    "Send email notifications to classmates about exam dates"
+  ],
+  [
+    "See if the library has the third edition of my statistics textbook, then place a hold on it.",
+    "Search the university library catalog for books by title and edition.",
+    "Place a reservation request on an available library item.",
+    "Purchase textbooks from the campus bookstore"
+  ],
+  [
+    "Check my remaining meal plan balance, then transfer ten dollars to my printing account.",
+    "Query a student's current meal plan balance.",
+    "Move funds between a student's campus accounts.",
+    "Load money onto a personal debit card from a bank"
+  ],
+  [
+    "Look up the writing center's drop-in hours and schedule a thirty-minute appointment next Wednesday.",
+    "Find published service hours for a specific campus support center.",
+    "Book an appointment slot with a campus service at a chosen time.",
+    "Post a question on the class discussion forum"
+  ],
+  [
+    "Find which parking lots near the science building have open spots, then register my car for a day permit.",
+    "Check real-time parking availability for campus lots by location.",
+    "Register a vehicle and issue a temporary campus parking permit.",
+    "Display a map of campus parking lot locations"
+  ],
+  [
+    "Check if my enrollment appointment window is open, then register me for the organic chemistry lecture section.",
+    "Retrieve a student's assigned enrollment window status.",
+    "Enroll a student in a specific course section if eligible.",
+    "Look up course prerequisites and descriptions in the catalog"
+  ],
+  [
+    "See whether the health center has any openings today, then book the earliest slot for a flu shot.",
+    "Check same-day appointment availability at the campus health center.",
+    "Reserve the earliest available appointment slot for a service.",
+    "Order prescription refills through the campus pharmacy"
+  ],
+  [
+    "Check how many pallets of the blue bins are in aisle 4, then tell the night crew to restock them before 6.",
+    "Look up current stock counts for items in a specified storage aisle",
+    "Send a scheduled message to a chosen work crew with a deadline",
+    "Generate printable pick lists for outbound orders"
+  ],
+  [
+    "Find which inbound shipment is delayed, then update its expected arrival date to next Tuesday in our records.",
+    "Track the status of incoming shipments and identify delays",
+    "Edit delivery date fields in inventory or shipment records",
+    "Calculate warehouse storage capacity from floor dimensions"
+  ],
+  [
+    "Pull last week's outbound order totals, then email a summary to the shift supervisors.",
+    "Retrieve weekly outbound order volume statistics",
+    "Compose and send an email with attached summary content to selected recipients",
+    "Create barcodes for new inventory items"
+  ],
+  [
+    "Check which forklifts are booked tomorrow morning, then reserve one for the 8 to 10 slot.",
+    "Query equipment reservation schedules for a given time range",
+    "Create a new reservation slot for available equipment",
+    "Log maintenance requests for warehouse machinery"
+  ],
+  [
+    "See if the packing station reported any faults today, then assign the maintenance team to fix it.",
+    "Review fault reports logged by workstations during a period",
+    "Dispatch a work order to a specified maintenance team",
+    "Reorder spare parts from the supplier catalog"
+  ],
+  [
+    "Count how many returns came in yesterday, then move those items back to sellable stock status.",
+    "Tally received return items processed on a given date",
+    "Change the stock status of listed items in the inventory system",
+    "Print return shipping labels for customers"
+  ],
+  [
+    "Look up the dock door schedule for Friday, then notify the carrier that their slot moved to door 7.",
+    "Retrieve loading dock door assignments and time slots",
+    "Send an outbound notification message to an external contact",
+    "Adjust staffing rosters for loading shifts"
+  ],
+  [
+    "Find the reorder point for shipping tape, then place a purchase order for twelve cases.",
+    "Look up reorder thresholds and current levels for supply items",
+    "Submit a purchase order for a specified quantity of goods",
+    "Update the storage location map for small supplies"
+  ],
+  [
+    "Look up which exhibits are on display this weekend and email the curator to ask about guided tour times.",
+    "Search a museum website for current exhibition schedules.",
+    "Compose and send an email asking about tour availability.",
+    "Add events to a shared calendar."
+  ],
+  [
+    "Find the admission prices for Friday and text my sister the total cost for four adults.",
+    "Look up ticket pricing on a museum's site.",
+    "Send a text message with a calculated total.",
+    "Calculate currency exchange rates."
+  ],
+  [
+    "Check if the planetarium show is sold out Saturday and book two tickets under my name.",
+    "Check event availability on a ticketing page.",
+    "Complete a purchase for two tickets online.",
+    "Reserve seats at a restaurant."
+  ],
+  [
+    "Search for the museum's holiday hours and update our family group chat with the schedule.",
+    "Find operating hours on an official website.",
+    "Post a message to a group chat.",
+    "Set reminders on a calendar."
+  ],
+  [
+    "Look up the new dinosaur exhibit dates and add them to my phone's calendar with a reminder.",
+    "Find exhibit dates on a museum website.",
+    "Create a calendar event with an alert.",
+    "Save web pages to bookmarks."
+  ],
+  [
+    "Check the gift shop's online catalog for a poster of the Impressionist wing and order it for pickup.",
+    "Browse an online store catalog for a product.",
+    "Place an order for in-store pickup.",
+    "Compare prices across retailers."
+  ],
+  [
+    "Find whether the museum offers student discounts and reply to my classmate's message with the details.",
+    "Locate discount information on a website.",
+    "Reply to a received message with details.",
+    "Fill out online application forms."
+  ],
+  [
+    "Search the events page for next month's lecture series and register me for the first session.",
+    "Find upcoming event listings on a website.",
+    "Submit a registration form for an event.",
+    "Download event brochures."
+  ],
+  [
+    "Check when the next bus leaves from Central Station, then message my roommate the departure time.",
+    "Look up live departure times for a specified bus stop or route.",
+    "Send a text message with given content to a saved contact.",
+    "Post an update to my public social media feed."
+  ],
+  [
+    "Find out if the metro line to the airport is running this weekend and email the answer to my travel group.",
+    "Check service status and planned disruptions for a named metro or rail line.",
+    "Compose and send an email with given content to given addresses.",
+    "Create a calendar event with the service information."
+  ],
+  [
+    "Compare ticket prices for tomorrow's train to Boston, then book the cheapest one for two adults.",
+    "Search fare prices and schedules for trains between two stations on a date.",
+    "Purchase tickets for a specified journey, date, and number of passengers.",
+    "Reserve a hotel room near the destination station."
+  ],
+  [
+    "Work out the fastest route to the museum by tram, then set a reminder to leave twenty minutes before departure.",
+    "Plan a public transport route between two addresses and estimate travel time.",
+    "Create a timed reminder notification for a specified time.",
+    "Calculate driving directions and travel time by car."
+  ],
+  [
+    "Check my transit card balance and, if it's under ten dollars, top it up by twenty.",
+    "Retrieve the current stored balance on a user's transit fare card.",
+    "Add funds to a transit fare card using a saved payment method.",
+    "Check the balance of my linked bank checking account."
+  ],
+  [
+    "See if the ferry to the island is cancelled today, then call the ticket office number listed on their site.",
+    "Check current service alerts and cancellations for a named ferry route.",
+    "Dial a phone number and place a call on the user's device.",
+    "Send an email to the ferry company's support address."
+  ],
+  [
+    "Find bike-share stations near my office with available bikes, then add the closest one to my favorites list.",
+    "Look up nearby bike-share stations and their current bike and dock availability.",
+    "Save a specified location to the user's favorites list.",
+    "Get walking directions to a specified address."
+  ],
+  [
+    "Check whether tonight's last train to Riverside is delayed, then text my sister that I'll be late if it is.",
+    "Check real-time delay status for a specified train service.",
+    "Send a text message with given content to a saved contact.",
+    "Check the weather forecast for Riverside tonight."
+  ],
+  [
+    "Check how much I spent on food orders last month, then email the summary to my accountant.",
+    "Retrieve a customer's order spending history for a date range.",
+    "Compose and send an email with an attachment to a given address.",
+    "Export order data into a spreadsheet file."
+  ],
+  [
+    "Find out if my order from tonight is delayed, and if so, message the restaurant to ask why.",
+    "Look up the live delivery status of a customer's order.",
+    "Send a direct message to a restaurant on behalf of a customer.",
+    "Post a public review on the restaurant's page."
+  ],
+  [
+    "Apply my saved promo code to tomorrow's scheduled grocery delivery, then confirm the new total by text.",
+    "Modify an upcoming scheduled order to apply a discount code.",
+    "Send an SMS message with order details to a customer's phone.",
+    "Generate a printable PDF receipt of the order."
+  ],
+  [
+    "Reorder my usual Friday dinner, but change the delivery address to my office.",
+    "Place a repeat order using a customer's saved order history.",
+    "Update the delivery address on an active order.",
+    "Create a new user account with a different address."
+  ],
+  [
+    "See which nearby restaurants are open right now, then reserve a courier pickup for my return package.",
+    "Search restaurant availability and opening hours near a location.",
+    "Schedule a courier pickup for a package at a specified time.",
+    "Book a table reservation at a restaurant."
+  ],
+  [
+    "Refund my cancelled order to my original payment method, then notify me when it's processed.",
+    "Process a refund to a customer's original payment method.",
+    "Send a push notification when a refund status changes.",
+    "Issue a promo code as compensation for a cancelled order."
+  ],
+  [
+    "Tip my driver five dollars for the last delivery, then rate the experience with a short comment.",
+    "Add a tip charge to a completed delivery order.",
+    "Submit a rating and written comment for a finished delivery.",
+    "File a formal complaint about a delivery driver."
+  ],
+  [
+    "Compare tonight's dinner total against my weekly food budget, then pause my subscription if I'm over.",
+    "Summarize a customer's order spending against a stated budget.",
+    "Pause or resume a customer's subscription plan on request.",
+    "Cancel a single upcoming order without affecting the subscription."
+  ],
+  [
+    "Book me a personal training session for Tuesday morning and check if my membership is still active.",
+    "Reserve personal training appointments from the gym's schedule.",
+    "Look up a member's current membership status and expiration date.",
+    "Renew or purchase new gym memberships online."
+  ],
+  [
+    "Freeze my gym membership for next month and email me the updated billing amount.",
+    "Place a temporary hold or freeze on a gym membership.",
+    "Calculate and report upcoming billing charges for an account.",
+    "Cancel memberships and process refund requests."
+  ],
+  [
+    "Sign my friend up for the Saturday spin class and add her to the guest list for open house.",
+    "Register members into scheduled fitness classes.",
+    "Add guests to gym event attendance lists.",
+    "Track class attendance and send reminders to participants."
+  ],
+  [
+    "Update my contact phone number on file and tell me when my locker rental expires.",
+    "Edit member profile details like phone and address.",
+    "Check locker rental records and expiration dates.",
+    "Assign or release lockers in the changing room."
+  ],
+  [
+    "Schedule a body composition assessment this week and print my latest workout plan.",
+    "Book fitness assessment appointments with trainers.",
+    "Retrieve and print stored workout plans for a member.",
+    "Analyze body composition results and give recommendations."
+  ],
+  [
+    "Reserve the badminton court for Friday at six and confirm the instructor is available then.",
+    "Book sports court reservations by date and time.",
+    "Check instructor availability for specific time slots.",
+    "Hire or onboard new fitness instructors."
+  ],
+  [
+    "Cancel my Thursday yoga class booking and register me instead for the Wednesday evening one.",
+    "Cancel existing class reservations for a member.",
+    "Register members into scheduled fitness classes.",
+    "Publish the weekly class timetable online."
+  ],
+  [
+    "Top up my account with ten session credits and send me the receipt by text message.",
+    "Add prepaid session credits to a member's account.",
+    "Send receipts and confirmations by text message.",
+    "Process payments and handle billing disputes."
+  ],
+  [
+    "Find the trailer for the movie I watched last and add it to my watchlist.",
+    "Retrieve the user's most recently watched movie title.",
+    "Add a specified video to the user's watchlist.",
+    "Download videos for offline viewing."
+  ],
+  [
+    "Check if the new season of that crime drama is out, and if so start playing episode one.",
+    "Look up whether a new season of a specified show has been released.",
+    "Start playback of a specified episode.",
+    "Recommend similar shows based on viewing history."
+  ],
+  [
+    "Set the app to dark mode and then resume the documentary I was halfway through.",
+    "Change the app's display theme setting to dark mode.",
+    "Resume playback of the user's partially watched title.",
+    "Adjust video playback quality settings."
+  ],
+  [
+    "Look up who directed that sci-fi film and queue their other movie from last year for tonight.",
+    "Find the director of a specified film.",
+    "Add a specified title to the playback queue.",
+    "Search for cast biographies and filmography details."
+  ],
+  [
+    "Cancel my subscription downgrade I requested yesterday and turn on subtitles for my profile.",
+    "Cancel a pending subscription plan change on the account.",
+    "Enable subtitles for the user's profile.",
+    "Manage payment methods on the account."
+  ],
+  [
+    "See how many episodes are left in this season and remind me when the finale drops.",
+    "Count remaining unreleased episodes in a specified season.",
+    "Create a reminder for a future release date.",
+    "Send notifications for new episodes of followed shows."
+  ],
+  [
+    "Rate the last thing I finished two stars and find something similar to watch now.",
+    "Submit a two-star rating for the user's most recently completed title.",
+    "Find and start a title similar to a given show.",
+    "Clear the user's viewing history."
+  ],
+  [
+    "Check my data usage this month and lower streaming quality to save bandwidth.",
+    "Report the user's streaming data usage for the current month.",
+    "Change the streaming quality setting to a lower option.",
+    "Monitor internet connection speed during playback."
+  ],
+  [
+    "Find the cheapest paperback edition of War and Peace and add it to my cart.",
+    "Search the catalog and compare prices across editions of a given book title.",
+    "Add a specified book item to the shopping cart.",
+    "Retrieve the customer's saved shipping addresses from their account."
+  ],
+  [
+    "Order the newest mystery novel by that author I bought last spring as a gift.",
+    "Look up a customer's past orders and identify a book purchased in a given season.",
+    "Place a new order for a specific book with gift wrapping selected.",
+    "Compose a personalized gift message card for the recipient."
+  ],
+  [
+    "Check if the hardcover sequel to Dune is in stock and reserve a copy for pickup.",
+    "Query inventory levels for a specific book format and title.",
+    "Create a store pickup reservation for an in-stock item.",
+    "Process an immediate payment charge to the customer's card."
+  ],
+  [
+    "Cancel my order from Tuesday and refund it to my original payment method.",
+    "Locate a customer's recent order by date and view its details.",
+    "Cancel an order and issue a refund to the original payment method.",
+    "Update the delivery address on an order already in transit."
+  ],
+  [
+    "Apply my birthday reward points to this order and check out with standard shipping.",
+    "Retrieve the customer's available loyalty reward points balance.",
+    "Complete checkout for the current cart with a chosen shipping speed.",
+    "Redeem a promotional discount code entered at checkout."
+  ],
+  [
+    "Track the package with my poetry anthology and message the seller about the delay.",
+    "Look up shipment tracking status for a customer's order.",
+    "Send a message to the seller regarding an order issue.",
+    "Escalate the case to the marketplace dispute resolution team."
+  ],
+  [
+    "Return the damaged cookbook from my last delivery and request a replacement copy.",
+    "Find a customer's most recent delivered order and its items.",
+    "Start a return for a damaged item and request a replacement shipment.",
+    "Print a prepaid return shipping label for the package."
+  ],
+  [
+    "Add the large-print Bible my mom ordered in March to her wishlist and set a price alert.",
+    "Search a customer's order history to find a specific past purchase.",
+    "Add a book to a wishlist and enable a price drop alert for it.",
+    "Subscribe the account to weekly promotional email newsletters."
+  ],
+  [
+    "Book a double room for two nights starting Friday, then arrange an airport pickup for our arrival.",
+    "Can reserve hotel rooms for specified dates and room types",
+    "Can arrange chauffeured airport transfer services for guests",
+    "Can book restaurant tables and recommend local dining options"
+  ],
+  [
+    "Check if a king suite is free next weekend and hold it with my loyalty points.",
+    "Can check real-time room availability for given dates",
+    "Can apply loyalty points to confirm and hold bookings",
+    "Can look up current room prices and seasonal discounts"
+  ],
+  [
+    "Add a late checkout to my reservation tomorrow and order room service breakfast for 7 am.",
+    "Can modify existing reservations to change checkout times",
+    "Can place food orders for scheduled in-room dining delivery",
+    "Can update guest contact details on the reservation file"
+  ],
+  [
+    "Cancel my booking for the 14th and email me a confirmation of the refund amount.",
+    "Can cancel hotel reservations and release the booked rooms",
+    "Can send emails confirming refund amounts to guests",
+    "Can process new bookings and take payment card details"
+  ],
+  [
+    "Find out if the spa has openings Saturday afternoon and book a couples massage for us.",
+    "Can check appointment slot availability in the spa schedule",
+    "Can reserve spa treatment appointments for specified guests",
+    "Can book fitness class sessions and gym time slots"
+  ],
+  [
+    "Extend our stay by two extra nights and request a crib in the room for our baby.",
+    "Can extend existing reservations by additional nights",
+    "Can add special amenity requests like cribs to rooms",
+    "Can upgrade rooms to higher categories for a fee"
+  ],
+  [
+    "Look up the conference room rates and reserve the largest one for Tuesday morning.",
+    "Can retrieve pricing information for meeting and event spaces",
+    "Can reserve conference rooms for specified dates and times",
+    "Can cater events with coffee breaks and lunch menus"
+  ],
+  [
+    "Check the weather forecast for our check-in day and suggest indoor activities nearby if it rains.",
+    "Can retrieve weather forecasts for specific dates and locations",
+    "Can recommend and look up indoor attractions in the local area",
+    "Can book sightseeing tours and outdoor excursion tickets"
+  ],
+  [
+    "Open an issue on my repo describing the login bug, then assign it to Dana.",
+    "Create a new issue with a given title and description in a repository.",
+    "Assign an existing issue to a specified user in a repository.",
+    "Add a comment mentioning a user to an existing issue."
+  ],
+  [
+    "Fork the main repository of the project I follow, then clone it to my laptop.",
+    "Fork an existing repository into the user's account.",
+    "Clone a repository to the user's local machine over the network.",
+    "Download a repository's release archive to the local machine."
+  ],
+  [
+    "Merge pull request number 42, then delete its branch afterwards.",
+    "Merge an open pull request into its target branch.",
+    "Delete a specified branch from the repository.",
+    "Close an open pull request without merging it."
+  ],
+  [
+    "Star the trending data visualization repo, then add it to my favorites list.",
+    "Star a public repository on behalf of the user.",
+    "Add a starred repository to a named user-defined list.",
+    "Follow the owner of a repository."
+  ],
+  [
+    "Create a new private repository called experiments, then push my local code folder to it.",
+    "Create a new private repository under the user's account.",
+    "Push local files from a folder to a specified remote repository.",
+    "Upload a single file through the web interface to a repository."
+  ],
+  [
+    "Check who has open review requests on my pull requests, then ping each reviewer.",
+    "List pull requests awaiting review from a specified user.",
+    "Send a direct message or mention requesting review from specific users.",
+    "List all collaborators with write access to a repository."
+  ],
+  [
+    "Archive the old dashboard repository, then update the team wiki page linking to it.",
+    "Archive a specified repository owned by the user.",
+    "Edit and save changes to a wiki page in a repository.",
+    "Update the repository description shown on its main page."
+  ],
+  [
+    "Compare the last two release tags and publish release notes summarizing the changes.",
+    "Retrieve the changelog or commit history between two tagged releases.",
+    "Create and publish a release with notes on a repository.",
+    "Generate a diff of file changes between two branches."
+  ],
+  [
+    "Book a midsize sedan for pickup Friday morning, then email me the confirmation details.",
+    "Reserve a rental vehicle for a specified date and time",
+    "Send an email with given content to a recipient",
+    "Compose and send text messages from a phone"
+  ],
+  [
+    "Check whether any SUVs are available next weekend and text me the cheapest daily rate.",
+    "Query vehicle availability for given dates",
+    "Send a text message with given content to a phone number",
+    "Look up fuel prices at nearby gas stations"
+  ],
+  [
+    "Extend my current rental by two days and update the total charge on my account.",
+    "Modify an existing rental reservation to change return dates",
+    "Update billing amounts on a customer account",
+    "Track a shipment to its delivery address"
+  ],
+  [
+    "Cancel my reservation for Monday and refund the deposit to my card.",
+    "Cancel an existing vehicle reservation",
+    "Process a refund to a customer's payment card",
+    "Book a new reservation for a different vehicle"
+  ],
+  [
+    "Reserve a van for Saturday, then arrange roadside assistance coverage for the rental period.",
+    "Book a rental vehicle for a chosen date",
+    "Add roadside assistance coverage to a rental contract",
+    "Schedule an oil change at a service center"
+  ],
+  [
+    "Compare weekly rates for compact cars at the airport branch and add the best one to my booking.",
+    "Retrieve weekly rental rates for vehicle classes at a branch",
+    "Attach a chosen vehicle to an existing booking",
+    "Calculate mileage between two cities"
+  ],
+  [
+    "Switch my pickup location to downtown and notify the branch manager of the change.",
+    "Change the pickup location on an existing reservation",
+    "Send an internal notification message to a staff member",
+    "Renew a driver's license record"
+  ],
+  [
+    "Get me a quote for a three-day truck rental and schedule delivery of the truck to my office.",
+    "Generate a price quote for a rental of specified duration",
+    "Schedule vehicle delivery to a given address",
+    "Print an invoice for a completed rental"
+  ],
+  [
+    "Translate this French contract into English and send the translation to our client by email.",
+    "Translate French documents into fluent English",
+    "Send emails with file attachments to specified recipients",
+    "Notarize documents for official certification"
+  ],
+  [
+    "Convert the scanned Japanese brochure into editable text and translate it into German.",
+    "Extract text from scanned images using recognition software",
+    "Translate Japanese text into accurate German",
+    "Print documents on office printers"
+  ],
+  [
+    "Take the Spanish audio interview, transcribe it, and produce an English transcript for the archive.",
+    "Transcribe Spanish audio recordings into written text",
+    "Translate Spanish transcripts into English and save them as files",
+    "Record new audio using microphones"
+  ],
+  [
+    "Translate the Italian website copy into Dutch and upload the finished pages to the site.",
+    "Translate Italian marketing copy into Dutch",
+    "Upload and publish content to websites",
+    "Design website layouts and graphics"
+  ],
+  [
+    "Proofread the Russian user manual and then format it as a printable PDF booklet.",
+    "Proofread and correct Russian technical documents",
+    "Convert documents into formatted PDF files",
+    "Translate Russian text into other languages"
+  ],
+  [
+    "Find the certified translator's invoice from last month and forward it to the accounts department.",
+    "Search email archives to locate specific attachments",
+    "Forward emails to internal departments",
+    "Prepare invoices for billing"
+  ],
+  [
+    "Translate the Portuguese press release into English and post it on the company's news page.",
+    "Translate Portuguese press releases into English",
+    "Publish articles on content management systems",
+    "Write original press releases from scratch"
+  ],
+  [
+    "Check the Korean subtitle file against the video timing and burn the subtitles into the final clip.",
+    "Verify subtitle timing against video playback",
+    "Encode subtitles permanently into video files",
+    "Translate Korean dialogue into English"
+  ]
+]

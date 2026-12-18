@@ -1,5 +1,7 @@
 # Can these agents finish the task?
 
+**New** · [Use the text-only ModernBERT or MiniLM judge](generalist/) for unfamiliar teams and free-form English skills. This page describes the earlier catalog-based model.
+
 Given an English task and the union of a team's skills, the service returns one JSON boolean. A team that can search flights and book hotels may still lack the ability to **book a flight**. This model estimates whether at least one required operation is missing before an orchestrator spends money running the team.
 
 [Model files](model/) · [Per-request results](results/) · [Exact Go prompt](go.py) · [Repository](../README.md)

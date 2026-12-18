@@ -1,0 +1,25 @@
+task	shared	required	substitute
+Find my flight to Oslo and check me in.	Look up the passenger's upcoming flights.	Check a passenger in for an existing reservation.	Read the check-in deadline for an existing reservation.
+Take a snapshot of the staging database and restore it on the test cluster.	Create a database snapshot.	Restore a database snapshot onto another cluster.	List the snapshots available for restoration.
+Transcribe the meeting recording and email the transcript to Sam.	Convert recorded speech to text.	Send an email with a text body.	Create an unsent email draft.
+Locate the unpaid order for case 42 and cancel it.	Look up orders by support case number.	Cancel a pending order.	Check whether an order can be canceled.
+Find tomorrow's events and move the earliest one back an hour.	Read calendar events for a date.	Change the start time of an existing event.	Create a new calendar event.
+Get the latest sales spreadsheet and save a PDF copy in the shared drive.	Download the latest sales spreadsheet.	Export spreadsheets to PDF in the shared drive.	Export spreadsheets to CSV in the shared drive.
+Find the device with serial number X21 and restart it remotely.	Get device details by serial number.	Send a reboot command to a managed device.	Read a managed device's reboot history.
+Check today's forecast and text it to my phone.	Retrieve a daily weather forecast.	Send an SMS message.	Send an email message.
+Download the photo and remove its background.	Download an image from a URL.	Make an image background transparent.	Change an image's brightness.
+Read the latest build log and open a bug report with the first error.	Fetch the latest build log.	Create an issue in the project tracker.	Search existing issues in the project tracker.
+Find the team roster and grant each member access to folder A.	List the members of a team.	Add users to a folder's access list.	Read a folder's access list.
+Retrieve the speech recording and produce French subtitles with timestamps.	Transcribe speech with word timestamps.	Translate English sentences into French.	Detect the language of a sentence.
+Find the latest release and deploy it to production.	Get the most recent release artifact.	Deploy a release artifact to production.	Deploy a release artifact to staging only.
+Fetch the invoice and record its payment in our ledger.	Look up an invoice by number.	Post a payment entry to the ledger.	Read payment entries from the ledger.
+Look up my subscription and turn off automatic renewal.	Read subscription details.	Disable renewal for a subscription.	Show a subscription's renewal date.
+Find all duplicate photos and permanently delete the extra copies.	Identify duplicate photos.	Permanently erase selected photos.	Move selected photos to a recoverable trash folder.
+Read the latest sensor values and write them to a new database row.	Poll live sensor measurements.	Insert a database row.	Query a database row.
+Find a free table for two tonight and reserve it.	Check restaurant availability by party size.	Confirm a table booking.	Read a table booking.
+Get the text of the report and post it publicly on our website.	Download report text.	Publish a live website article.	Save a private article draft.
+Find the document and get a link that expires after one hour.	Search documents by title.	Create a sharing link with a custom expiration time.	Create a permanent sharing link only.
+Fetch the package manifest and print a shipping label.	Read shipment details by package ID.	Send a shipping label to a physical printer.	Preview a shipping label as an image.
+Read the signed contract and upload a copy to the client portal.	Download the signed contract.	Upload documents to the client portal.	Download documents from the client portal.
+Look up the customer and revoke their active sessions.	Search customers by email address.	Invalidate all active login sessions for a user.	List active login sessions for a user.
+Locate the recording and extract the audio as a WAV file.	Find a video recording by date.	Save the audio track of a video in WAV format.	Extract still frames from a video.

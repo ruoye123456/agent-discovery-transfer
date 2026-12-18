@@ -19,3 +19,4 @@ discovery/paper/*.out
 discovery/paper/*.bbl
 discovery/deploy/.venv/
 dist/
+decision/generalist/.venv/

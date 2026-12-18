@@ -2,7 +2,7 @@
 
 [中文阅读](discovery/docs/README.zh-CN.md) · [Paper (PDF)](discovery/paper/main.pdf) · [Download the model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Reproduce the study](discovery/README.md)
 
-[Binary skill decision model](decision/) · [Go benchmark](decision/results/metrics.csv)
+[Text-only skill judge](decision/generalist/) · [ModernBERT and MiniLM weights](https://github.com/ruoye123456/agent-discovery-transfer/releases/tag/skill-judge-v2.0.0) · [Gemini comparisons](decision/generalist/results/metrics.csv) · [Earlier catalog model](decision/)
 
 **Two retrieval agents return the same four passages. If one tool goes offline, which agent still finds everything needed to answer the question?**
 

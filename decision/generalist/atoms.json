@@ -1,0 +1,2306 @@
+{
+  "photo processing": [
+    [
+      "upscale the wedding batch to 4x resolution",
+      "increase image resolution of selected photos using upscaling",
+      "sharpen details on selected photos without changing size"
+    ],
+    [
+      "convert all PNG uploads to JPEG at 90% quality",
+      "change file format of images with specified compression level",
+      "compress existing JPEGs to reduce file size"
+    ],
+    [
+      "show me the EXIF metadata for the newest batch",
+      "read and display embedded photo metadata from recent uploads",
+      "edit EXIF metadata fields on recent uploads"
+    ],
+    [
+      "remove the background from the product shots",
+      "erase image backgrounds and return transparent cutouts",
+      "replace image backgrounds with a solid white fill"
+    ],
+    [
+      "tag every beach photo from June with 'vacation'",
+      "apply keyword labels to photos matching a date and subject",
+      "search photos tagged with 'vacation' from June"
+    ],
+    [
+      "generate a contact sheet of the raw folder",
+      "assemble thumbnails of a folder into one preview grid",
+      "export the raw folder as full-resolution copies"
+    ],
+    [
+      "watermark the client proofs with my studio logo",
+      "overlay a logo watermark on selected proof images",
+      "crop client proofs to remove the studio logo"
+    ],
+    [
+      "find all photos wider than 6000 pixels",
+      "query image library by dimension criteria and list matches",
+      "resize all photos wider than 6000 pixels"
+    ],
+    [
+      "color-correct the underexposed indoor shots",
+      "adjust exposure and white balance automatically on images",
+      "flag underexposed indoor shots for manual review"
+    ],
+    [
+      "archive everything older than last March to cold storage",
+      "move aged photo assets into long-term archive storage",
+      "permanently delete photo assets older than last March"
+    ],
+    [
+      "list which albums are missing cover images",
+      "report albums lacking a cover photo in the workspace",
+      "set default cover images on all empty albums"
+    ],
+    [
+      "strip location data from the street shoot before sharing",
+      "remove GPS metadata from selected photos prior to export",
+      "export selected photos with location data included"
+    ],
+    [
+      "rotate the landscape scans 90 degrees clockwise",
+      "apply a 90-degree clockwise rotation to selected images",
+      "auto-detect orientation on the landscape scans"
+    ],
+    [
+      "compare sharpness scores across the lens test series",
+      "analyze and rank image sharpness metrics across a set",
+      "apply uniform sharpening across the lens test series"
+    ]
+  ],
+  "music production": [
+    [
+      "export the finished mix as a 48kHz WAV file",
+      "Render audio stems to user-specified file formats and sample rates",
+      "Bounce a rough MP3 preview of the current project for sharing"
+    ],
+    [
+      "list all sample packs added to my library this month",
+      "Browse and retrieve metadata for imported sound libraries",
+      "Delete unused sample packs from the personal library"
+    ],
+    [
+      "raise the vocal track volume by 3 decibels",
+      "Adjust gain levels on individual tracks in a session",
+      "Apply a 3 decibel boost to the master bus output"
+    ],
+    [
+      "show me the current tempo and time signature of the project",
+      "Read project settings like tempo, meter, and key",
+      "Change the project tempo to 120 beats per minute"
+    ],
+    [
+      "duplicate the drum loop across the next eight bars",
+      "Copy and repeat audio or MIDI regions on a timeline",
+      "Quantize the drum loop to a sixteenth-note grid"
+    ],
+    [
+      "find every take recorded with the ribbon microphone yesterday",
+      "Search recording archives by date, source, and microphone",
+      "Rename yesterday's ribbon microphone takes with session codes"
+    ],
+    [
+      "mute the reverb return during the bridge section",
+      "Automate mute states for effect channels at chosen timestamps",
+      "Remove the reverb return channel from the mix entirely"
+    ],
+    [
+      "tag the bass takes that need retracking as 'redo'",
+      "Add status labels to recorded takes for review workflows",
+      "Show takes currently tagged as needing another pass"
+    ],
+    [
+      "import the reference track the client emailed yesterday",
+      "Pull audio files from connected mail into the session",
+      "Send the current mixdown to the client by email"
+    ],
+    [
+      "check the peak level of the master output on the last bounce",
+      "Report loudness and peak meter readings from rendered files",
+      "Normalize the master output to a target loudness level"
+    ],
+    [
+      "slide the synth pad so it starts half a bar later",
+      "Shift region start positions on the arrangement timeline",
+      "Trim the synth pad's ending by half a bar"
+    ],
+    [
+      "show which plugins are active on the guitar chain",
+      "List installed processors assigned to a given channel",
+      "Bypass all plugins on the guitar chain for A/B testing"
+    ],
+    [
+      "back up tonight's session folder to cloud storage",
+      "Copy project files to a linked remote storage location",
+      "Restore the previous backup version of tonight's session"
+    ],
+    [
+      "display the notes I left on the chorus arrangement",
+      "Retrieve annotation text attached to project sections",
+      "Add a new note to the chorus arrangement about harmonies"
+    ]
+  ],
+  "social networking": [
+    [
+      "mute my home feed for the next 12 hours",
+      "Temporarily silence posts from the main timeline on a schedule",
+      "Unfollow accounts whose posts clutter the home feed"
+    ],
+    [
+      "show me who unfollowed me this month",
+      "List recent followers who stopped following the account",
+      "Show the total follower count trend over the past month"
+    ],
+    [
+      "pin the birthday post to the top of my profile",
+      "Fix one selected post so it stays first on a profile",
+      "Highlight the birthday post as a story for 24 hours"
+    ],
+    [
+      "schedule this thread to post at 9am tomorrow",
+      "Queue a multi-part post for future publishing",
+      "Save the thread as a private draft for later review"
+    ],
+    [
+      "download the analytics report for my last 30 posts",
+      "Export performance metrics for recent published posts",
+      "Show a summary of engagement stats for the last 30 posts"
+    ],
+    [
+      "turn off replies on the announcement post",
+      "Restrict who can respond to one existing post",
+      "Hide the announcement post from the profile grid"
+    ],
+    [
+      "find trending hashtags in the fitness niche",
+      "Search for popular topic tags in a given category",
+      "Add trending fitness hashtags to the next scheduled post"
+    ],
+    [
+      "add the new intern as a moderator of the page",
+      "Grant moderation permissions to a user on a managed page",
+      "Invite the intern to like and follow the page"
+    ],
+    [
+      "list all pending follow requests",
+      "Retrieve accounts waiting for follow approval",
+      "Approve all pending follow requests at once"
+    ],
+    [
+      "delete the draft about the product launch",
+      "Permanently remove a saved unpublished post",
+      "Edit the product launch draft before it goes out"
+    ],
+    [
+      "check if the giveaway winner replied to my DM",
+      "Look up whether a specific direct message got a response",
+      "Send a follow-up direct message to the giveaway winner"
+    ],
+    [
+      "update the bio to mention the podcast",
+      "Change the profile description text",
+      "Add a link to the podcast in the profile website field"
+    ],
+    [
+      "show me posts I was tagged in this week",
+      "Retrieve recent mentions and tag notifications",
+      "Retweet the posts the account was tagged in this week"
+    ],
+    [
+      "archive the old community group",
+      "Set a managed group to inactive hidden state",
+      "Rename the community group to an archived label"
+    ]
+  ],
+  "online gaming": [
+    [
+      "mute voice chat for everyone except my party members",
+      "Can adjust per-channel voice chat permissions and mute settings",
+      "Can send an invite to friends to join your voice chat channel"
+    ],
+    [
+      "show me my top five most-played games this month",
+      "Can retrieve and summarize personal playtime statistics per game",
+      "Can reset playtime tracking data for the current month"
+    ],
+    [
+      "queue me a rematch against my last opponent",
+      "Can start a new matchmaking session using recent match parameters",
+      "Can view the match history against your last opponent"
+    ],
+    [
+      "rename my clan to Shadow Wolves",
+      "Can update the clan profile name and save changes",
+      "Can change your personal in-game display name"
+    ],
+    [
+      "list my pending friend requests",
+      "Can query incoming friend requests on the account",
+      "Can accept or decline incoming friend requests"
+    ],
+    [
+      "block that player who kept spamming chat",
+      "Can add a player to the account block list",
+      "Can report a player to moderation with a reason"
+    ],
+    [
+      "turn off notifications for game invites at night",
+      "Can update notification preferences and quiet hours settings",
+      "Can mute notifications for a single friend only"
+    ],
+    [
+      "what's my current ranked season rating",
+      "Can look up competitive ranking and rating details",
+      "Can register you for the upcoming ranked season"
+    ],
+    [
+      "equip the new skin I just unlocked on my rifle",
+      "Can change equipped cosmetic items on loadout gear",
+      "Can purchase a new skin from the item store"
+    ],
+    [
+      "redeem this code for the free loot crate",
+      "Can apply promotional codes to claim account rewards",
+      "Can check the contents of an unopened loot crate"
+    ],
+    [
+      "leave the tournament my team signed up for",
+      "Can withdraw a registered team from a scheduled event",
+      "Can view upcoming tournaments your team is registered in"
+    ],
+    [
+      "set my status to appear offline",
+      "Can toggle online visibility and presence settings",
+      "Can log the account out of all active sessions"
+    ],
+    [
+      "how many coins do I have left",
+      "Can query the account's virtual currency balance",
+      "Can spend coins to buy items from the store"
+    ],
+    [
+      "schedule the guild raid reminder for Friday 8pm",
+      "Can create scheduled reminders tied to guild events",
+      "Can send an immediate announcement message to the guild"
+    ]
+  ],
+  "smart home": [
+    [
+      "dim the living room lights to 40 percent",
+      "Adjust brightness level of a specified light zone",
+      "Turn on or off lights in a named room"
+    ],
+    [
+      "show me the current temperature in the bedroom",
+      "Read sensor values from a room climate monitor",
+      "Set a new target temperature on the thermostat"
+    ],
+    [
+      "lock the back door",
+      "Engage the bolt on a named exterior door lock",
+      "Check whether a door is currently locked"
+    ],
+    [
+      "is the garage door open right now?",
+      "Query open or closed status of a garage door controller",
+      "Close the garage door remotely"
+    ],
+    [
+      "pause the sprinkler system for the weekend",
+      "Temporarily disable an irrigation schedule until a date",
+      "Run the sprinklers immediately for ten minutes"
+    ],
+    [
+      "set the thermostat to 68 degrees",
+      "Change the target temperature on the climate control",
+      "Report the current indoor temperature reading"
+    ],
+    [
+      "turn off the porch light",
+      "Switch power state of a named outdoor light",
+      "Schedule the porch light to turn on at sunset"
+    ],
+    [
+      "which windows are open in the house?",
+      "List open or closed status of window contact sensors",
+      "Close a specific smart window remotely"
+    ],
+    [
+      "start the robot vacuum in the kitchen",
+      "Launch a cleaning cycle in a specified zone",
+      "Return the robot vacuum to its charging dock"
+    ],
+    [
+      "arm the security system in away mode",
+      "Change the armed state of the alarm panel",
+      "Show the recent motion detection event log"
+    ],
+    [
+      "play jazz on the living room speaker",
+      "Start music playback on a named speaker device",
+      "Adjust the volume on the living room speaker"
+    ],
+    [
+      "how much energy did the house use yesterday?",
+      "Retrieve daily power consumption totals from the meter",
+      "Turn off power to a specific smart plug"
+    ],
+    [
+      "schedule the coffee maker for 6:30 tomorrow",
+      "Create a timed start for a kitchen appliance",
+      "Brew a cup of coffee right now"
+    ],
+    [
+      "is the baby camera streaming properly?",
+      "Check live feed status of a named indoor camera",
+      "Save a snapshot from the baby camera"
+    ]
+  ],
+  "advertising": [
+    [
+      "pause the spring campaign until June 1st",
+      "Can temporarily deactivate scheduled ad campaigns on a set date",
+      "Can adjust the daily spending limit of active ad campaigns"
+    ],
+    [
+      "show me which ads got the most clicks last week",
+      "Can retrieve click performance metrics for individual ads",
+      "Can pause or resume running ad campaigns"
+    ],
+    [
+      "change the headline on the holiday banner ad",
+      "Can edit the copy text of published display advertisements",
+      "Can swap out the image on a published display advertisement"
+    ],
+    [
+      "list all campaigns targeting users in Germany",
+      "Can query campaigns filtered by geographic audience settings",
+      "Can create a new campaign with a geographic audience"
+    ],
+    [
+      "duplicate the retargeting campaign for a second audience",
+      "Can clone an existing campaign with a different audience segment",
+      "Can rename an existing campaign in the dashboard"
+    ],
+    [
+      "what's our total ad spend so far this month?",
+      "Can report cumulative budget spend across all campaigns",
+      "Can set or change monthly budget caps for campaigns"
+    ],
+    [
+      "update the bid strategy to maximize conversions",
+      "Can modify bidding settings on active campaigns",
+      "Can retrieve current bid strategy details for a campaign"
+    ],
+    [
+      "which audiences have the lowest conversion rate?",
+      "Can rank audience segments by conversion performance",
+      "Can delete underperforming audience segments"
+    ],
+    [
+      "schedule the video ad to run only on weekends",
+      "Can set day-of-week scheduling rules for ad delivery",
+      "Can pause a video ad outside its scheduled hours"
+    ],
+    [
+      "pull the impressions report for the October push",
+      "Can generate impression volume reports for a date range",
+      "Can export click-through reports for a date range"
+    ],
+    [
+      "swap the landing page link on the shoe ad",
+      "Can update destination URLs on running advertisements",
+      "Can change the headline text on running advertisements"
+    ],
+    [
+      "how many new followers did the sponsored post earn?",
+      "Can retrieve follower growth stats for sponsored content",
+      "Can create new sponsored posts for social channels"
+    ],
+    [
+      "archive the expired summer promo campaign",
+      "Can move completed campaigns into the archived section",
+      "Can permanently delete campaigns from the account"
+    ],
+    [
+      "tell me if any campaigns hit their budget cap today",
+      "Can check daily budget status across active campaigns",
+      "Can raise daily budget caps on active campaigns"
+    ]
+  ],
+  "banking": [
+    [
+      "freeze my debit card right away",
+      "Can temporarily block a card to stop all new transactions",
+      "Can order a replacement card shipped to your address"
+    ],
+    [
+      "how much interest did my savings earn last month",
+      "Can retrieve posted interest earnings for a savings account",
+      "Can show the current interest rate applied to savings balances"
+    ],
+    [
+      "raise my daily transfer limit to 5000",
+      "Can adjust per-day outgoing transfer thresholds on request",
+      "Can enroll the account in higher-security wire transfer options"
+    ],
+    [
+      "who charged me 42 dollars last Tuesday",
+      "Can look up a specific posted transaction and its merchant",
+      "Can search pending transactions from the last 24 hours"
+    ],
+    [
+      "move 300 from checking to my vacation fund",
+      "Can transfer funds between a customer's own accounts",
+      "Can schedule recurring automatic transfers between accounts"
+    ],
+    [
+      "did my paycheck deposit land yet",
+      "Can check pending inbound deposits on a checking account",
+      "Can retrieve the deposit history for the past 30 days"
+    ],
+    [
+      "cancel the standing order to my landlord",
+      "Can delete a scheduled recurring payment instruction",
+      "Can pause a recurring payment until the next cycle"
+    ],
+    [
+      "what's my checking balance right now",
+      "Can fetch the real-time available balance of an account",
+      "Can fetch the closing balance from the latest statement"
+    ],
+    [
+      "dispute that duplicate streaming charge",
+      "Can open a dispute case for a posted transaction",
+      "Can add a fraud alert flag to the account"
+    ],
+    [
+      "send me last quarter's statements as PDFs",
+      "Can generate and deliver account statements for a date range",
+      "Can email a summary of recent account activity"
+    ],
+    [
+      "stop the direct debit to that gym",
+      "Can revoke an active direct debit mandate",
+      "Can block future charges from a specific merchant"
+    ],
+    [
+      "when does my fixed deposit mature",
+      "Can look up maturity dates of term deposit holdings",
+      "Can calculate projected interest if held to maturity"
+    ],
+    [
+      "update my mailing address to the new one",
+      "Can edit the contact address on file for a customer",
+      "Can update the phone number used for alerts"
+    ],
+    [
+      "how many ATM withdrawals did I make this month",
+      "Can count transactions of a given type in a period",
+      "Can list cashback amounts earned this month"
+    ]
+  ],
+  "geospatial analysis": [
+    [
+      "buffer the flood zones by 500 meters and save as a new layer",
+      "creates polygon buffers around features at a set distance",
+      "reprojects the flood zone layer to a different coordinate system"
+    ],
+    [
+      "show me all parcels within one kilometer of the new transit line",
+      "runs a proximity query and returns matching features",
+      "measures the total length of the transit line in kilometers"
+    ],
+    [
+      "clip the elevation raster to the county boundary",
+      "crops a raster dataset using a polygon extent",
+      "extracts elevation statistics for the whole county"
+    ],
+    [
+      "what is the total area of wetlands in the northern watershed",
+      "calculates polygon areas and sums them for a region",
+      "maps the boundary of the northern watershed"
+    ],
+    [
+      "merge all the county road layers into a single dataset",
+      "combines multiple feature layers into one",
+      "dissolves road segments by class into single features"
+    ],
+    [
+      "reclassify the slope raster into three risk categories",
+      "assigns new raster values using classification rules",
+      "generates a hillshade raster from the elevation model"
+    ],
+    [
+      "list the ten census tracts with the highest population density",
+      "queries attribute data and sorts records by a field",
+      "creates a choropleth map of population density"
+    ],
+    [
+      "interpolate air quality readings across the entire metro area",
+      "generates a continuous surface from scattered point samples",
+      "plots the air quality monitoring stations as points"
+    ],
+    [
+      "update the address field for parcel 4471 to the corrected value",
+      "edits an attribute value in a feature layer",
+      "moves the parcel polygon to corrected coordinates"
+    ],
+    [
+      "how many fire hydrants fall inside each response zone",
+      "counts points within polygons and reports per-zone totals",
+      "adds a new response zone polygon to the map"
+    ],
+    [
+      "convert the GPS track file into a proper line feature layer",
+      "transforms point track logs into line geometry",
+      "simplifies an existing line layer by reducing vertices"
+    ],
+    [
+      "which land use type covers the largest share of the district",
+      "tabulates area by category and ranks the results",
+      "recodes land use categories into simpler groups"
+    ],
+    [
+      "split the utility corridor at the river crossing into two features",
+      "splits a line feature at a specified location",
+      "trims the corridor endpoints back to the river"
+    ],
+    [
+      "what is the shortest route between the two depots along the road network",
+      "computes a network path between two points",
+      "measures straight-line distance between the depots"
+    ]
+  ],
+  "agriculture": [
+    [
+      "show me this week's soil moisture readings for the north field",
+      "retrieve recent soil sensor data for a specified field",
+      "adjust irrigation schedules based on soil moisture levels"
+    ],
+    [
+      "pause the greenhouse heater system until sunrise tomorrow",
+      "suspend greenhouse climate control during set hours",
+      "read current greenhouse temperature and humidity levels"
+    ],
+    [
+      "list all crop treatments applied in the last 30 days",
+      "query the history of chemical and fertilizer applications",
+      "log a new fertilizer application for a crop block"
+    ],
+    [
+      "schedule the grain dryer to start at 6 pm",
+      "set a future start time for grain drying equipment",
+      "check the current status of the grain dryer"
+    ],
+    [
+      "how many bales are left in storage barn three",
+      "report current inventory counts from storage locations",
+      "move bales from one storage barn to another"
+    ],
+    [
+      "turn off the pivot irrigation on zone four",
+      "stop active irrigation equipment in a field zone",
+      "show water usage totals for irrigation zones"
+    ],
+    [
+      "check which livestock pens are due for vaccination today",
+      "look up upcoming livestock health task schedules",
+      "record a completed vaccination for a cattle pen"
+    ],
+    [
+      "delay the seed order until the supplier confirms pricing",
+      "postpone a pending purchase order with a supplier",
+      "show the status of all open seed orders"
+    ],
+    [
+      "what's the weather forecast for the next five days at the farm",
+      "fetch multi-day weather forecasts for farm locations",
+      "set a weather alert for frost conditions"
+    ],
+    [
+      "reopen the chicken coop vents to full airflow",
+      "adjust ventilation settings on poultry housing",
+      "report current airflow levels in the coop"
+    ],
+    [
+      "pull the harvest yield totals for last season's wheat",
+      "retrieve historical yield records by crop type",
+      "enter this week's harvest yield figures"
+    ],
+    [
+      "hold the milk collection pickup until Friday",
+      "postpone a scheduled dairy collection to a later date",
+      "show this week's milk production totals"
+    ],
+    [
+      "update the drone survey route to cover the west orchard",
+      "modify flight paths for field survey drones",
+      "view the last completed drone survey results"
+    ],
+    [
+      "when is the next fertilizer delivery expected",
+      "check expected arrival dates for incoming shipments",
+      "cancel an upcoming fertilizer delivery order"
+    ]
+  ],
+  "radio station": [
+    [
+      "queue the 7pm jazz block for Friday",
+      "Schedules a music segment into the broadcast playlist at a set time",
+      "Rearranges the order of songs in tonight's playlist"
+    ],
+    [
+      "check what song is playing right now",
+      "Reads the live on-air now-playing metadata feed",
+      "Lists the songs scheduled for the next hour"
+    ],
+    [
+      "mute the studio microphone feed",
+      "Disables audio input from a named studio channel",
+      "Lowers the master broadcast volume level"
+    ],
+    [
+      "archive last night's midnight show recording",
+      "Saves a finished broadcast recording into the long-term audio library",
+      "Downloads a recording file to local storage"
+    ],
+    [
+      "rename the 'Morning Talk' show file to 'Morning Drive'",
+      "Edits the title of an audio file stored in the library",
+      "Creates a duplicate copy of the show under a new name"
+    ],
+    [
+      "pull the listener count from yesterday's stream",
+      "Retrieves audience analytics for a past broadcast window",
+      "Generates a report of top songs played last week"
+    ],
+    [
+      "schedule the weather update every hour on weekdays",
+      "Creates a recurring timed announcement slot in the program log",
+      "Inserts a one-time weather announcement tomorrow at noon"
+    ],
+    [
+      "delete the demo track from the music library",
+      "Removes a named audio file from the station's library",
+      "Marks the demo track as unavailable for rotation"
+    ],
+    [
+      "find which jingle played right before the 9am news",
+      "Searches the aired log for a specific audio event by time",
+      "Lists all jingles currently in rotation"
+    ],
+    [
+      "push the emergency alert to the live stream",
+      "Inserts a priority message into the active broadcast feed",
+      "Sends an email alert to all station staff"
+    ],
+    [
+      "boost the compressor threshold on the FM output",
+      "Adjusts a processing parameter on the broadcast audio chain",
+      "Increases the streaming encoder bitrate"
+    ],
+    [
+      "check if the transmitter is reporting any faults",
+      "Reads the current status feed from transmission equipment",
+      "Restarts the transmitter monitoring service"
+    ],
+    [
+      "swap the 3pm guest interview with the rerun",
+      "Replaces one scheduled program slot with another recording",
+      "Reschedules the guest interview to next week"
+    ],
+    [
+      "export this week's playlist log as a file",
+      "Downloads the aired playlist data for a date range as a document",
+      "Prints a summary of this week's top-played artists"
+    ]
+  ],
+  "event planning": [
+    [
+      "book the rooftop venue for June 12th",
+      "Reserve event spaces on specified dates",
+      "Search available rooftop venues for June 12th"
+    ],
+    [
+      "check how many guests have RSVP'd so far",
+      "Retrieve current RSVP counts for an event",
+      "Send RSVP reminder emails to pending guests"
+    ],
+    [
+      "move the cocktail hour to 6 PM",
+      "Reschedule event agenda items to new times",
+      "Update the cocktail hour venue to the garden room"
+    ],
+    [
+      "list all vendors with signed contracts",
+      "Query contract status across vendor records",
+      "Request signed contracts from all vendors"
+    ],
+    [
+      "increase the catering order to 120 plates",
+      "Adjust catering quantities in existing orders",
+      "Change the catering menu to a plated dinner"
+    ],
+    [
+      "find caterers offering vegan menus under $30 a head",
+      "Search catering services by menu and price filters",
+      "Add a vegan menu option to the catering order"
+    ],
+    [
+      "cancel the photo booth rental",
+      "Remove confirmed rental bookings",
+      "Swap the photo booth rental for a different vendor"
+    ],
+    [
+      "what's the total spent on decorations so far",
+      "Sum expense records by event category",
+      "Set the decoration budget to $2,000"
+    ],
+    [
+      "send the updated agenda to all attendees",
+      "Distribute documents to event guest lists",
+      "Update the agenda document with new times"
+    ],
+    [
+      "check if the AV team is available March 3rd",
+      "Look up vendor availability calendars",
+      "Book the AV team for March 3rd"
+    ],
+    [
+      "swap table 4 and table 7 in the seating chart",
+      "Reassign seat placements between tables",
+      "Add two seats to tables 4 and 7"
+    ],
+    [
+      "which guests haven't paid their ticket balance",
+      "Identify unpaid balances in guest payment records",
+      "Refund ticket balances to all guests"
+    ],
+    [
+      "pause invitation reminders until Friday",
+      "Suspend scheduled notification sequences",
+      "Delay the invitation send date to Friday"
+    ],
+    [
+      "get the florist's final delivery window",
+      "Retrieve delivery details from vendor orders",
+      "Confirm the flower order with the florist"
+    ]
+  ],
+  "bicycle repair": [
+    [
+      "order two sets of brake pads from the supplier",
+      "Purchase replacement bicycle components from vendor catalogs",
+      "Check current stock levels for brake pads in inventory"
+    ],
+    [
+      "show me which bikes are waiting on parts",
+      "Query repair jobs blocked by pending component deliveries",
+      "Reschedule bikes waiting on parts to next week's queue"
+    ],
+    [
+      "mark the red road bike as ready for pickup",
+      "Update job status to completed for customer notification",
+      "Email the customer when the red road bike is finished"
+    ],
+    [
+      "what's the total labor time logged this week",
+      "Sum technician hours recorded across repair tickets",
+      "Log two hours of labor to the mountain bike repair"
+    ],
+    [
+      "book the tune-up appointment for Saturday morning",
+      "Reserve a service slot in the workshop calendar",
+      "Move the Saturday appointment to Sunday instead"
+    ],
+    [
+      "list all wheel builds still in progress",
+      "Retrieve open wheel-building jobs with current status",
+      "Close out the finished wheel build in the system"
+    ],
+    [
+      "assign Jake to the suspension fork overhaul",
+      "Assign a technician to an open repair ticket",
+      "Swap Jake's shift with Sam for Thursday"
+    ],
+    [
+      "check if the customer paid the invoice for job 412",
+      "Look up payment status on a repair invoice",
+      "Send a payment reminder for the unpaid invoice"
+    ],
+    [
+      "add a chain replacement to the commuter bike ticket",
+      "Attach an extra service line item to an existing job",
+      "Remove the chain replacement from the commuter ticket"
+    ],
+    [
+      "how many flat tire repairs did we do last month",
+      "Count completed repairs by type over a date range",
+      "Discount all flat tire repairs from last month"
+    ],
+    [
+      "update the frame repaint quote to nine hundred dollars",
+      "Revise the price estimate on an open quote",
+      "Print the frame repaint quote for the customer"
+    ],
+    [
+      "find the warranty details on that electric drive unit",
+      "Retrieve manufacturer warranty terms for a component",
+      "File a warranty claim for the electric drive unit"
+    ],
+    [
+      "move the gravel bike service to Tuesday afternoon",
+      "Reschedule an existing repair booking to a new time",
+      "Cancel the gravel bike service appointment entirely"
+    ],
+    [
+      "pull up the service history for the blue hybrid",
+      "Fetch past repair records linked to a customer's bicycle",
+      "Archive the service history for the blue hybrid"
+    ]
+  ],
+  "baking": [
+    [
+      "reschedule the croissant batch proofing to start at 5am",
+      "Adjust scheduled start times for dough proofing batches",
+      "Change oven temperature presets for the croissant batch"
+    ],
+    [
+      "pull the ingredient cost list for this month's sourdough orders",
+      "Retrieve current ingredient pricing data for production orders",
+      "Update supplier price entries for this month's sourdough orders"
+    ],
+    [
+      "increase the sugar quantity in the brioche recipe to 450 grams",
+      "Edit ingredient quantities stored in recipe records",
+      "Read the ingredient list from the brioche recipe"
+    ],
+    [
+      "check how many rye loaves are queued for tomorrow's bake",
+      "Query upcoming production queue counts by bread type",
+      "Add ten more rye loaves to tomorrow's bake queue"
+    ],
+    [
+      "move the cinnamon roll order from table three to table one",
+      "Reassign orders between production tables in the schedule",
+      "Cancel the cinnamon roll order assigned to table three"
+    ],
+    [
+      "look up which supplier delivers almond flour on Thursdays",
+      "Search supplier delivery schedules by product and day",
+      "Book an almond flour delivery for Thursday"
+    ],
+    [
+      "pause the gluten-free cookie line until the mold inspection clears",
+      "Temporarily halt production lines pending a hold status",
+      "Delete the gluten-free cookie line from the production plan"
+    ],
+    [
+      "fetch the allergen declaration for the hazelnut praline filling",
+      "Retrieve stored allergen documentation for fillings",
+      "Attach a new allergen declaration to the praline filling"
+    ],
+    [
+      "update the oven timer for the baguette bake to 22 minutes",
+      "Modify saved bake timer settings for specific products",
+      "Report the remaining time on the baguette oven timer"
+    ],
+    [
+      "list all wholesale orders over 200 units due this week",
+      "Query open wholesale orders filtered by size and due date",
+      "Flag large wholesale orders due this week as priority"
+    ],
+    [
+      "swap the butter supplier for laminated doughs to the new vendor",
+      "Change the assigned vendor for specific product ingredient sourcing",
+      "Compare butter prices between the old and new vendors"
+    ],
+    [
+      "show me yesterday's waste log for the pastry station",
+      "Retrieve historical waste records by station and date",
+      "Record today's waste amounts for the pastry station"
+    ],
+    [
+      "extend the delivery window for the wedding cake order to Friday",
+      "Edit delivery dates on customer orders",
+      "Check the current delivery date on the wedding cake order"
+    ],
+    [
+      "find recipes that use less than three grams of salt per loaf",
+      "Search recipe database with ingredient threshold filters",
+      "Reduce the salt in every recipe under three grams"
+    ]
+  ],
+  "web design": [
+    [
+      "publish the new landing page to production",
+      "Deploy website pages to the live production environment",
+      "Edit and update the content of existing website pages"
+    ],
+    [
+      "check the current traffic stats for the portfolio site",
+      "Retrieve visitor analytics and traffic reports for websites",
+      "Publish a new version of the portfolio site"
+    ],
+    [
+      "rename the About page to Our Story",
+      "Change the title and URL of existing website pages",
+      "Create a brand new page on the website"
+    ],
+    [
+      "restore yesterday's backup of the client site",
+      "Restore websites from a previous saved backup snapshot",
+      "Create a fresh backup of the current website"
+    ],
+    [
+      "swap the hero image on the homepage",
+      "Replace images and media on existing website pages",
+      "Adjust the text content of the homepage"
+    ],
+    [
+      "list all broken links on the blog",
+      "Scan websites and report broken or dead links",
+      "Fix and repair broken links found on the blog"
+    ],
+    [
+      "put the contact form into maintenance mode",
+      "Toggle forms and page sections between active and disabled states",
+      "Delete the contact form from the website"
+    ],
+    [
+      "show me the revision history of the pricing page",
+      "Retrieve the version history and change log of pages",
+      "Revert the pricing page to an earlier revision"
+    ],
+    [
+      "duplicate the case study template for a new client",
+      "Create copies of existing pages or templates",
+      "Edit the original case study template directly"
+    ],
+    [
+      "change the site's favicon to the new logo",
+      "Update site-wide branding assets like favicons and logos",
+      "Upload the new logo to the media library only"
+    ],
+    [
+      "schedule the seasonal banner to go live Friday",
+      "Schedule pages or sections to publish at a future time",
+      "Immediately publish the seasonal banner now"
+    ],
+    [
+      "export the full sitemap as a file",
+      "Download and export the website's sitemap structure",
+      "Regenerate and rebuild the website sitemap"
+    ],
+    [
+      "unpublish the outdated services page",
+      "Remove pages from the live site while keeping drafts",
+      "Permanently delete the outdated services page"
+    ],
+    [
+      "add meta descriptions to the top ten products",
+      "Edit SEO metadata like titles and descriptions on pages",
+      "Run an SEO audit report on product pages"
+    ]
+  ],
+  "library management": [
+    [
+      "reserve the newly arrived cookbook for member card 4412",
+      "Place holds on catalog items for a specific member",
+      "Renew a member's active loan of a catalog item"
+    ],
+    [
+      "find how many copies of the latest bestseller are currently checked out",
+      "Report checkout counts for a given catalog title",
+      "Add extra duplicate copies of a title to the catalog"
+    ],
+    [
+      "move Thursday's storytime session to the community room",
+      "Reschedule and relocate a scheduled library event",
+      "Cancel an upcoming library event and notify attendees"
+    ],
+    [
+      "look up which member borrowed the projector last",
+      "Retrieve loan history for a specific catalog item",
+      "Send an overdue reminder to the current borrower"
+    ],
+    [
+      "waive the late fee on account 2093",
+      "Remove outstanding fines from a member account",
+      "Look up the fine balance on a member account"
+    ],
+    [
+      "check whether the reference desk shift on Friday is fully staffed",
+      "Report staffing coverage for a scheduled desk shift",
+      "Assign a librarian to cover an open desk shift"
+    ],
+    [
+      "renew the borrowed microscope for the science club",
+      "Extend the due date on an active loan",
+      "Check the current due date of an active loan"
+    ],
+    [
+      "add the donated local history book to the catalog",
+      "Create a new catalog record for a donated item",
+      "Update the shelf location of an existing catalog record"
+    ],
+    [
+      "see if any meeting rooms are free Saturday afternoon",
+      "Query room availability for a given time slot",
+      "Book a meeting room for a given time slot"
+    ],
+    [
+      "suspend the expired library card of member 7781",
+      "Deactivate a member's borrowing privileges",
+      "Look up the expiration status of a member card"
+    ],
+    [
+      "list all overdue items from the children's section this month",
+      "Generate a report of overdue loans by section",
+      "Recall an overdue item back to the library"
+    ],
+    [
+      "transfer the audiobook order from the east branch to the west branch",
+      "Reroute an inter-branch item transfer request",
+      "Check the delivery status of an inter-branch transfer"
+    ],
+    [
+      "update the reading club's contact email to the new address",
+      "Edit stored contact details for a library program",
+      "Look up the contact details of a library program"
+    ],
+    [
+      "find how many members attended last week's author talk",
+      "Report attendance figures for a past library event",
+      "Register a member for an upcoming author talk"
+    ]
+  ],
+  "movie production": [
+    [
+      "list all shooting locations booked for next month",
+      "read booked filming locations from the schedule",
+      "reserve a new filming location for next month"
+    ],
+    [
+      "add the new stunt coordinator to the crew roster",
+      "insert crew members into the production roster",
+      "view the full crew roster with contact details"
+    ],
+    [
+      "check which sound stages are available next Tuesday",
+      "query open sound stage slots in the calendar",
+      "book sound stage 3 for Tuesday morning"
+    ],
+    [
+      "move the night shoot from Friday to Saturday",
+      "reschedule filming blocks on the shooting calendar",
+      "confirm which unit is shooting Friday night"
+    ],
+    [
+      "pull the latest daily production report numbers",
+      "retrieve daily production report summaries",
+      "generate a new daily report for yesterday"
+    ],
+    [
+      "update the second draft of the shooting script",
+      "replace script versions in the document library",
+      "read the current shooting script draft"
+    ],
+    [
+      "find out the budget spent on set construction so far",
+      "query set construction expenses from the ledger",
+      "approve additional set construction spending"
+    ],
+    [
+      "assign the camera assistant to unit B next week",
+      "set crew assignments on the unit schedule",
+      "check unit B's current camera team"
+    ],
+    [
+      "check if the lead actor confirmed Monday's call time",
+      "read call sheet confirmations from the crew app",
+      "send Monday's call time to the lead actor"
+    ],
+    [
+      "extend the equipment rental for the dolly by two days",
+      "modify equipment rental end dates with vendors",
+      "list all equipment rentals ending this week"
+    ],
+    [
+      "show me the casting shortlist for the villain role",
+      "retrieve candidate lists from the casting database",
+      "add an actor to the villain casting shortlist"
+    ],
+    [
+      "lock the editing suite schedule for post-production",
+      "publish the post-production calendar as final",
+      "view the editing suite booking calendar"
+    ],
+    [
+      "get the weather forecast for the outdoor shoot",
+      "fetch location weather forecasts for shoot days",
+      "postpone the outdoor shoot due to weather"
+    ],
+    [
+      "swap the costume fitting to Thursday afternoon",
+      "change fitting appointments on the wardrobe calendar",
+      "list this week's costume fitting appointments"
+    ]
+  ],
+  "accounting": [
+    [
+      "reconcile last month's bank statement transactions",
+      "compare imported bank records against ledger entries and flag mismatches",
+      "download and import the latest bank statement file"
+    ],
+    [
+      "show the current balance of every active vendor account",
+      "retrieve outstanding balances for all vendor accounts",
+      "pay off the oldest outstanding vendor invoice"
+    ],
+    [
+      "categorize the twenty uncategorized expenses from March",
+      "assign expense categories to uncategorized transaction records",
+      "list all uncategorized expenses from March"
+    ],
+    [
+      "generate a profit and loss report for Q1",
+      "compile income and expense totals into a period summary report",
+      "export the Q1 balance sheet as a spreadsheet"
+    ],
+    [
+      "mark invoice 4471 as paid",
+      "update an invoice status to paid in the billing system",
+      "check whether invoice 4471 has been paid"
+    ],
+    [
+      "send a payment reminder to clients with overdue invoices",
+      "email reminders to contacts with past-due invoices",
+      "list all clients with overdue invoices"
+    ],
+    [
+      "look up the tax rate applied to last quarter's sales",
+      "retrieve the tax rate used on historical sales records",
+      "change the tax rate for next quarter's sales"
+    ],
+    [
+      "archive the closed fiscal year 2023 ledger",
+      "move a completed ledger to archived storage",
+      "open the archived fiscal year 2023 ledger for review"
+    ],
+    [
+      "what did we spend on office supplies in February",
+      "sum categorized expenses for a given month and category",
+      "set the February office supplies budget"
+    ],
+    [
+      "schedule the payroll run for the 28th",
+      "create a scheduled payroll processing job",
+      "show the date of the next scheduled payroll run"
+    ],
+    [
+      "duplicate the January budget as a template for February",
+      "copy an existing budget into a new period draft",
+      "compare January and February budget totals"
+    ],
+    [
+      "check whether any expense claims are awaiting my approval",
+      "list pending approval items assigned to the requester",
+      "approve the pending expense claims"
+    ],
+    [
+      "attach the receipt scan to expense claim 882",
+      "upload a document and link it to an existing record",
+      "view the documents attached to expense claim 882"
+    ],
+    [
+      "adjust the depreciation schedule for asset A-102 to five years",
+      "edit the useful life setting on a fixed asset record",
+      "show the current depreciation schedule for asset A-102"
+    ]
+  ],
+  "publishing": [
+    [
+      "pull sales numbers for the memoir for last quarter",
+      "retrieve sales figures for a specific title over a date range",
+      "edit the retail price of the memoir for next quarter"
+    ],
+    [
+      "move the manuscript to the copyediting stage",
+      "advance a manuscript to the next editorial workflow stage",
+      "assign a new copyeditor to the manuscript"
+    ],
+    [
+      "look up the current royalty rate for author Elena Marsh",
+      "query an author's contract royalty terms",
+      "update Elena Marsh's royalty rate in her contract"
+    ],
+    [
+      "push back the hardcover release to October 15",
+      "reschedule a title's publication date",
+      "query the scheduled release date of the hardcover"
+    ],
+    [
+      "assign ISBNs to the three new children's titles",
+      "register new ISBN identifiers for upcoming titles",
+      "list which titles still need ISBNs assigned"
+    ],
+    [
+      "check how many review copies were sent to media outlets",
+      "report the count of review copies distributed per outlet",
+      "send an additional review copy to a media outlet"
+    ],
+    [
+      "increase the print run for the debut novel to 20,000 copies",
+      "adjust the planned print quantity for a title",
+      "check the current print run size for the debut novel"
+    ],
+    [
+      "find which submissions are still awaiting a first reader",
+      "query the status of open submissions in the slush pile",
+      "decline a submission that's been waiting too long"
+    ],
+    [
+      "update the book's cover price metadata on retailer feeds",
+      "modify product metadata distributed to retail channels",
+      "check which retailers currently list the book"
+    ],
+    [
+      "see how the cookbook preorders compare to last year's",
+      "retrieve preorder volume comparisons across titles",
+      "launch a preorder campaign for the cookbook"
+    ],
+    [
+      "pause the author newsletter until the cover reveal",
+      "suspend a scheduled email newsletter campaign",
+      "draft the next author newsletter about the cover reveal"
+    ],
+    [
+      "flag the poetry collection for a second printing",
+      "mark a title as eligible for a reprint order",
+      "check whether the poetry collection already has a reprint scheduled"
+    ],
+    [
+      "look up the rights agent handling German translation deals",
+      "query the rights contact assigned to a territory",
+      "send the German rights dossier to the agent"
+    ],
+    [
+      "withdraw the essay collection from the awards shortlist",
+      "remove a title from an award submission",
+      "check which awards the essay collection is entered in"
+    ]
+  ],
+  "robotics": [
+    [
+      "rename robot unit R2 to AssemblyBot-4 in the fleet registry",
+      "update display names of registered robots in fleet records",
+      "change the workspace assignment of a robot in the fleet registry"
+    ],
+    [
+      "show the current battery level of the warehouse picker robot",
+      "read live battery telemetry from connected robots",
+      "check the charging status of robots docked at stations"
+    ],
+    [
+      "pause the calibration routine on the welding arm until it's repositioned",
+      "suspend running calibration jobs on robotic arms",
+      "stop the active welding program on the arm"
+    ],
+    [
+      "list all robots currently running firmware version 3.2",
+      "query firmware versions across the robot fleet",
+      "update firmware on robots running older versions"
+    ],
+    [
+      "queue the gripper calibration task for tonight at 2am",
+      "schedule calibration jobs to run at a set time",
+      "run the gripper calibration task immediately"
+    ],
+    [
+      "what faults were logged on the conveyor robot yesterday",
+      "retrieve historical fault logs for a specific robot",
+      "clear the fault log on the conveyor robot"
+    ],
+    [
+      "switch the assembly line robot to low-power standby mode",
+      "change operating power modes of robots remotely",
+      "shut down the assembly line robot completely"
+    ],
+    [
+      "show me the joint temperature readings for the palletizing arm",
+      "read real-time sensor telemetry from robot joints",
+      "set temperature alert thresholds for robot joints"
+    ],
+    [
+      "reassign the inspection robot to Building C zone",
+      "edit zone assignments for robots in the deployment map",
+      "list which robots are assigned to Building C"
+    ],
+    [
+      "which robots are idle and available for the packaging task",
+      "query current operational status of all robots",
+      "dispatch an idle robot to the packaging station"
+    ],
+    [
+      "roll back the vision module firmware to the previous version",
+      "revert firmware updates on robot subsystems",
+      "check the installed firmware version of the vision module"
+    ],
+    [
+      "export last week's cycle time reports for the paint robot",
+      "generate and download usage reports for a robot",
+      "schedule weekly cycle time reports for the paint robot"
+    ],
+    [
+      "disable the emergency stop override on the mobile robot",
+      "toggle safety override settings on robotic units",
+      "test the emergency stop on the mobile robot"
+    ],
+    [
+      "how many pick cycles did the sorting robot complete today",
+      "retrieve daily task completion counts for robots",
+      "reset the pick cycle counter on the sorting robot"
+    ]
+  ],
+  "printing": [
+    [
+      "check the status of the Johnson banner order",
+      "Read current production status for a specific print order",
+      "Update the production status of the Johnson banner order"
+    ],
+    [
+      "pause all large-format jobs until the vinyl shipment arrives",
+      "Suspend queued large-format jobs until a specified date",
+      "Cancel all queued large-format jobs permanently"
+    ],
+    [
+      "list all orders due for delivery this week",
+      "Query orders scheduled for delivery within a date range",
+      "Reschedule this week's deliveries to next week"
+    ],
+    [
+      "reprint the last 50 business cards because of color mismatch",
+      "Create a reprint job duplicating a previous order's specs",
+      "Adjust color settings on the original business card job"
+    ],
+    [
+      "how much paper stock is left in the matte finish?",
+      "Check inventory levels for a specific paper stock type",
+      "Reorder matte finish paper stock from the supplier"
+    ],
+    [
+      "move the brochure job ahead of the flyers in the queue",
+      "Reorder pending jobs' priority in the production queue",
+      "Merge the brochure and flyer jobs into one batch"
+    ],
+    [
+      "tell me which orders are waiting on customer approval",
+      "Query orders pending customer proof approval",
+      "Send proof approval reminders to those customers"
+    ],
+    [
+      "update the shipping address on the Smith order to the new office",
+      "Edit the delivery address on an existing order",
+      "View the current shipping address on the Smith order"
+    ],
+    [
+      "schedule the press maintenance for Friday at 6pm",
+      "Book a maintenance slot on the production calendar",
+      "Log a completed maintenance record for the press"
+    ],
+    [
+      "what did the Carter wedding invitation order cost?",
+      "Look up pricing details for a specific customer order",
+      "Refund part of the Carter invitation order payment"
+    ],
+    [
+      "mark the poster order as shipped with tracking 1Z999",
+      "Record shipment with carrier tracking on an order",
+      "Look up the tracking status of the poster shipment"
+    ],
+    [
+      "add 200 copies to the open training manual job",
+      "Increase the quantity on an in-progress print job",
+      "Quote pricing for 200 extra training manual copies"
+    ],
+    [
+      "which customers haven't paid their invoices this month?",
+      "Query unpaid invoices for a billing period",
+      "Send payment reminders to customers with unpaid invoices"
+    ],
+    [
+      "hold the sticker order until we confirm the die-cut size",
+      "Place a hold on a job pending internal confirmation",
+      "Change the die-cut size on the sticker order"
+    ]
+  ],
+  "astronomy": [
+    [
+      "Book a viewing slot on the 2-meter telescope for Friday night",
+      "Reserve observatory instrument time from an external booking system",
+      "Log a proposed observation target in the research planner"
+    ],
+    [
+      "Pull tonight's seeing forecast for the Mauna Kea site",
+      "Fetch weather and atmospheric data from an astronomy forecasting service",
+      "Retrieve archived sky brightness measurements for that site"
+    ],
+    [
+      "Update the exposure settings for the galaxy imaging run",
+      "Modify saved instrument configuration parameters in the observatory portal",
+      "Read the current exposure settings from the observatory portal"
+    ],
+    [
+      "List all exoplanet candidates flagged this week",
+      "Query the exoplanet archive for recently flagged detections",
+      "Submit a new exoplanet candidate to the archive"
+    ],
+    [
+      "Rename the observation dataset to NGC-4565-run2",
+      "Change dataset labels and metadata in the data archive",
+      "Download the observation dataset from the data archive"
+    ],
+    [
+      "Check whether the spectrograph is available next Tuesday",
+      "Query equipment availability calendars in the facility scheduler",
+      "Reserve the spectrograph slot for next Tuesday"
+    ],
+    [
+      "Pause the nightly astrometric calibration jobs",
+      "Suspend scheduled pipeline jobs in the processing queue",
+      "Delete the nightly astrometric calibration jobs"
+    ],
+    [
+      "Share the comet tracking spreadsheet with the outreach team",
+      "Adjust sharing permissions on a document in cloud storage",
+      "Create a comet tracking spreadsheet in cloud storage"
+    ],
+    [
+      "Fetch the latest asteroid orbit parameters for 2029 AT2",
+      "Retrieve orbital element data from a planetary database",
+      "Compute a new ephemeris for asteroid 2029 AT2"
+    ],
+    [
+      "Add the new graduate student to the telescope roster",
+      "Create or update user accounts in the lab directory service",
+      "Check the graduate student's access level in the directory"
+    ],
+    [
+      "Get the citation count for our supernova paper",
+      "Query publication metrics from a scholarly database",
+      "Export the supernova paper's reference list"
+    ],
+    [
+      "Move the raw CCD frames to long-term storage",
+      "Transfer files between storage tiers in the data system",
+      "Verify checksums of the raw CCD frames"
+    ],
+    [
+      "Schedule the radio telescope maintenance window for Sunday",
+      "Create maintenance entries in the facility scheduling system",
+      "Report a fault on the radio telescope"
+    ],
+    [
+      "Show the light curve for variable star V404 Cyg",
+      "Retrieve photometry time series from a catalog service",
+      "Fit a period to the light curve of V404 Cyg"
+    ]
+  ],
+  "office productivity": [
+    [
+      "Schedule next week's team standup for 9am",
+      "Create calendar events with attendees and reminders",
+      "Reschedule existing meetings to a new time slot"
+    ],
+    [
+      "Find the budget spreadsheet Sarah shared last month",
+      "Search shared drives for files by name and sender",
+      "Create a new spreadsheet from a blank template"
+    ],
+    [
+      "Turn my out-of-office reply on until Friday",
+      "Update mailbox auto-reply settings with date ranges",
+      "Set up email forwarding rules to another address"
+    ],
+    [
+      "Show me unread emails from the finance team",
+      "Filter and list inbox messages by sender group",
+      "Mark selected messages as read in bulk"
+    ],
+    [
+      "Add action items from this meeting to the task board",
+      "Create task cards with assignees and due dates",
+      "Comment on existing task cards with updates"
+    ],
+    [
+      "Share the quarterly report with the marketing group",
+      "Grant view access to documents for user groups",
+      "Copy documents into a shared team folder"
+    ],
+    [
+      "What does the agenda look like for tomorrow's sync?",
+      "Read event details and attached agendas from calendars",
+      "Send agenda reminders to all meeting invitees"
+    ],
+    [
+      "Archive all completed tasks older than 30 days",
+      "Move finished task cards to an archive list",
+      "Delete completed task cards permanently"
+    ],
+    [
+      "Pull up the latest version of the onboarding checklist",
+      "Retrieve document version history and current content",
+      "Restore an older version of a document"
+    ],
+    [
+      "Rename the Q3 planning folder to Q3 Strategy",
+      "Rename folders and update their titles",
+      "Move folders to a different parent directory"
+    ],
+    [
+      "Block out Friday afternoon as focus time",
+      "Create busy calendar holds without inviting others",
+      "Decline meeting invitations for a time range"
+    ],
+    [
+      "Who hasn't responded to the offsite poll yet?",
+      "Check response status of shared forms and polls",
+      "Send follow-up reminders to poll non-responders"
+    ],
+    [
+      "Append the client feedback notes to the running doc",
+      "Add text to the end of existing documents",
+      "Insert comments and suggestions on document text"
+    ],
+    [
+      "List files I shared externally this quarter",
+      "Report on documents with outside sharing links",
+      "Revoke external sharing links on documents"
+    ]
+  ],
+  "news aggregation": [
+    [
+      "add TechCrunch to my morning digest sources",
+      "subscribe a publication to the user's digest feed",
+      "remove TechCrunch from the digest sources"
+    ],
+    [
+      "show me headlines from my finance feeds this morning",
+      "fetch and display the latest headlines from finance feeds",
+      "subscribe to a new finance news feed"
+    ],
+    [
+      "pause updates from the gaming feed for a week",
+      "suspend a feed's update schedule temporarily",
+      "delete the gaming feed permanently"
+    ],
+    [
+      "mark all articles in the science feed as read",
+      "flag every unread article in a feed as read",
+      "show unread articles in the science feed"
+    ],
+    [
+      "save this article to my reading list",
+      "store an article in the user's saved reading list",
+      "share an article with a teammate"
+    ],
+    [
+      "how many unread articles are in my tech feeds?",
+      "count unread items across the user's tech feeds",
+      "mark tech feed articles as read"
+    ],
+    [
+      "change the sports feed refresh interval to hourly",
+      "adjust a feed's polling frequency setting",
+      "switch the sports feed to daily digest mode"
+    ],
+    [
+      "what did the Verge publish about AI yesterday?",
+      "search a source's recent articles for a topic",
+      "publish a summary of AI news"
+    ],
+    [
+      "remove the duplicate celebrity gossip feed",
+      "delete a redundant feed subscription",
+      "mute notifications from the gossip feed"
+    ],
+    [
+      "tag every article about electric vehicles with EV",
+      "apply a label to matching articles automatically",
+      "find articles tagged with EV"
+    ],
+    [
+      "list all feeds I haven't opened this month",
+      "report which subscriptions show no recent activity",
+      "unsubscribe from inactive feeds"
+    ],
+    [
+      "move the recipe feed to my weekend folder",
+      "reassign a feed to a different collection folder",
+      "rename the weekend folder"
+    ],
+    [
+      "which sources delivered the most articles this week?",
+      "summarize per-source article volume statistics",
+      "add a new high-volume source"
+    ],
+    [
+      "block paywalled sites from appearing in my digest",
+      "filter out sources flagged as paywalled from the digest",
+      "upgrade my subscription to remove paywalls"
+    ]
+  ],
+  "landscaping": [
+    [
+      "schedule the Johnson lawn mowing for next Tuesday morning",
+      "Can schedule recurring and one-time lawn service visits on the crew calendar",
+      "Can reschedule or cancel already booked lawn service visits"
+    ],
+    [
+      "show me which crews are assigned to jobs this Friday",
+      "Can look up crew assignments and shift schedules for any date",
+      "Can reassign crews to different jobs on the schedule"
+    ],
+    [
+      "order another pallet of paver stones from the supplier",
+      "Can place purchase orders with landscaping material suppliers",
+      "Can check current stock levels of materials in the yard"
+    ],
+    [
+      "email the Hendersons their garden design proposal",
+      "Can send proposal documents to clients by email",
+      "Can create and edit garden design proposal documents"
+    ],
+    [
+      "pause the weekly hedge trimming until further notice",
+      "Can suspend scheduled recurring maintenance services for a client",
+      "Can change the frequency of a recurring maintenance service"
+    ],
+    [
+      "what did we charge the Miller property last month",
+      "Can retrieve past invoices and billing history for a client",
+      "Can generate a new invoice for a client"
+    ],
+    [
+      "mark the irrigation repair at the Oak Street site as complete",
+      "Can update the status of a work order to completed",
+      "Can log notes and photos against a work order"
+    ],
+    [
+      "quote a price for a full backyard cleanup at 42 Elm",
+      "Can prepare cost estimates for landscaping projects",
+      "Can compare past estimates for similar projects"
+    ],
+    [
+      "move the tree removal crew to the Brookside job",
+      "Can reassign crews to different scheduled jobs",
+      "Can look up which crew is assigned to a job"
+    ],
+    [
+      "check if the mulch delivery arrived this morning",
+      "Can look up delivery status of incoming supply orders",
+      "Can reschedule a pending supply delivery"
+    ],
+    [
+      "add fertilization to the Greenview monthly plan",
+      "Can add or remove services from a client's maintenance plan",
+      "Can look up what services are in a client's plan"
+    ],
+    [
+      "find unpaid invoices over thirty days old",
+      "Can search and filter invoices by payment status and age",
+      "Can mark an invoice as paid or send payment reminders"
+    ],
+    [
+      "book the aeration service for the sports field in October",
+      "Can reserve equipment and schedule specialized services in advance",
+      "Can check equipment availability for a given date"
+    ],
+    [
+      "update the Perez address to the new one they sent",
+      "Can edit client contact and property details on file",
+      "Can look up a client's current contact details"
+    ]
+  ],
+  "meteorology": [
+    [
+      "archive all readings from the rooftop station older than 90 days",
+      "Delete historical sensor data for a specified weather station",
+      "Purge every archived forecast model run for the rooftop station"
+    ],
+    [
+      "push the 6 AM forecast summary to the operations channel",
+      "Publish a scheduled weather briefing to a messaging channel",
+      "Send current station observations to the operations channel"
+    ],
+    [
+      "recheck the anemometer on tower 3 for calibration drift",
+      "Run a diagnostic check on a wind measurement instrument",
+      "Recalibrate the barometer mounted on tower 3"
+    ],
+    [
+      "export last week's precipitation totals as a spreadsheet",
+      "Generate a downloadable report of rainfall measurements",
+      "Export the upcoming week's precipitation forecast as a spreadsheet"
+    ],
+    [
+      "swap the dashboard default map to radar view",
+      "Change the default display layer on a weather dashboard",
+      "Add a satellite imagery overlay to the dashboard map"
+    ],
+    [
+      "flag stations in the flood zone for priority polling",
+      "Mark specific monitoring stations for increased sampling frequency",
+      "Pause data collection from stations inside the flood zone"
+    ],
+    [
+      "subscribe the ag team to severe thunderstorm alerts for their county",
+      "Register a team for weather warnings in a given region",
+      "Send the ag team a one-time severe thunderstorm summary"
+    ],
+    [
+      "pull the latest humidity readings from the coastal buoy",
+      "Fetch current measurements from a remote marine sensor",
+      "Retrieve archived humidity data from the coastal buoy"
+    ],
+    [
+      "rename station 42 to Ridgeline North",
+      "Update the display name of a monitoring station",
+      "Move station 42 to a different monitoring group"
+    ],
+    [
+      "queue a model rerun for tomorrow's wind forecast",
+      "Trigger a new computation of a forecast product",
+      "Queue a model rerun for tomorrow's temperature forecast"
+    ],
+    [
+      "mute the frost warnings until spring",
+      "Temporarily silence a category of weather alerts",
+      "Change frost warning thresholds to springtime levels"
+    ],
+    [
+      "grab the raw radar feed from the last hour",
+      "Retrieve recent radar imagery data for review",
+      "Grab the raw satellite feed from the last hour"
+    ],
+    [
+      "assign the new intern read-only access to the sensor network",
+      "Grant limited viewing permissions on monitoring resources",
+      "Assign the intern ownership of the sensor network"
+    ],
+    [
+      "log the visibility sensor outage starting 3 PM yesterday",
+      "Record a downtime interval for an instrument",
+      "Log a maintenance visit scheduled for the visibility sensor"
+    ]
+  ],
+  "clothing design": [
+    [
+      "Upload the new spring moodboard to the shared drive",
+      "add files to cloud storage",
+      "retrieve files from cloud storage"
+    ],
+    [
+      "Send the fabric supplier an email requesting linen swatches",
+      "compose and send supplier emails",
+      "read incoming supplier emails"
+    ],
+    [
+      "Update the size chart for the autumn collection",
+      "edit product spec records",
+      "create new product spec records"
+    ],
+    [
+      "Look up which mills stock organic cotton twill",
+      "search supplier inventory databases",
+      "place purchase orders with suppliers"
+    ],
+    [
+      "Schedule a fitting session with the pattern team for Thursday",
+      "create calendar events",
+      "delete calendar events"
+    ],
+    [
+      "Rename the fall lookbook file to final version",
+      "modify file names in storage",
+      "copy files between folders"
+    ],
+    [
+      "Check the tailoring contractor's latest invoice status",
+      "query billing records",
+      "submit new billing records"
+    ],
+    [
+      "Add the embroidery vendor to the approved supplier list",
+      "append entries to vendor registries",
+      "remove entries from vendor registries"
+    ],
+    [
+      "Download the runway show photos from last month",
+      "retrieve media from external galleries",
+      "upload media to external galleries"
+    ],
+    [
+      "Post the sketch revisions to the design team chat",
+      "send messages to group channels",
+      "read messages from group channels"
+    ],
+    [
+      "Adjust the production order quantity for the denim jacket to 500",
+      "modify order line quantities",
+      "cancel entire purchase orders"
+    ],
+    [
+      "Find out the delivery date for the silk shipment",
+      "query shipment tracking systems",
+      "reschedule shipment deliveries"
+    ],
+    [
+      "Archive last season's pattern files",
+      "move records to archive storage",
+      "restore records from archive storage"
+    ],
+    [
+      "Log the sample approval status for the pleated skirt",
+      "update workflow status records",
+      "view workflow status records"
+    ]
+  ],
+  "mobile device management": [
+    [
+      "lock the stolen phone remotely",
+      "remotely lock managed devices to protect data",
+      "remotely wipe managed devices to erase all data"
+    ],
+    [
+      "wipe the company data off the departed intern's tablet",
+      "remotely erase corporate data from a managed tablet",
+      "remotely lock a managed tablet to block access"
+    ],
+    [
+      "enroll the new hire's laptop into management",
+      "add new laptops to the device management system",
+      "check which laptops are currently enrolled in management"
+    ],
+    [
+      "list all devices that haven't checked in for a week",
+      "query devices with stale recent check-in records",
+      "query devices running outdated operating system versions"
+    ],
+    [
+      "push the new security policy to every phone",
+      "deploy configuration policies to all managed phones",
+      "send a notification message to all managed phones"
+    ],
+    [
+      "check whether the sales team's iPads have the latest OS",
+      "report installed OS versions across a device group",
+      "schedule OS updates across a device group"
+    ],
+    [
+      "schedule the overnight update for the warehouse scanners",
+      "queue an OS update for devices at a chosen time",
+      "pause scheduled updates for selected devices"
+    ],
+    [
+      "turn off camera access on the kiosk tablets",
+      "restrict hardware features like cameras on managed tablets",
+      "restrict app installations on managed tablets"
+    ],
+    [
+      "find every phone still running the old build",
+      "query devices by their installed software version",
+      "push a software update to devices on old builds"
+    ],
+    [
+      "release the tablet from management after the audit",
+      "unenroll a device from the management system",
+      "retire only corporate data from a device"
+    ],
+    [
+      "set a six-character passcode requirement for field phones",
+      "enforce passcode complexity rules on device groups",
+      "reset the passcode on a single device"
+    ],
+    [
+      "show me which devices are in lost mode right now",
+      "query devices currently flagged as lost or missing",
+      "place a missing device into lost mode"
+    ],
+    [
+      "block installing that game on the kids' loaner phones",
+      "block specific applications from being installed",
+      "remove an already-installed application from devices"
+    ],
+    [
+      "check the battery health of the delivery drivers' handsets",
+      "report battery condition metrics for managed devices",
+      "query devices with low remaining battery charge"
+    ]
+  ],
+  "veterinary practice": [
+    [
+      "book a dental cleaning for Biscuit next Tuesday",
+      "Schedule procedure appointments for named animals",
+      "Look up upcoming procedure appointments for a named animal"
+    ],
+    [
+      "what shots is Max overdue for?",
+      "Query vaccination history and overdue status per animal",
+      "Record a newly administered vaccine for an animal"
+    ],
+    [
+      "move the 3pm checkup to Friday morning",
+      "Reschedule existing appointments to new time slots",
+      "Cancel an appointment and free its slot"
+    ],
+    [
+      "show me all unpaid invoices over 60 days",
+      "List outstanding client invoices with aging details",
+      "Send payment reminders for overdue invoices"
+    ],
+    [
+      "refill Bella's thyroid medication for 30 days",
+      "Create prescription refills with dosage and duration",
+      "Check remaining stock of a medication"
+    ],
+    [
+      "add 12 units of sutures to the supply order",
+      "Edit pending supply purchase order quantities",
+      "Review current inventory levels for supplies"
+    ],
+    [
+      "flag Whiskers' chart for kidney monitoring",
+      "Attach monitoring flags to patient medical records",
+      "Retrieve flagged patient records for review"
+    ],
+    [
+      "which staff are on shift this Saturday?",
+      "Query staff scheduling and shift rosters",
+      "Assign a staff member to a shift"
+    ],
+    [
+      "email the lab results to Mrs. Chen",
+      "Send lab result documents to client email addresses",
+      "Enter incoming lab results into patient files"
+    ],
+    [
+      "cancel the boarding reservation for Duke",
+      "Cancel animal boarding reservations by date",
+      "Check boarding kennel availability for dates"
+    ],
+    [
+      "update Rocky's weight to 24.3 kg",
+      "Edit recorded vitals in patient records",
+      "Show weight history trend for a patient"
+    ],
+    [
+      "how many rabies vaccines did we give this month?",
+      "Aggregate procedure and treatment counts by period",
+      "Schedule monthly vaccine clinic sessions"
+    ],
+    [
+      "mark the surgery suite as out of service Thursday",
+      "Edit facility and room availability status",
+      "View room usage schedule for a date"
+    ],
+    [
+      "pull up Luna's last three visit summaries",
+      "Retrieve recent visit summaries for a patient",
+      "Append notes to a patient's latest visit record"
+    ]
+  ],
+  "construction": [
+    [
+      "list all active subcontractor insurance certificates expiring this quarter",
+      "retrieve insurance certificate records filtered by expiry date",
+      "renew insurance certificates for subcontractors expiring this quarter"
+    ],
+    [
+      "order two more skid steers from the equipment rental catalog",
+      "create equipment rental orders from the supplier catalog",
+      "check rental pricing for skid steers in the supplier catalog"
+    ],
+    [
+      "flag the east wing concrete pour as delayed until Friday",
+      "update task status and reschedule dates on the project schedule",
+      "show the scheduled date for the east wing concrete pour"
+    ],
+    [
+      "pull the latest inspection results for the second-floor framing",
+      "fetch inspection records and findings for a project area",
+      "schedule a new framing inspection for the second floor"
+    ],
+    [
+      "send the revised electrical drawings to the design consultant",
+      "dispatch document transmittals to external collaborators",
+      "download the revised electrical drawings from the document library"
+    ],
+    [
+      "check today's weather forecast for the downtown job site",
+      "retrieve site-specific weather forecasts by location",
+      "log a weather delay note for the downtown job site"
+    ],
+    [
+      "reassign the scaffolding crew to the parking structure next week",
+      "modify crew assignments and allocation across work areas",
+      "list which crews are assigned to the parking structure next week"
+    ],
+    [
+      "get the current material price for rebar from the supplier portal",
+      "look up live supplier pricing for construction materials",
+      "request a formal quote for rebar from the supplier portal"
+    ],
+    [
+      "submit the fire safety permit application to the city portal",
+      "file permit applications through government submission systems",
+      "check the approval status of the fire safety permit application"
+    ],
+    [
+      "show which punch list items are still open from last walkthrough",
+      "query open deficiency items from inspection walkthroughs",
+      "close out the remaining punch list items from last walkthrough"
+    ],
+    [
+      "pause deliveries of structural steel until the crane is repaired",
+      "suspend scheduled incoming deliveries for a material type",
+      "list upcoming structural steel deliveries on the receiving schedule"
+    ],
+    [
+      "look up the certified payroll totals for the concrete crew this week",
+      "retrieve payroll certification summaries by crew and period",
+      "approve the certified payroll totals for the concrete crew this week"
+    ],
+    [
+      "update the retained budget for the plumbing package to 48000",
+      "edit budget line amounts on cost tracking records",
+      "show the retained budget for the plumbing package"
+    ],
+    [
+      "request a quote for demolition services from three vetted contractors",
+      "send quote requests to contractors through the procurement system",
+      "compare quotes received from demolition contractors in the system"
+    ]
+  ],
+  "photography equipment": [
+    [
+      "reserve the Sony A7 IV for next weekend",
+      "Creates equipment reservations for selected dates",
+      "Checks the rental price of a camera for chosen dates"
+    ],
+    [
+      "show me which tripods are available this Friday",
+      "Lists available gear matching a category on a date",
+      "Places a hold on a tripod for an upcoming date"
+    ],
+    [
+      "extend my lens rental by two days",
+      "Extends the return date of an active rental",
+      "Books an additional rental for a new item"
+    ],
+    [
+      "what's my current outstanding balance on my account?",
+      "Reports the account's current balance",
+      "Charges a stored card for the account balance"
+    ],
+    [
+      "cancel the lighting kit I booked for Thursday",
+      "Cancels an upcoming reservation",
+      "Changes the pickup time of an existing booking"
+    ],
+    [
+      "has my flash unit been returned and inspected yet?",
+      "Reports the return status of a rented item",
+      "Marks a returned item as received in the system"
+    ],
+    [
+      "switch my pickup location to the downtown branch",
+      "Updates the pickup branch on a reservation",
+      "Adds a delivery address to an active order"
+    ],
+    [
+      "list all gear I currently have checked out",
+      "Lists items on active rentals for the account",
+      "Reports overdue charges on current rentals"
+    ],
+    [
+      "add a second battery pack to my existing order",
+      "Adds an accessory item to an existing order",
+      "Swaps an item in a reservation for another model"
+    ],
+    [
+      "what's the damage waiver rate for a cinema camera?",
+      "Looks up insurance pricing for an equipment class",
+      "Enrolls the account in the damage protection plan"
+    ],
+    [
+      "change the insurance option on my booking to full coverage",
+      "Updates the coverage level on a reservation",
+      "Reports the coverage level attached to a booking"
+    ],
+    [
+      "email me a copy of my rental receipt",
+      "Sends a document of a past order to the customer",
+      "Displays the line items of a past order"
+    ],
+    [
+      "report the viewfinder on my rented camera as defective",
+      "Files an issue report against an active rental",
+      "Requests a replacement unit for a defective rental"
+    ],
+    [
+      "do you have any 85mm primes in stock right now?",
+      "Checks live inventory for a specific lens type",
+      "Reserves a specific lens for immediate pickup"
+    ]
+  ],
+  "sports journalism": [
+    [
+      "draft a recap of last night's playoff game",
+      "Compose game recap articles from box scores and notes",
+      "Edit and polish existing sports articles for publication"
+    ],
+    [
+      "pull the latest quotes from the coach's press conference",
+      "Retrieve transcript excerpts from press conference recordings",
+      "Schedule interviews with coaching staff for feature stories"
+    ],
+    [
+      "update the standings widget with this week's results",
+      "Modify league standings data in the content system",
+      "Fetch current league standings for display checks"
+    ],
+    [
+      "archive all trade deadline stories from July",
+      "Move published articles into long-term archive storage",
+      "Delete outdated trade deadline drafts from the system"
+    ],
+    [
+      "find stats on the rookie's last five starts",
+      "Query player performance statistics from sports databases",
+      "Create a stat comparison chart for the rookie"
+    ],
+    [
+      "schedule the transfer rumor roundup for Friday 6am",
+      "Set future publication times for prepared articles",
+      "Draft the weekly transfer rumor roundup post"
+    ],
+    [
+      "pull the season ticket pricing page for reference",
+      "Retrieve live webpage content from team websites",
+      "Update ticket pricing info in the newsroom CMS"
+    ],
+    [
+      "tag every March Madness story with the tournament label",
+      "Apply category labels to batches of existing articles",
+      "Search the CMS for all March Madness tagged stories"
+    ],
+    [
+      "fetch the injury report released this morning",
+      "Query official injury reports from league feeds",
+      "Write a short injury update blurb for the site"
+    ],
+    [
+      "move the draft grades piece to the features section",
+      "Relocate articles between sections in the CMS",
+      "Review which articles currently sit in the features section"
+    ],
+    [
+      "check the wire feed for any overnight soccer news",
+      "Scan newswire feeds for breaking sports stories",
+      "Publish breaking soccer alerts to the homepage"
+    ],
+    [
+      "correct the misspelled player name across three posts",
+      "Edit published article text to fix factual errors",
+      "Search articles for instances of the misspelled name"
+    ],
+    [
+      "grab the final quarter-by-quarter scoreline from the feed",
+      "Retrieve detailed scoring data from live game feeds",
+      "Push live score updates to the scoreline ticker"
+    ],
+    [
+      "queue the match preview for social posting at noon",
+      "Schedule social media posts of prepared content",
+      "Write a social media caption for the match preview"
+    ]
+  ],
+  "volunteer coordination": [
+    [
+      "add Jamie to the Saturday food drive roster",
+      "can create new volunteer shift signups",
+      "can remove volunteers from existing shifts"
+    ],
+    [
+      "show me everyone signed up for this weekend's shelter shift",
+      "can look up volunteer shift rosters",
+      "can assign volunteers to open shifts"
+    ],
+    [
+      "move Priya's tutoring slot from Tuesday to Thursday",
+      "can reschedule volunteer shift times",
+      "can look up volunteer shift schedules"
+    ],
+    [
+      "email all drivers about the route change",
+      "can send messages to volunteer groups",
+      "can look up volunteer contact details"
+    ],
+    [
+      "mark the park cleanup as completed",
+      "can update event status records",
+      "can create new volunteer events"
+    ],
+    [
+      "list volunteers who haven't logged hours this month",
+      "can report on volunteer activity records",
+      "can edit volunteer hour entries"
+    ],
+    [
+      "cancel the Friday meal packing session",
+      "can delete scheduled volunteer events",
+      "can update event status records"
+    ],
+    [
+      "how many hours did Marcus log last quarter",
+      "can look up volunteer hour totals",
+      "can edit volunteer hour entries"
+    ],
+    [
+      "swap Chen onto the morning reception desk",
+      "can reassign volunteers between shifts",
+      "can remove volunteers from shifts"
+    ],
+    [
+      "remind all mentors about tomorrow's orientation",
+      "can schedule reminder messages to volunteers",
+      "can send immediate messages to volunteer groups"
+    ],
+    [
+      "sign up Dev for the spring fundraiser committee",
+      "can register volunteers for committees",
+      "can look up committee member lists"
+    ],
+    [
+      "which volunteers are certified in first aid",
+      "can search volunteer credential records",
+      "can add certifications to volunteer profiles"
+    ],
+    [
+      "correct Dana's hours to nine for last week",
+      "can edit logged volunteer hour entries",
+      "can report on volunteer hour totals"
+    ],
+    [
+      "find open shifts at the library next week",
+      "can search for unfilled volunteer shifts",
+      "can create new volunteer shifts"
+    ]
+  ]
+}
