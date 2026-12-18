@@ -2,6 +2,8 @@
 
 [中文阅读](discovery/docs/README.zh-CN.md) · [Paper (PDF)](discovery/paper/main.pdf) · [Download the model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Reproduce the study](discovery/README.md)
 
+[Binary skill decision model](decision/) · [Go benchmark](decision/results/metrics.csv)
+
 **Two retrieval agents return the same four passages. If one tool goes offline, which agent still finds everything needed to answer the question?**
 
 We built a router that chooses four of eight local retrieval tools for each English question. It checks what evidence would survive the loss of any one selected tool. On 2,100 held-out questions, this rule kept all the required evidence in all five runs for **21 more questions** than a rule that optimizes the worst individual run. The trade-off was lower accuracy when every tool worked.
