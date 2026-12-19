@@ -31,7 +31,7 @@ Our contribution is an evaluation that makes these questions separable. It pairs
 \section{Related work}
 AgentSelect~\cite{select} studies narrative recommendation. AgentSearchBench~\cite{search} evaluates agent search using execution-based judgments. We reuse their annotations to evaluate an absolute decision on each candidate. LiveMCPBench~\cite{mcp}, BFCL~\cite{bfcl} and ToolRet~\cite{toolret} provide complementary evidence about tools. Reproducing a reference call set is a narrower goal than solving the request by any available route. Schema-Guided Dialogue (SGD)~\cite{sgd} supplies explicit user intents and competing operations within one service.
 
-The crossed design follows the intuition of Winoground~\cite{wino}, where two captions and two images demand compositional matching. Here the second modality is a set of text capabilities, and every cell must cross an absolute decision threshold in the correct direction. TypeSafe describes Jev's focus on calibrated decisions and a parallel sampler~\cite{jev}. The public overview does not specify a reproducible training recipe. We use directly observed binary labels, a proper scoring loss and a calibration diagnostic. No Jev output enters training, selection or calibration.
+The crossed design follows the intuition of Winoground~\cite{wino}, where two captions and two images demand compositional matching. Here the second modality is a set of text capabilities, and every cell must cross an absolute decision threshold in the correct direction. TypeSafe describes Jev's focus on calibrated decisions and a parallel sampler~\cite{jev}. The public overview does not specify a reproducible training recipe. We use directly observed binary labels, a proper scoring loss and a calibration diagnostic. No Jev output enters the main study training, selection or calibration. Appendix~\ref{sec:followup} separately tests Jev category annotations for continued training.
 
 \section{AgentDecision}
 \paragraph{Unit of evaluation.}
@@ -181,4 +181,5 @@ Airports and podcasts & 1.133 & .1215 & .1195\\
 \bottomrule
 \end{tabular}
 \end{table}
+\input{followup}
 \end{document}

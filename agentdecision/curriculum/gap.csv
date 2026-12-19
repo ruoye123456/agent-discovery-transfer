@@ -1,0 +1,13 @@
+split,judge,model,n,judge_correct,judge_only_vs_v3,recovered_from_gap,all_regressions,all_recoveries
+external,jev-1.14,lora-uniform,192,185,16,5,7,5
+external,jev-1.14,lora-tagged,192,185,16,5,3,5
+external,jev-1.14,lora-robust,192,185,16,5,5,5
+external,jev-1.16,lora-uniform,192,182,15,5,7,5
+external,jev-1.16,lora-tagged,192,182,15,5,3,5
+external,jev-1.16,lora-robust,192,182,15,5,5,5
+challenges,jev-1.14,lora-uniform,48,46,11,4,1,4
+challenges,jev-1.14,lora-tagged,48,46,11,4,1,4
+challenges,jev-1.14,lora-robust,48,46,11,4,1,4
+challenges,jev-1.16,lora-uniform,48,47,12,4,1,4
+challenges,jev-1.16,lora-tagged,48,47,12,4,1,4
+challenges,jev-1.16,lora-robust,48,47,12,4,1,4

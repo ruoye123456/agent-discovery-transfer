@@ -7,3 +7,5 @@ All 239 displayed numbers examined matched the available evidence. These compris
 The revised text qualifies the language mix, separates effects of the training curriculum from the combined loss, labels counts and percentages, clarifies the 32 warm-up decisions, and states the interior condition for the proper scoring argument. The exploratory comparison uses one seed and different schedules for the top-layer and attention runs.
 
 The check does not independently certify upstream labels, generation provenance, GPU hardware or absence of semantic overlap. It did not retrain the encoder. The calibration and confidence interval calculations can be repeated with the released arrays and scripts.
+
+The review covers the original study. Appendix B was added afterward. Its table is generated separately from [the follow-up results](../curriculum/scores.csv).

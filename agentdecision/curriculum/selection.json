@@ -1,0 +1,8 @@
+{
+  "selected": "lora-tagged",
+  "validation": {
+    "lora-uniform": 0.8812457482993197,
+    "lora-tagged": 0.8822831632653061,
+    "lora-robust": 0.8779209183673469
+  }
+}

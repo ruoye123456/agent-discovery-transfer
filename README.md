@@ -6,6 +6,20 @@ A festival organizer asks an agent to **find Saturday’s schedule and post it t
 
 Our model returns **false**. Swap the printer for a group-chat publisher and it returns **true**. Ask for a printed copy and both answers reverse. A retrieval score can order the two teams correctly even when a decision system accepts both. We measure each decision separately.
 
+## Follow-up · Training on subtle action differences
+
+[New adapters and training code](agentdecision/curriculum/) · [Results](agentdecision/curriculum/scores.csv) · [Paired intervals](agentdecision/curriculum/gains.csv) · [Paper, Appendix B](agentdecision/paper/main.pdf)
+
+Jev 1.16 categorized 500 pairs of training operations by scope, state change and opposite effects. Those tags changed how often our local model trained on each pair. The original labels supplied supervision. Inference remains fully local.
+
+| Diagnostic accuracy | Original v3 | Uniform replay | Tagged replay | Adaptive replay |
+|---|---:|---:|---:|---:|
+| Earlier sectors, 192 decisions | 90.10% | 89.06% | **91.15%** | 90.10% |
+| Earlier actions, 48 decisions | 72.92% | 79.17% | 79.17% | 79.17% |
+| NearAction, 480 additional decisions | 85.00% | 87.29% | 87.29% | **88.75%** |
+
+**Tagged** won on validation. **Adaptive** gained 3.75 points over v3 on NearAction, but its 1.46-point lead over uniform replay has a 95% interval spanning zero. All continuations lost accuracy on the original CrossAction test. We retain v3 as the general default. The following benchmark results refer to v3.
+
 ## What improved, and where does it fail?
 
 We trained a ModernBERT judge that reads a request and one set of skill descriptions. It needs no catalog, past requests or remote model at inference. On **12 held-out synthetic sectors**, the fraction of four-decision blocks solved perfectly rose from **57.14% to 81.51%**. The merged model took **3.39 ms median** per request on a warmed RTX 3090, including tokenization and excluding HTTP.

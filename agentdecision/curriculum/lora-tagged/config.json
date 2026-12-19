@@ -1,0 +1,8 @@
+{
+  "base": "5bc48c6813c1b09efdf5a11cd55edd54ca983b5595d9611c5c4a17198e612e15",
+  "tokenizer": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+  "mode": "lora-tagged",
+  "epoch": 4,
+  "threshold": -0.4,
+  "update": "a231eef139341a3bd676985bb65d20456d61de69f08977ea76c08f6bb105a751"
+}

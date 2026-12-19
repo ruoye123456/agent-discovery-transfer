@@ -2,6 +2,8 @@
 
 [English paper](paper/main.pdf) · [Results by source](results/metrics.csv) · [Model update](model/update.safetensors) · [Pair manifest](results/index.csv) · [Evidence audit](paper/PAPER_CLAIM_AUDIT.md)
 
+[Follow-up study and adapters](curriculum/) · [Operation-category sampling results](curriculum/scores.csv) · The main study below describes the original v3 release.
+
 **One task, one set of capabilities, one boolean.** The model screens proposed teams without retrieving previous jobs. It can test a single candidate even when there is no shortlist to rank.
 
 Two teams at a festival both know how to find the schedule. Only one can print it. The other can post it to a group chat. Our model gave the following decisions on a held-out block.

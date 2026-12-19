@@ -1,0 +1,1586 @@
+{
+  "room automation": [
+    [
+      "Pull the current thermostat setpoint for the living room zone",
+      "Raise the living room thermostat setpoint by two degrees",
+      "reading HVAC zone state from the room controller",
+      "querying current setpoint values from thermostat telemetry",
+      "issuing setpoint adjustment commands to the thermostat"
+    ],
+    [
+      "Show the occupancy history for conference room B this week",
+      "Release conference room B from the booking calendar",
+      "interacting with the meeting room scheduling system",
+      "retrieving historical occupancy logs for a room",
+      "cancelling active reservations in the room calendar"
+    ],
+    [
+      "Report the dimmer level saved in the evening lighting scene",
+      "Activate the evening lighting scene in the lounge",
+      "working with stored lighting scene configurations",
+      "reading saved scene parameter values",
+      "triggering scene execution on the lighting hub"
+    ],
+    [
+      "Check whether the patio blinds are fully extended right now",
+      "Extend the patio blinds to the fully closed position",
+      "communicating with motorized shade controllers",
+      "polling blind position feedback sensors",
+      "sending blind actuation motor commands"
+    ],
+    [
+      "Display the arming status of the ground floor security zones",
+      "Arm the ground floor security zones in away mode",
+      "querying the building security panel interface",
+      "reading alarm panel arming state",
+      "submitting arming commands to the alarm panel"
+    ],
+    [
+      "Export today's energy consumption log as a CSV file",
+      "Export today's energy consumption log as a PDF report",
+      "extracting energy meter data for a reporting period",
+      "generating structured CSV data exports",
+      "rendering formatted PDF report documents"
+    ],
+    [
+      "Dim the kitchen overhead lights to forty percent brightness",
+      "Brighten the kitchen overhead lights to eighty percent brightness",
+      "adjusting dimmable fixture output levels",
+      "decreasing light intensity on a dimmer channel",
+      "increasing light intensity on a dimmer channel"
+    ],
+    [
+      "Send the door access schedule to the front entrance reader",
+      "Send the door access schedule to the loading dock reader",
+      "distributing access control schedules to door hardware",
+      "provisioning credentials to front entrance readers",
+      "provisioning credentials to loading dock readers"
+    ],
+    [
+      "Check if the air quality sensor qualifies for firmware version 3.2",
+      "Install firmware version 3.2 on the air quality sensor",
+      "managing firmware versions across room sensors",
+      "verifying device firmware compatibility eligibility",
+      "pushing firmware updates to a device"
+    ],
+    [
+      "Queue the sprinkler schedule change for next spring season",
+      "Queue the sprinkler schedule change for this weekend",
+      "scheduling automated changes in the irrigation controller",
+      "configuring long-term seasonal watering schedules",
+      "configuring short-term upcoming watering schedules"
+    ]
+  ],
+  "video editing": [
+    [
+      "Pull the current color grade settings from the project timeline",
+      "Apply a new color grade preset to the project timeline",
+      "navigating video editing project timelines",
+      "reading existing color grade parameters from a timeline",
+      "applying color grade presets to a timeline"
+    ],
+    [
+      "Check the render queue status for the feature cut",
+      "Add the feature cut to the render queue for export",
+      "managing render queue entries in editing software",
+      "viewing render queue job status and progress",
+      "submitting new jobs to the render queue"
+    ],
+    [
+      "Review the version history of the edited sequence",
+      "Restore an earlier version of the edited sequence",
+      "tracking sequence version states in collaborative editors",
+      "browsing version history entries for a sequence",
+      "reverting a sequence to a prior version"
+    ],
+    [
+      "Look up the estimated export file size for the trailer",
+      "Compress the trailer to a smaller export file size",
+      "assessing trailer export settings",
+      "calculating estimated export file size from settings",
+      "configuring compression to reduce export size"
+    ],
+    [
+      "Read the current audio ducking levels on the dialogue track",
+      "Adjust the audio ducking levels on the dialogue track",
+      "working with dialogue track audio processing",
+      "inspecting configured audio ducking level values",
+      "modifying audio ducking level settings"
+    ],
+    [
+      "Extract the first thirty seconds of the interview footage",
+      "Extract the final thirty seconds of the interview footage",
+      "trimming interview footage clips",
+      "clipping footage from the start of a source file",
+      "clipping footage from the end of a source file"
+    ],
+    [
+      "Export the title card as a PNG image",
+      "Export the title card as an animated GIF",
+      "exporting title card graphics",
+      "rendering a title card to a static PNG file",
+      "rendering a title card to an animated GIF file"
+    ],
+    [
+      "Send the rough cut link to the client contact",
+      "Send the rough cut link to the internal review team",
+      "sharing rough cut review links",
+      "distributing review links to external client recipients",
+      "distributing review links to internal team recipients"
+    ],
+    [
+      "Caption only the opening scene of the documentary",
+      "Caption the entire documentary from start to finish",
+      "creating subtitles for documentary footage",
+      "captioning a single scene within a video",
+      "captioning a full video across its runtime"
+    ],
+    [
+      "Check whether the editor account can publish to the studio channel",
+      "Publish the finished edit to the studio channel",
+      "handling studio channel publishing workflows",
+      "verifying publishing permissions on an editor account",
+      "publishing a finished edit to a channel"
+    ]
+  ],
+  "weather reports": [
+    [
+      "Pull the current radar summary and flag cells exceeding 50 dBZ",
+      "Pull the current radar summary and issue a severe thunderstorm warning for flagged cells",
+      "interpreting reflectivity values on radar imagery",
+      "reading radar intensity levels from the latest scan",
+      "issuing official severe thunderstorm warnings"
+    ],
+    [
+      "Check tomorrow's forecast probability of precipitation for the county",
+      "Adjust tomorrow's forecast probability of precipitation upward for the county",
+      "assessing model precipitation guidance for a locality",
+      "reporting existing precipitation probability figures",
+      "revising published precipitation probability figures"
+    ],
+    [
+      "Retrieve the past week of daily temperature observations for the station",
+      "Correct yesterday's erroneous temperature observation in the station record",
+      "handling daily station temperature data records",
+      "querying historical station temperature observations",
+      "amending stored station observation records"
+    ],
+    [
+      "Look up the current heat advisory status for the metro area",
+      "Upgrade the metro area to an excessive heat warning",
+      "evaluating heat risk criteria for a jurisdiction",
+      "reporting the active heat advisory level",
+      "promoting an area to a higher alert category"
+    ],
+    [
+      "Check whether the coastal flood watch covers this evening's high tide",
+      "Extend the coastal flood watch through tomorrow morning's high tide",
+      "understanding coastal flood alert timing and tides",
+      "verifying the coverage window of an existing watch",
+      "prolonging the expiration of an active watch"
+    ],
+    [
+      "Summarize this morning's surface analysis for cold front position",
+      "Relocate the analyzed cold front position on the surface map",
+      "reading synoptic front positions from surface charts",
+      "reporting a front's current analyzed location",
+      "redrawing front positions on the analysis chart"
+    ],
+    [
+      "Fetch the aviation terminal forecast for visibility at the airfield",
+      "Amend the terminal forecast visibility value for the airfield",
+      "working with aviation terminal forecast visibility fields",
+      "retrieving published visibility figures from a TAF",
+      "issuing amendments to a published TAF"
+    ],
+    [
+      "Report last month's rainfall total against the climate normal",
+      "Recompute last month's rainfall total after gauge recalibration",
+      "comparing monthly rainfall totals with climate normals",
+      "reading archived monthly precipitation totals",
+      "recalculating monthly precipitation from corrected gauge data"
+    ],
+    [
+      "Check the river gauge reading against flood stage this afternoon",
+      "Declare flood stage exceeded and activate the flood response plan",
+      "comparing river gauge readings to flood thresholds",
+      "reporting current gauge levels versus flood stage",
+      "triggering the flood response activation"
+    ],
+    [
+      "Export the seven-day outlook as a plain text bulletin",
+      "Export the seven-day outlook as a formatted graphic image",
+      "packaging the seven-day outlook for distribution",
+      "producing plain text bulletin output",
+      "rendering the outlook as a graphic image"
+    ]
+  ],
+  "billing": [
+    [
+      "look up the customer's current invoice status before responding to a support ticket",
+      "issue a corrected invoice with adjusted line items for the same customer",
+      "reading account billing records",
+      "retrieve and report the invoice's current payment status",
+      "generate and send a revised invoice with recalculated line items"
+    ],
+    [
+      "tell the user whether their subscription downgrade is scheduled for next cycle",
+      "downgrade the user's subscription plan effective at the next renewal date",
+      "interpreting subscription lifecycle data",
+      "check and report pending plan change eligibility",
+      "execute the plan change and update renewal terms"
+    ],
+    [
+      "estimate the prorated refund amount for a canceled annual plan",
+      "process the prorated refund to the customer's original payment method",
+      "proration arithmetic on plan cancellations",
+      "calculate and present the refund estimate",
+      "submit the refund transaction for settlement"
+    ],
+    [
+      "review the dunning history for a card that failed three times",
+      "retry the failed charge on the customer's card immediately",
+      "payment failure record analysis",
+      "summarize past retry attempts and failure reasons",
+      "initiate a new charge attempt on the stored card"
+    ],
+    [
+      "confirm whether a customer qualifies for the loyalty discount tier",
+      "apply the loyalty discount to the customer's open invoice",
+      "evaluating discount qualification rules",
+      "assess and report tier eligibility status",
+      "attach the discount to the outstanding invoice"
+    ],
+    [
+      "pull the December revenue summary for the finance review deck",
+      "pull the January through March revenue summary for quarterly forecasting",
+      "aggregating revenue by billing period",
+      "compile a single-month revenue report",
+      "compile a multi-quarter revenue projection report"
+    ],
+    [
+      "export the unpaid invoices list as a CSV for the collections team",
+      "export the unpaid invoices list as a PDF statement for the customer",
+      "filtering outstanding invoice data",
+      "produce a CSV export of unpaid invoices",
+      "produce a formatted PDF customer statement"
+    ],
+    [
+      "charge the customer's default card on file for the invoice balance",
+      "charge the secondary backup card after the default payment declined",
+      "executing charges on stored payment methods",
+      "bill the primary card on file",
+      "bill the designated backup card"
+    ],
+    [
+      "show the customer their remaining prepaid credit balance",
+      "deduct usage fees from the customer's prepaid credit balance",
+      "prepaid ledger accounting",
+      "report available credit balance",
+      "post fee deductions to the credit ledger"
+    ],
+    [
+      "let the customer update their own billing email address",
+      "let the support agent update any customer's billing email address",
+      "billing contact record editing",
+      "self-service update of own contact details",
+      "admin-level update of any account contact details"
+    ]
+  ],
+  "online forums": [
+    [
+      "Look up a thread's locked status before replying to a heated debate.",
+      "Lock a thread that has descended into a heated debate.",
+      "reading forum thread state and moderation context",
+      "viewing a thread's lock status and lock history",
+      "applying a lock to a thread with a moderator reason"
+    ],
+    [
+      "Check a user's ban history before welcoming them to the community.",
+      "Suspend a user who repeatedly violates the community guidelines.",
+      "reviewing member records and violation context",
+      "querying a member's suspension history and eligibility",
+      "issuing a suspension with duration and reason"
+    ],
+    [
+      "Preview how a post will render with markdown before publishing it.",
+      "Publish a post that renders markdown formatting in the thread.",
+      "composing markdown content and layout awareness",
+      "generating a read-only preview of markdown output",
+      "committing a rendered markdown post to the thread"
+    ],
+    [
+      "View a member's subscription status for a private subforum.",
+      "Grant a member access to a private subforum.",
+      "checking membership records and subforum requirements",
+      "reading a member's subforum access status and entitlements",
+      "assigning a member's subforum access permission"
+    ],
+    [
+      "Look up a post's edit history to verify an earlier claim.",
+      "Roll a post back to an earlier revision in its history.",
+      "navigating revision records and version context",
+      "displaying a post's revision history and diffs",
+      "restoring a post to a selected prior revision"
+    ],
+    [
+      "Retrieve the pinned announcement at the top of the board index.",
+      "Pin an announcement to the top of the board index.",
+      "working with board index placement and visibility",
+      "reading the currently pinned announcement on the board",
+      "pinning a new announcement to the board top"
+    ],
+    [
+      "Search the archive for threads from the previous forum season.",
+      "Move an active thread into the previous forum season's archive.",
+      "locating threads by season and forum structure",
+      "querying archived threads from a past season",
+      "transferring a live thread into the season archive"
+    ],
+    [
+      "Check whether a poster has attachment upload privileges.",
+      "Attach an image file to a reply in a thread.",
+      "understanding posting capabilities and attachment rules",
+      "reading a poster's attachment permission level",
+      "uploading an image attachment to a reply"
+    ],
+    [
+      "Export a member's post count statistics as a CSV summary.",
+      "Import a CSV roster of new members into the forum.",
+      "handling CSV files and member record data",
+      "exporting member statistics to a CSV file",
+      "ingesting a CSV roster into member records"
+    ],
+    [
+      "Review a reported post's queue status before the weekly moderation meeting.",
+      "Approve a reported post for release from the moderation queue.",
+      "triaging reports and moderation queue context",
+      "inspecting a report's queue status and reviewer notes",
+      "approving a report and releasing the post"
+    ]
+  ],
+  "airport operations": [
+    [
+      "Pull the current gate assignment for flight BA117 from the ramp sheet",
+      "Reassign flight BA117 to a different gate in the ramp sheet",
+      "reading airport gate allocation records",
+      "retrieving current gate assignments from ramp documentation",
+      "issuing new gate assignments in ramp documentation"
+    ],
+    [
+      "Check whether flight DL204 has received pushback clearance from the tower",
+      "Request pushback clearance for flight DL204 from the tower",
+      "interpreting ground movement control communications",
+      "verifying clearance status in tower records",
+      "transmitting clearance requests to tower control"
+    ],
+    [
+      "Look up the fuel load estimate recorded for the A320 departing at 14:30",
+      "Amend the fuel load figure for the A320 departing at 14:30",
+      "handling aircraft fuel documentation",
+      "reading estimated fuel figures from load sheets",
+      "editing fuel figures on load sheets"
+    ],
+    [
+      "Review the standby crew roster status for tomorrow's early shift",
+      "Swap a crew member into tomorrow's early shift roster",
+      "managing airline crew rostering records",
+      "inspecting roster entries for standby coverage",
+      "modifying roster entries with replacement crew"
+    ],
+    [
+      "Verify whether the de-icing queue position for flight KL1023 has been updated",
+      "Move flight KL1023 to a new de-icing queue position",
+      "tracking de-icing pad sequencing information",
+      "querying current queue positions for aircraft",
+      "repositioning aircraft within the de-icing sequence"
+    ],
+    [
+      "Check the baggage carousel assignment shown for arriving flight EK412",
+      "Set the baggage carousel assignment for arriving flight EK412",
+      "handling arrival baggage display allocations",
+      "viewing assigned carousel data for arrivals",
+      "entering carousel assignments for arrivals"
+    ],
+    [
+      "Read the recorded runway inspection log from the previous overnight shift",
+      "Log a completed runway inspection for the previous overnight shift",
+      "maintaining airfield inspection documentation",
+      "reviewing historical inspection log entries",
+      "recording new inspection log entries"
+    ],
+    [
+      "Confirm the standby generator fuel level reported for Terminal 2",
+      "Refill the standby generator fuel reserve for Terminal 2",
+      "monitoring terminal facility fuel systems",
+      "checking reported fuel reserve levels",
+      "executing fuel replenishment procedures"
+    ],
+    [
+      "Look up the weather hold status recorded for the Boston departure bank",
+      "Place the Boston departure bank under a weather hold",
+      "managing departure flow restriction records",
+      "retrieving active hold status information",
+      "initiating weather holds on departure banks"
+    ],
+    [
+      "Check the slot time confirmed by the network coordinator for flight AF66",
+      "Submit a revised slot request for flight AF66 to the coordinator",
+      "coordinating airport slot management records",
+      "verifying confirmed slot time details",
+      "requesting new slot times from coordinators"
+    ]
+  ],
+  "customer service": [
+    [
+      "Pull up the customer's refund eligibility status before the weekend sale",
+      "Issue the customer's refund to their original payment card",
+      "locating a customer's order record in the support console",
+      "reading refund eligibility rules for an existing order",
+      "executing a refund transaction on the payment processor"
+    ],
+    [
+      "Check whether the subscriber's plan downgrade takes effect next cycle",
+      "Move the subscriber onto the basic annual plan immediately",
+      "navigating subscription management screens for an account",
+      "viewing scheduled plan changes on a subscription",
+      "applying a plan change to a live subscription"
+    ],
+    [
+      "Review the ticket's escalation history before the morning handoff",
+      "Reassign the open ticket to the billing escalation queue",
+      "opening a support ticket's detail view",
+      "reading prior escalation events on a ticket",
+      "transferring ticket ownership between queues"
+    ],
+    [
+      "Confirm the customer's warranty extension coverage window",
+      "Activate the two-year warranty extension on the purchase",
+      "matching a purchase record to its service terms",
+      "checking warranty coverage dates on a purchase",
+      "enrolling a purchase in extended warranty coverage"
+    ],
+    [
+      "Tell the caller when their replacement shipment is estimated to arrive",
+      "Send a replacement unit to the caller's home address",
+      "retrieving the customer's shipping details from the profile",
+      "reading delivery estimates for an existing shipment",
+      "creating a new outbound replacement shipment"
+    ],
+    [
+      "Look up whether the loyalty account qualifies for a tier upgrade",
+      "Enroll the customer's loyalty account in the gold tier",
+      "searching customer profiles in the loyalty system",
+      "evaluating tier eligibility for a loyalty account",
+      "changing a loyalty account's tier assignment"
+    ],
+    [
+      "Find the chat transcript where the agent quoted the discount rate",
+      "Apply the ten percent discount to the customer's open invoice",
+      "searching conversation logs by customer identifier",
+      "extracting quoted terms from chat transcripts",
+      "adjusting line items on an open invoice"
+    ],
+    [
+      "Read back the customer's current auto-renewal setting to them",
+      "Turn off auto-renewal on the customer's membership",
+      "opening the membership settings page for a customer",
+      "viewing the auto-renewal flag on a membership",
+      "toggling the auto-renewal flag on a membership"
+    ],
+    [
+      "Check the caller's remaining support credit balance this quarter",
+      "Deduct one support credit for the caller's extra session",
+      "verifying the caller's identity in the billing portal",
+      "querying credit balances for a billing period",
+      "consuming a support credit on an account"
+    ],
+    [
+      "Summarize yesterday's complaint email thread for the case file",
+      "Reply to the customer's complaint email with the resolution",
+      "reviewing message threads tied to a case",
+      "composing outbound resolution emails to customers",
+      "annotating case files with thread summaries"
+    ]
+  ],
+  "textile factory": [
+    [
+      "Pull the current dye lot recipe for order 7781 before mixing pigments.",
+      "Update the dye lot recipe for order 7781 with the new pigment ratios.",
+      "reading and writing dye lot recipes",
+      "view the saved dye formula for a work order",
+      "commit revised pigment ratios to a work order formula"
+    ],
+    [
+      "Check whether loom 12 is eligible for the scheduled maintenance window.",
+      "Log loom 12 into the scheduled maintenance window for tonight.",
+      "consulting and acting on maintenance schedules",
+      "inspect maintenance eligibility status for a loom",
+      "register a loom into an active maintenance slot"
+    ],
+    [
+      "Review the fabric inspection history for roll 4521 before shipment approval.",
+      "Flag roll 4521 as rejected in the fabric inspection record.",
+      "working with fabric inspection records",
+      "retrieve past inspection findings for a roll",
+      "record a rejection verdict on a roll inspection"
+    ],
+    [
+      "Look up the yarn supplier's credit terms before confirming the purchase order.",
+      "Extend the yarn supplier's payment terms on the open purchase order.",
+      "handling supplier purchase order terms",
+      "display credit terms attached to a purchase order",
+      "modify payment terms on an open purchase order"
+    ],
+    [
+      "Verify whether operator 309 qualifies for the night shift premium.",
+      "Enroll operator 309 in the night shift premium program.",
+      "checking and granting shift pay entitlements",
+      "read premium eligibility for a shift worker",
+      "activate premium enrollment for a shift worker"
+    ],
+    [
+      "Retrieve the thread tension settings used on the last quilting run.",
+      "Retrieve the thread tension settings planned for the next quilting run.",
+      "querying quilting tension settings",
+      "pull tension values from the previous run log",
+      "pull tension values from the upcoming run plan"
+    ],
+    [
+      "Export the weekly weaving output report as a PDF for management.",
+      "Export the weekly weaving output report as a CSV for the analyst.",
+      "exporting weaving production reports",
+      "generate the output report in PDF format",
+      "generate the output report in CSV format"
+    ],
+    [
+      "Send the shrinkage test results to the quality assurance supervisor.",
+      "Send the shrinkage test results to the finishing department lead.",
+      "distributing shrinkage test results",
+      "route test results to the QA supervisor inbox",
+      "route test results to the finishing lead inbox"
+    ],
+    [
+      "Increase the stenter oven temperature setpoint by five degrees.",
+      "Decrease the stenter oven temperature setpoint by five degrees.",
+      "adjusting stenter oven setpoints",
+      "raise the oven setpoint by a given delta",
+      "lower the oven setpoint by a given delta"
+    ],
+    [
+      "Approve the cutting table layout revision submitted by the pattern team.",
+      "View the approval status of the cutting table layout revision.",
+      "accessing cutting layout revision approvals",
+      "grant approval for a submitted layout revision",
+      "check approval state of a submitted layout revision"
+    ]
+  ],
+  "podcast production": [
+    [
+      "Check the current loudness level of the episode master",
+      "Normalize the episode master to the target loudness level",
+      "audio metering analysis",
+      "reading integrated loudness measurements from a mastered file",
+      "applying loudness normalization gain to a mastered file"
+    ],
+    [
+      "Review the download analytics for last month's episode",
+      "Publish the episode to the distribution feed",
+      "podcast hosting dashboard",
+      "querying download statistics for a hosted episode",
+      "pushing a hosted episode live to the RSS feed"
+    ],
+    [
+      "Preview how the ad insertion will sound in the intro",
+      "Insert the ad marker into the intro timeline",
+      "episode timeline editing",
+      "auditioning an ad placement within the intro segment",
+      "writing an ad marker onto the intro segment"
+    ],
+    [
+      "Read the sponsor contract's usage rights clause",
+      "Update the sponsor contract's usage rights clause",
+      "sponsorship agreement terms",
+      "reviewing usage rights language in a signed agreement",
+      "revising usage rights language in a signed agreement"
+    ],
+    [
+      "Confirm the guest's recording availability window",
+      "Book the guest's recording session in the calendar",
+      "guest scheduling coordination",
+      "checking a guest's stated availability window",
+      "reserving a confirmed slot for a guest session"
+    ],
+    [
+      "Pull the transcript for episode twelve",
+      "Export the transcript for episode twelve as an SRT file",
+      "episode transcript retrieval",
+      "retrieving a plain-text transcript from the archive",
+      "converting a transcript into timed SRT subtitle format"
+    ],
+    [
+      "Listen back to the raw interview take",
+      "Trim the dead air from the raw interview take",
+      "raw interview audio handling",
+      "auditioning the unedited interview recording",
+      "cutting silence segments from the unedited interview recording"
+    ],
+    [
+      "Check the remaining storage quota on the studio drive",
+      "Archive old session files to free studio drive space",
+      "studio drive storage management",
+      "querying free capacity on the studio drive",
+      "deleting and archiving files from the studio drive"
+    ],
+    [
+      "Estimate the episode's expected listener reach",
+      "Boost the episode's promotion budget for the week",
+      "episode promotion planning",
+      "forecasting projected audience reach for an episode",
+      "increasing the ad spend allocated to an episode"
+    ],
+    [
+      "Verify the music bed is cleared for podcast use",
+      "License the music bed for podcast distribution",
+      "music licensing paperwork",
+      "reading clearance status of a track's license",
+      "purchasing distribution rights for a track"
+    ]
+  ],
+  "civic government": [
+    [
+      "Check which streets the city plans to resurface this year",
+      "Submit a request to have my street added to the resurfacing schedule",
+      "navigating municipal public works records",
+      "reading the annual paving plan from public works records",
+      "filing a street resurfacing service request in the works system"
+    ],
+    [
+      "Look up whether my property qualifies for the senior tax deferral",
+      "Apply for the senior property tax deferral on my home",
+      "understanding municipal property tax programs",
+      "verifying senior deferral eligibility from assessor records",
+      "submitting a senior tax deferral application with the assessor"
+    ],
+    [
+      "Find out if my building permit application was approved",
+      "Pay the outstanding fee on my approved building permit",
+      "tracking building permit case status",
+      "viewing permit approval status in the permitting portal",
+      "processing permit fee payment in the permitting portal"
+    ],
+    [
+      "See how many vacation days I have accrued as a city employee",
+      "Book a vacation leave week in the city HR system",
+      "using municipal employee self-service tools",
+      "querying accrued leave balances in HR self-service",
+      "submitting a vacation leave request in HR self-service"
+    ],
+    [
+      "Read the council's current policy on sidewalk cafe permits",
+      "Vote to amend the sidewalk cafe permit policy at the council meeting",
+      "interpreting municipal legislative documents",
+      "retrieving the adopted sidewalk cafe policy text",
+      "casting a council vote on the sidewalk cafe amendment"
+    ],
+    [
+      "Look up the assessed value of the parcel next to mine",
+      "Look up the assessed value of the parcel behind mine",
+      "querying county parcel assessment data",
+      "retrieving the adjacent northern parcel assessment record",
+      "retrieving the rear southern parcel assessment record"
+    ],
+    [
+      "Check whether my business license renewal was processed",
+      "Renew my expiring business license online",
+      "using city licensing portal functions",
+      "viewing license renewal processing status",
+      "completing a license renewal transaction"
+    ],
+    [
+      "Find last year's water usage history for my address",
+      "Enroll my address in the monthly water billing autopay",
+      "accessing utility account records",
+      "exporting historical water usage statements as PDF",
+      "activating autopay enrollment on the water account"
+    ],
+    [
+      "See if I am eligible for the homestead exemption",
+      "File the homestead exemption on my primary residence",
+      "working with county exemption programs",
+      "checking homestead exemption eligibility in assessor data",
+      "recording a homestead exemption claim in assessor data"
+    ],
+    [
+      "View the city's five-year capital improvement forecast",
+      "Approve funding for a bridge project in the capital plan",
+      "reviewing municipal capital budgeting documents",
+      "reading the five-year capital improvement forecast report",
+      "authorizing a capital plan funding allocation"
+    ]
+  ],
+  "music festivals": [
+    [
+      "Check how many VIP upgrades remain in the ticketing inventory",
+      "Move three VIP upgrades into the current ticketing inventory",
+      "ticket inventory management",
+      "query remaining VIP upgrade stock",
+      "transfer VIP upgrade stock between tiers"
+    ],
+    [
+      "See whether the stage schedule shift was approved by the operations lead",
+      "Shift the Saturday mainstage set one hour later in the schedule",
+      "festival schedule editing",
+      "review approval status of a schedule shift",
+      "apply a time shift to a scheduled set"
+    ],
+    [
+      "Look up the refund eligibility for a canceled weekend pass order",
+      "Issue a full refund on a canceled weekend pass order",
+      "customer order administration",
+      "verify refund eligibility of an order",
+      "process a refund for an order"
+    ],
+    [
+      "Find out whether the soundcheck slot can move to the morning window",
+      "Reschedule the soundcheck slot into the morning window",
+      "performance timing coordination",
+      "assess feasibility of a slot move",
+      "reassign a slot to a new window"
+    ],
+    [
+      "Check the current capacity estimate for the campground expansion",
+      "Raise the campground capacity by two hundred pitches",
+      "campsite capacity planning",
+      "read the capacity estimate for a zone",
+      "adjust the capacity limit of a zone"
+    ],
+    [
+      "Pull the artist rider requirements for the Friday headliner",
+      "Submit the artist rider requirements to the catering vendor",
+      "rider document handling",
+      "retrieve a rider document",
+      "forward a rider document to a recipient"
+    ],
+    [
+      "List which vendors still owe insurance certificates for load-in",
+      "Grant load-in access to a vendor with cleared insurance",
+      "vendor compliance tracking",
+      "report outstanding insurance certificates",
+      "authorize site access for a cleared vendor"
+    ],
+    [
+      "Show last year's mainstage attendance figures for the evening block",
+      "Forecast next year's mainstage attendance for the evening block",
+      "attendance data analysis",
+      "summarize historical attendance figures",
+      "project future attendance figures"
+    ],
+    [
+      "Confirm whether the beer garden permit covers the extended hours",
+      "Extend the beer garden permit hours for the weekend",
+      "permit administration",
+      "read permitted hours on a license",
+      "amend permitted hours on a license"
+    ],
+    [
+      "Export the volunteer shift roster as a spreadsheet for supervisors",
+      "Export the volunteer shift roster as a printable PDF packet",
+      "volunteer roster export",
+      "produce a spreadsheet roster file",
+      "produce a PDF roster packet"
+    ]
+  ],
+  "animal shelter": [
+    [
+      "Look up the current adoption status for a kennel dog before a visitor arrives.",
+      "Update the adoption status for a kennel dog after paperwork is signed.",
+      "interpreting kennel card records",
+      "reading existing adoption status entries",
+      "editing adoption status entries"
+    ],
+    [
+      "Check the vaccination history for a newly surrendered cat.",
+      "Record a new vaccination entry for a newly surrendered cat.",
+      "navigating animal medical files",
+      "viewing prior vaccination logs",
+      "adding vaccination log entries"
+    ],
+    [
+      "Review the foster placement policy for a heartworm-positive dog.",
+      "Approve a foster placement for a heartworm-positive dog.",
+      "applying foster eligibility criteria",
+      "verifying policy compliance details",
+      "granting placement authorization"
+    ],
+    [
+      "Retrieve the estimated release date for a stray under hold.",
+      "Extend the hold period for a stray under hold.",
+      "managing stray intake timelines",
+      "querying hold expiration estimates",
+      "modifying hold end dates"
+    ],
+    [
+      "Confirm whether a volunteer is eligible for off-site event shifts.",
+      "Assign a volunteer to an off-site event shift.",
+      "checking volunteer qualification records",
+      "reading eligibility determinations",
+      "creating shift assignments"
+    ],
+    [
+      "Pull the microchip number for a returned litter of puppies.",
+      "Scan and register microchip numbers for a returned litter of puppies.",
+      "handling litter intake documentation",
+      "retrieving stored chip identifiers",
+      "capturing and enrolling chip identifiers"
+    ],
+    [
+      "Email a pending adoption summary to the front desk coordinator.",
+      "Email a finalized adoption contract to the adopting family.",
+      "composing shelter correspondence emails",
+      "sending internal status summaries",
+      "sending external adopter documents"
+    ],
+    [
+      "Export last month's intake counts as a spreadsheet.",
+      "Export last month's euthanasia records as a PDF.",
+      "generating monthly shelter reports",
+      "producing spreadsheet intake exports",
+      "producing PDF euthanasia exports"
+    ],
+    [
+      "Look up which dogs are cleared for the small-dog play yard.",
+      "Move a dog into the small-dog play yard.",
+      "matching dogs to yard compatibility rules",
+      "querying yard clearance lists",
+      "executing yard relocations"
+    ],
+    [
+      "Check the spay surgery schedule for tomorrow's clinic list.",
+      "Reschedule a spay surgery on tomorrow's clinic list.",
+      "coordinating clinic surgery calendars",
+      "viewing scheduled surgery slots",
+      "changing scheduled surgery slots"
+    ]
+  ],
+  "repair shop": [
+    [
+      "Pull up the warranty terms on a customer's transmission repair before quoting parts",
+      "Submit the warranty claim form for a customer's transmission repair to the manufacturer",
+      "locating a specific repair order and its transmission coverage details",
+      "reading the warranty policy terms attached to the repair order",
+      "filing and submitting the warranty claim to the manufacturer portal"
+    ],
+    [
+      "Check the parts inventory count for a brake pad set before promising same-day service",
+      "Adjust the parts inventory count for a brake pad set after a shipment discrepancy",
+      "querying the inventory system for a specific brake pad set record",
+      "viewing the current stock level for the brake pad set",
+      "editing the stock quantity in the inventory record"
+    ],
+    [
+      "Look up a customer's service history before recommending an oil change interval",
+      "Book the customer's next oil change appointment at the recommended interval",
+      "accessing the customer profile and past oil change records",
+      "reviewing the service history timeline on the profile",
+      "creating and confirming a new appointment booking"
+    ],
+    [
+      "Retrieve the diagnostic trouble codes stored in a vehicle's engine module",
+      "Clear the diagnostic trouble codes stored in a vehicle's engine module",
+      "connecting the scan tool to the vehicle's engine control module",
+      "reading and displaying stored trouble codes from the module",
+      "erasing trouble codes and resetting the module memory"
+    ],
+    [
+      "Review the approved estimate total before calling the customer about repair costs",
+      "Send the revised estimate total to the customer for repair authorization",
+      "opening the estimate document for the pending repair job",
+      "viewing the approved totals and line items on the estimate",
+      "dispatching the revised estimate to the customer by message"
+    ],
+    [
+      "Print the invoice for a completed repair as a PDF for the customer's records",
+      "Print the invoice for a completed repair as a paper copy for the front counter",
+      "generating the final invoice for a completed repair job",
+      "exporting the invoice to PDF format",
+      "sending the invoice to the receipt printer"
+    ],
+    [
+      "Check whether a loaner car is available for the upcoming repair window",
+      "Reserve a loaner car for the customer during the upcoming repair window",
+      "searching the loaner fleet schedule for the repair window dates",
+      "viewing availability status in the fleet calendar",
+      "placing a hold on the loaner reservation"
+    ],
+    [
+      "Read the technician's certification records before assigning a hybrid battery job",
+      "Assign the hybrid battery job to the certified technician on the schedule",
+      "accessing the technician roster and qualification data",
+      "verifying certification status in the roster",
+      "dragging the job onto the technician's work schedule"
+    ],
+    [
+      "Look up the recall status on a vehicle's airbag module during check-in",
+      "Register the vehicle for the airbag module recall campaign with the manufacturer",
+      "entering the vehicle identification number into the recall system",
+      "querying the recall status report for the VIN",
+      "enrolling the VIN in the recall campaign"
+    ],
+    [
+      "View the shop's labor rate sheet before estimating a suspension job",
+      "Update the shop's labor rate sheet for the upcoming pricing cycle",
+      "opening the shop labor rate configuration sheet",
+      "displaying current hourly rates on the sheet",
+      "editing and saving new hourly rates on the sheet"
+    ]
+  ],
+  "photography": [
+    [
+      "Pull up the exposure settings from the last shoot and log them into the client brief",
+      "Adjust the exposure settings on the camera body before the next shoot",
+      "reading and controlling camera exposure parameters",
+      "recording existing exposure values into documentation",
+      "changing exposure values through camera controls"
+    ],
+    [
+      "Check the editing history on a raw file to confirm which presets were applied",
+      "Apply a color preset to the raw file in the editing suite",
+      "working with raw file editing histories in software",
+      "reviewing past edit steps on a file",
+      "executing a preset adjustment on a file"
+    ],
+    [
+      "Review the print lab's paper stock availability for the gallery order",
+      "Submit the gallery order to the print lab for paper stock",
+      "managing print lab orders and stock information",
+      "querying current stock availability",
+      "placing an order for stock"
+    ],
+    [
+      "Look up the usage terms in the image licensing agreement for the magazine",
+      "Grant the magazine usage rights under the image licensing agreement",
+      "interpreting image licensing agreement terms",
+      "reading permitted usage clauses",
+      "authorizing usage rights for a party"
+    ],
+    [
+      "Verify whether the portfolio site backup completed last night",
+      "Restore the portfolio site from last night's backup",
+      "managing portfolio site backup systems",
+      "checking backup completion status",
+      "initiating a backup restoration"
+    ],
+    [
+      "Retrieve the focus distance metadata from the wildlife telephoto shots",
+      "Set the focus distance on the telephoto lens for the wildlife shots",
+      "handling focus distance on telephoto equipment",
+      "extracting focus metadata from images",
+      "configuring lens focus positioning"
+    ],
+    [
+      "Pull the white balance readings from the studio session files",
+      "Correct the white balance across the studio session files",
+      "adjusting white balance in studio photography workflows",
+      "viewing recorded white balance values",
+      "modifying white balance settings on files"
+    ],
+    [
+      "Check the wedding shoot's second shooter availability for the June date",
+      "Book the second shooter for the wedding shoot on the June date",
+      "coordinating second shooter scheduling for weddings",
+      "confirming a contractor's availability",
+      "reserving a contractor for a date"
+    ],
+    [
+      "Read the watermark policy settings applied to the proofing gallery",
+      "Enable the watermark on the proofing gallery for client review",
+      "configuring watermarking for client proofing galleries",
+      "inspecting current watermark configuration",
+      "activating a watermark on a gallery"
+    ],
+    [
+      "Export the retouched headshots as compressed JPEGs for the agency",
+      "Export the retouched headshots as layered TIFFs for the retoucher",
+      "exporting retouched headshots in different file formats",
+      "producing flattened compressed JPEG output",
+      "producing layered TIFF output"
+    ]
+  ],
+  "marina operations": [
+    [
+      "Pull up the slip assignment for an arriving vessel, then relocate it to the guest dock",
+      "Pull up the slip assignment for an arriving vessel, then note the relocation in the harbor log",
+      "locating a vessel's current slip assignment",
+      "reassigning a vessel to the guest dock",
+      "recording a slip relocation in the harbor log"
+    ],
+    [
+      "Check the fuel dock price list, then adjust the posted diesel rate for the weekend",
+      "Check the fuel dock price list, then confirm the weekend diesel rate with the manager",
+      "reading the fuel dock posted price list",
+      "updating the posted weekend diesel rate",
+      "verifying weekend diesel pricing with management"
+    ],
+    [
+      "Retrieve the pumpout schedule, then book a pumpout slot for a 40-foot sailboat",
+      "Retrieve the pumpout schedule, then book a pumpout slot for a 25-foot powerboat",
+      "retrieving the pumpout appointment schedule",
+      "booking pumpout service for sailboats",
+      "booking pumpout service for powerboats"
+    ],
+    [
+      "Open the tender reservation list, then cancel an unused tender booking for Friday",
+      "Open the tender reservation list, then review why a Friday tender booking was canceled",
+      "accessing the tender reservation list",
+      "canceling an active tender reservation",
+      "reviewing reasons behind canceled reservations"
+    ],
+    [
+      "Look up a member's storage eligibility, then enroll their jet ski in dry stack storage",
+      "Look up a member's storage eligibility, then explain the dry stack enrollment criteria to them",
+      "checking member dry stack eligibility rules",
+      "enrolling a vessel into dry stack storage",
+      "explaining dry stack enrollment criteria"
+    ],
+    [
+      "Pull the weather advisory for the harbor, then hoist the small craft warning flag",
+      "Pull the weather advisory for the harbor, then photograph the small craft warning flag display",
+      "retrieving current harbor weather advisories",
+      "hoisting the small craft warning flag",
+      "documenting flag display with photos"
+    ],
+    [
+      "Find the launch ramp queue status, then move a waiting vessel to the front of the line",
+      "Find the launch ramp queue status, then add a newly arriving vessel to the end of the line",
+      "checking the launch ramp waiting queue",
+      "promoting a vessel in the queue",
+      "appending a vessel to the queue"
+    ],
+    [
+      "Read the winterization request form, then schedule antifreeze flushing for an inboard engine",
+      "Read the winterization request form, then schedule shrink wrapping for a full hull",
+      "reviewing submitted winterization request forms",
+      "scheduling inboard antifreeze flushing",
+      "scheduling hull shrink wrapping service"
+    ],
+    [
+      "Access the dinghy rack inventory, then release an assigned rack spot to a new tenant",
+      "Access the dinghy rack inventory, then export the rack inventory as a PDF report",
+      "accessing the dinghy rack space inventory",
+      "releasing a rack spot to a new tenant",
+      "exporting rack inventory to PDF"
+    ],
+    [
+      "Check the mooring ball inspection history, then replace a worn mooring ball in the field",
+      "Check the mooring ball inspection history, then flag a worn mooring ball for replacement",
+      "reviewing mooring ball inspection history",
+      "physically replacing a worn mooring ball",
+      "flagging a mooring ball for future replacement"
+    ]
+  ],
+  "home renovation": [
+    [
+      "Check whether the kitchen remodel permit application has been approved by the city",
+      "Submit the kitchen remodel permit application to the city for approval",
+      "navigating municipal building permit systems",
+      "reading permit approval status for a filed remodel",
+      "filing new permit applications with supporting documents"
+    ],
+    [
+      "Estimate the lumber needed for the deck framing based on the blueprint",
+      "Order the exact lumber quantities for the deck framing from the supplier",
+      "interpreting construction blueprints for material takeoffs",
+      "calculating lumber quantities from framing drawings",
+      "placing supplier orders with delivery scheduling"
+    ],
+    [
+      "Review the historic district guidelines to see if window replacement is allowed",
+      "Complete the window replacement in the historic district per approved specs",
+      "understanding historic preservation requirements for exterior work",
+      "assessing project eligibility against preservation rules",
+      "executing compliant window installation on site"
+    ],
+    [
+      "Inspect the load-bearing wall before demolition to confirm it is structural",
+      "Demolish the non-structural partition wall in the living room",
+      "evaluating interior wall construction before modification",
+      "identifying load-bearing elements through inspection",
+      "performing safe interior demolition and debris removal"
+    ],
+    [
+      "Look up the contractor's license status on the state verification portal",
+      "Renew the contractor's license through the state licensing board",
+      "using state contractor licensing databases",
+      "verifying license standing and expiration details",
+      "completing renewal filings and fee payments"
+    ],
+    [
+      "Measure the bathroom floor area in square feet for tile coverage",
+      "Cut and lay ceramic tile across the bathroom floor area",
+      "taking accurate site measurements for flooring work",
+      "calculating floor areas and material coverage",
+      "installing tile with grout and leveling"
+    ],
+    [
+      "Pull the past two years of energy bills to size the new HVAC unit",
+      "Install the correctly sized HVAC unit in the attic",
+      "interpreting household energy usage data for equipment sizing",
+      "analyzing historical consumption records for load estimates",
+      "mounting and connecting HVAC equipment"
+    ],
+    [
+      "Draft a change order request for the added bedroom closet",
+      "Approve and sign off the change order for the added bedroom closet",
+      "documenting scope changes in renovation contracts",
+      "preparing change order documents with cost impacts",
+      "authorizing contract amendments with signature"
+    ],
+    [
+      "Compare quotes from three painters for the exterior repaint",
+      "Perform the exterior repaint on the house siding",
+      "evaluating exterior painting project requirements",
+      "analyzing contractor bids for scope and price",
+      "applying exterior paint with surface prep"
+    ],
+    [
+      "Export the renovation budget spreadsheet as a PDF for the lender",
+      "Convert the renovation budget spreadsheet into live accounting software entries",
+      "organizing renovation cost data in spreadsheets",
+      "generating PDF exports of budget files",
+      "migrating budget data into accounting platforms"
+    ]
+  ],
+  "freight railway": [
+    [
+      "Look up the current signal aspect at Junction 7 then log it in the dispatch ledger",
+      "Change the signal aspect at Junction 7 to clear for the approaching freight",
+      "reading trackside signal indications at a named junction",
+      "recording the current signal aspect for a junction",
+      "setting a signal aspect to clear at a junction"
+    ],
+    [
+      "Review the brake test history for consist 4482 before departure approval",
+      "Perform the running brake test on consist 4482 and record the stopping distance",
+      "checking brake documentation for a specific freight consist",
+      "retrieving past brake test results for a consist",
+      "executing a running brake test on a consist"
+    ],
+    [
+      "Check the yardmaster's overnight switching plan for Track 3 occupancy",
+      "Reassign inbound car blocks from Track 3 to Track 5 per the yardmaster request",
+      "interpreting yard track assignments in a switching plan",
+      "reading planned track occupancy in a switching plan",
+      "moving car blocks between yard tracks"
+    ],
+    [
+      "Pull the fuel consumption estimate for locomotive 2210 on the Denver run",
+      "Adjust the fueling order for locomotive 2210 to cover the Denver run",
+      "handling locomotive fuel figures for a scheduled run",
+      "viewing estimated fuel consumption for a run",
+      "issuing a revised fueling order for a run"
+    ],
+    [
+      "Verify crew hours-of-service eligibility for engineer Ortiz before the midnight call",
+      "Place engineer Ortiz on the midnight call board once eligibility is confirmed",
+      "evaluating crew availability against hours-of-service rules",
+      "checking remaining hours-of-service for a crew member",
+      "scheduling a crew member onto a call board"
+    ],
+    [
+      "Retrieve the waybill for car ACFX 55901 then confirm the destination siding code",
+      "Correct the destination siding code on waybill for car ACFX 55901 to Millhaven",
+      "working with waybill records for a numbered freight car",
+      "reading the destination siding on a waybill",
+      "amending the destination siding on a waybill"
+    ],
+    [
+      "Read the hot box detector alert history for the mile 42 scanner this week",
+      "Reset the hot box detector alarm at the mile 42 scanner after inspection",
+      "managing detector data for a trackside scanning location",
+      "reviewing past detector alerts for a scanner",
+      "clearing an active detector alarm at a scanner"
+    ],
+    [
+      "Check the demurrage balance owed by AgriCo for the covered hopper fleet",
+      "Waive one demurrage charge on AgriCo's account for the covered hopper fleet",
+      "applying demurrage rules to a customer account",
+      "viewing the demurrage balance on an account",
+      "waiving a demurrage charge on an account"
+    ],
+    [
+      "Pull the interchange agreement terms with Gulf Line for the Mobile gateway",
+      "Renew the interchange agreement with Gulf Line for the Mobile gateway",
+      "handling carrier interchange agreements at a gateway",
+      "reading interchange agreement terms",
+      "executing a renewal of an interchange agreement"
+    ],
+    [
+      "Review the seasonal speed restriction list for the mountain subdivision",
+      "Post a new seasonal speed restriction of 25 mph on the mountain subdivision",
+      "managing speed restriction records for a rail subdivision",
+      "viewing active speed restrictions on a subdivision",
+      "publishing a new speed restriction on a subdivision"
+    ]
+  ],
+  "fashion studio": [
+    [
+      "Pull up the sample garment's alteration log before the fitting",
+      "Approve the sample garment's alteration requests for the fitting",
+      "locating a garment sample's alteration record in the studio system",
+      "reviewing logged alteration details for a sample garment",
+      "accepting and processing alteration requests on a sample garment"
+    ],
+    [
+      "Check whether the fabric order qualifies for the bulk discount tier",
+      "Switch the fabric order onto the bulk discount tier",
+      "reading a fabric order's purchasing terms in the procurement portal",
+      "verifying discount tier eligibility for a fabric order",
+      "reassigning a fabric order to a different discount tier"
+    ],
+    [
+      "Look up the tailor's booked appointment slots for next week",
+      "Reschedule the tailor's appointments across next week",
+      "accessing the studio calendar for a tailor's schedule",
+      "viewing a tailor's confirmed booking slots",
+      "moving a tailor's bookings to new time slots"
+    ],
+    [
+      "Retrieve the pattern draft's grading history for the archive",
+      "Regrade the pattern draft to the updated size set",
+      "opening a pattern draft's file record in the design suite",
+      "inspecting past grading versions of a pattern draft",
+      "applying a new size grading to a pattern draft"
+    ],
+    [
+      "Confirm the seamstress's overtime eligibility for the runway push",
+      "Enroll the seamstress in overtime for the runway push",
+      "checking staffing records in the studio HR module",
+      "reviewing an employee's overtime eligibility status",
+      "activating an employee's overtime enrollment"
+    ],
+    [
+      "Pull the runway show's lighting cue sheet for the tech rehearsal",
+      "Revise the runway show's lighting cue sheet before the tech rehearsal",
+      "retrieving production documents for a runway show",
+      "reading the current lighting cue sheet",
+      "editing the lighting cue sheet's cue sequence"
+    ],
+    [
+      "Export the mood board as a print-ready PDF for the client",
+      "Export the mood board as a web-optimized JPEG for the newsletter",
+      "packaging a mood board into a shareable file",
+      "generating a print-resolution PDF export",
+      "generating a compressed JPEG export"
+    ],
+    [
+      "Send the fabric swatch photos to the textile supplier",
+      "Send the fabric swatch photos to the styling team",
+      "distributing fabric swatch imagery from the studio archive",
+      "addressing swatch photos to an external supplier",
+      "addressing swatch photos to the internal styling team"
+    ],
+    [
+      "Trace the hem allowance upward two centimeters on the bodice",
+      "Trace the hem allowance downward two centimeters on the bodice",
+      "adjusting a traced hem line on a bodice pattern",
+      "shifting a hem line upward on the pattern",
+      "shifting a hem line downward on the pattern"
+    ],
+    [
+      "Read the atelier's return policy for custom gowns before quoting",
+      "Amend the atelier's return policy for custom gowns",
+      "accessing the atelier's published policy documents",
+      "viewing the custom gown return terms",
+      "rewriting the custom gown return terms"
+    ]
+  ],
+  "flower delivery": [
+    [
+      "Check whether a customer qualifies for the loyalty discount on roses",
+      "Apply the loyalty discount to a customer's rose order",
+      "evaluating flower shop discount rules",
+      "verifying discount eligibility from account records",
+      "recalculating order total with discount applied"
+    ],
+    [
+      "Review a standing weekly bouquet subscription's delivery history",
+      "Pause a standing weekly bouquet subscription for next month",
+      "managing recurring bouquet subscriptions",
+      "summarizing past delivery logs for a subscription",
+      "suspending future subscription fulfillment dates"
+    ],
+    [
+      "Look up the current delivery window policy for same-day orchid orders",
+      "Reschedule an orchid order into the same-day delivery window",
+      "interpreting same-day flower delivery policies",
+      "reading published cutoff times and coverage areas",
+      "moving an order into the same-day courier queue"
+    ],
+    [
+      "Estimate the cost of upgrading a bouquet to premium wrapping",
+      "Charge the customer for upgrading a bouquet to premium wrapping",
+      "pricing floral arrangement upgrades",
+      "calculating the upgrade price difference quote",
+      "processing payment for the upgrade charge"
+    ],
+    [
+      "Confirm whether an address is within the potted plant delivery zone",
+      "Add an address to the potted plant delivery zone coverage",
+      "assessing delivery zone coverage for plants",
+      "checking zone boundaries against service maps",
+      "extending zone boundaries to include new areas"
+    ],
+    [
+      "Pull the florist notes from last Valentine's Day orders",
+      "Draft florist notes for this year's Valentine's Day orders",
+      "handling seasonal Valentine's order documentation",
+      "retrieving archived holiday order notes",
+      "composing new holiday card messages"
+    ],
+    [
+      "Retrieve the refund status of a wilted arrangement complaint",
+      "Issue a refund for a wilted arrangement complaint",
+      "resolving damaged flower complaints",
+      "looking up refund case progress",
+      "executing refund transaction to customer"
+    ],
+    [
+      "Check a recipient's preferred delivery time on file",
+      "Change a recipient's preferred delivery time on file",
+      "maintaining recipient delivery preferences",
+      "reading stored preference details",
+      "updating stored preference details"
+    ],
+    [
+      "View the inventory count for white lilies at the downtown shop",
+      "Transfer white lily inventory from downtown to the airport shop",
+      "tracking white lily stock across shops",
+      "querying current stock levels",
+      "moving stock between shop locations"
+    ],
+    [
+      "Export yesterday's tulip order list as a spreadsheet",
+      "Import a supplier's tulip availability list into the catalog",
+      "handling tulip list files",
+      "generating spreadsheet exports of orders",
+      "loading supplier files into the catalog"
+    ]
+  ],
+  "public parks": [
+    [
+      "Look up the picnic shelter booking status for Saturday and then reserve it for our reunion.",
+      "Look up the picnic shelter booking status for Saturday and report it to the group chat.",
+      "checking picnic shelter availability records in the parks system",
+      "submitting a new shelter reservation into the parks booking system",
+      "reading existing shelter reservation status without altering bookings"
+    ],
+    [
+      "Review the trail maintenance backlog and then close the flooded footbridge section.",
+      "Review the trail maintenance backlog and summarize which sections are currently closed.",
+      "reviewing trail maintenance work order records",
+      "updating trail closure status in the maintenance system",
+      "summarizing existing trail closure records for reporting"
+    ],
+    [
+      "Check the community garden plot waitlist and then assign the next open plot to an applicant.",
+      "Check the community garden plot waitlist and tell an applicant their current position.",
+      "consulting the community garden plot waitlist records",
+      "assigning an open plot to the next waitlisted applicant",
+      "reporting an applicant's current waitlist position"
+    ],
+    [
+      "Pull the dog park off-leash hours policy and then post the updated seasonal hours on the gate sign.",
+      "Pull the dog park off-leash hours policy and confirm whether night hours apply in winter.",
+      "retrieving dog park off-leash hours policy documents",
+      "publishing updated seasonal hours on the gate sign",
+      "interpreting existing off-leash hours policy for a season"
+    ],
+    [
+      "Open the playground inspection log and then schedule the repair crew for the broken swing set.",
+      "Open the playground inspection log and state whether the swing set passed the last inspection.",
+      "accessing the playground equipment inspection log",
+      "scheduling a repair crew for failed equipment",
+      "reading past inspection results for equipment status"
+    ],
+    [
+      "Retrieve the lake boating permit rules and then issue a day permit to the kayaker at the kiosk.",
+      "Retrieve the lake boating permit rules and verify whether the kayaker's permit is valid today.",
+      "retrieving lake boating permit rules and records",
+      "issuing a new day permit at the kiosk",
+      "verifying an existing permit's validity for today"
+    ],
+    [
+      "Check the park pavilion rental estimate and then process the deposit payment for the wedding party.",
+      "Check the park pavilion rental estimate and quote the total to the wedding party.",
+      "accessing park pavilion rental estimate records",
+      "processing a deposit payment for a rental",
+      "quoting an existing rental estimate to a customer"
+    ],
+    [
+      "Pull the volunteer shift schedule and then swap the new ranger into the Saturday morning slot.",
+      "Pull the volunteer shift schedule and confirm the new ranger's Saturday morning assignment.",
+      "reading the volunteer shift schedule",
+      "reassigning a ranger into a Saturday shift slot",
+      "confirming an existing ranger shift assignment"
+    ],
+    [
+      "Look up the heritage tree protection policy and then approve removal of the hazardous oak limb.",
+      "Look up the heritage tree protection policy and determine if the oak qualifies for protection.",
+      "consulting heritage tree protection policy records",
+      "authorizing removal of a hazardous tree limb",
+      "evaluating a tree's protection eligibility under policy"
+    ],
+    [
+      "Retrieve the ballfield lighting usage report and then extend tonight's lighting window by one hour.",
+      "Retrieve the ballfield lighting usage report and export it as a CSV for the board meeting.",
+      "retrieving ballfield lighting usage report data",
+      "extending tonight's lighting operation window",
+      "exporting usage report data to CSV format"
+    ]
+  ],
+  "game development": [
+    [
+      "Check the player's current health value in the combat HUD",
+      "Reduce the player's health value in the combat HUD",
+      "reading and writing numeric player state in HUD systems",
+      "querying the health attribute from the character stat component",
+      "applying damage modifiers to the character stat component"
+    ],
+    [
+      "Look up the cooldown remaining on the dash ability",
+      "Reset the cooldown on the dash ability",
+      "accessing ability state data for player skills",
+      "reading the cooldown timer from the ability controller",
+      "clearing the cooldown timer in the ability controller"
+    ],
+    [
+      "Review the save file's recorded playtime before a new session",
+      "Overwrite the save file's recorded playtime after a session",
+      "handling persistent save data on local storage",
+      "parsing the playtime field from the serialized save file",
+      "committing updated playtime values to the serialized save file"
+    ],
+    [
+      "Check whether the inventory has space for a loot drop",
+      "Move a loot drop item into the inventory",
+      "managing item storage logic for player equipment",
+      "evaluating free slot capacity in the inventory container",
+      "inserting item stacks into the inventory container"
+    ],
+    [
+      "Read the quest log entry for the current bounty objective",
+      "Advance the quest log entry to the next bounty objective",
+      "tracking narrative progression state for quests",
+      "retrieving the active objective stage from the quest manager",
+      "incrementing the objective stage in the quest manager"
+    ],
+    [
+      "Pull the enemy's aggro table to find the highest-threat target",
+      "Shift the enemy's aggro table toward a lower-threat target",
+      "managing threat scoring between AI enemies and players",
+      "ranking threat entries in the AI aggro table",
+      "reassigning threat weights in the AI aggro table"
+    ],
+    [
+      "Query the terrain heightmap to place a prop on the ground surface",
+      "Deform the terrain heightmap where a crater effect lands",
+      "interpreting spatial height data for world geometry",
+      "sampling elevation values from the terrain heightmap",
+      "modifying elevation values in the terrain heightmap"
+    ],
+    [
+      "Fetch the audio mixer snapshot used during underwater sequences",
+      "Swap the audio mixer snapshot to the underwater profile",
+      "configuring audio bus settings through the mixer system",
+      "identifying the active snapshot in the audio mixer",
+      "applying a new snapshot in the audio mixer"
+    ],
+    [
+      "Display the leaderboard rank for the local player's season score",
+      "Update the leaderboard rank after the season score changes",
+      "communicating with online ranking services for player scores",
+      "fetching rank position from the season leaderboard API",
+      "submitting a new score to the season leaderboard API"
+    ],
+    [
+      "Preview how a texture appears under deferred lighting at night",
+      "Reimport the texture with compressed mipmaps for night scenes",
+      "processing texture assets through the rendering pipeline",
+      "rendering the texture with the deferred lighting shader",
+      "rebuilding the texture asset with compressed mipmaps"
+    ]
+  ],
+  "sporting events": [
+    [
+      "Find the ticket holder's entry gate and update their seat assignment for tonight's match",
+      "Find the ticket holder's entry gate and confirm their seat assignment for tonight's match",
+      "locating ticket records by holder name",
+      "reassigning a reserved seat in the seating system",
+      "reading the current seat assignment from the ticket record"
+    ],
+    [
+      "Pull the season pass renewal price and renew the pass for next season",
+      "Pull the season pass renewal price and quote the pass renewal for next season",
+      "accessing season pass account details",
+      "processing a season pass renewal payment",
+      "reporting the renewal rate on file"
+    ],
+    [
+      "Check the athlete's eligibility status and clear them for the upcoming tournament",
+      "Check the athlete's eligibility status and verify it for the upcoming tournament",
+      "reviewing athlete registration files",
+      "submitting an eligibility clearance decision",
+      "summarizing the current eligibility ruling"
+    ],
+    [
+      "Look up the weather contingency plan and activate the rain delay protocol for the stadium",
+      "Look up the weather contingency plan and explain the rain delay protocol for the stadium",
+      "retrieving venue operations documents",
+      "triggering the stadium rain delay protocol",
+      "describing contingency plan provisions"
+    ],
+    [
+      "Retrieve the refund policy for cancelled fixtures and refund the cancelled fixture ticket",
+      "Retrieve the refund policy for cancelled fixtures and confirm refund eligibility for the ticket",
+      "interpreting fixture cancellation terms",
+      "issuing a ticket refund transaction",
+      "assessing eligibility under the refund policy"
+    ],
+    [
+      "Pull the concession inventory list and restock the west stand kiosk before kickoff",
+      "Pull the concession inventory list and audit the west stand kiosk before kickoff",
+      "querying concession inventory records",
+      "delivering stock to the west stand kiosk",
+      "reconciling kiosk stock counts"
+    ],
+    [
+      "Look up the halftime show schedule and swap the marching band slot with the dance troupe",
+      "Look up the halftime show schedule and check the marching band slot against the dance troupe",
+      "navigating the event schedule database",
+      "reordering halftime performance slots",
+      "comparing scheduled act times"
+    ],
+    [
+      "Fetch the broadcast rights agreement and extend the away team's camera feed access for the derby",
+      "Fetch the broadcast rights agreement and review the away team's camera feed access for the derby",
+      "locating broadcast rights contracts",
+      "granting extended feed access credentials",
+      "verifying access terms in the agreement"
+    ],
+    [
+      "Find the parking pass registry and upgrade the VIP holder's pass to the inner lot",
+      "Find the parking pass registry and verify the VIP holder's pass covers the inner lot",
+      "searching the parking pass registry",
+      "modifying a pass to the inner lot",
+      "checking pass zone entitlements"
+    ],
+    [
+      "Retrieve the fixture congestion report and reschedule the postponed fixture to midweek",
+      "Retrieve the fixture congestion report and forecast the postponed fixture's midweek options",
+      "analyzing fixture congestion data",
+      "setting a new fixture date in the calendar",
+      "projecting open midweek windows"
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+\makeatletter
+\twocolumn[\begin{minipage}{\textwidth}
+\def\@captype{table}
+\centering
+\caption{Follow-up results in accuracy / Yes F1 (\%). V3 is the LoRA C model in Table~\ref{tab:all}. The three continuations use identical training budgets. Tagged was selected by validation. NearAction is an additional synthetic diagnostic and does not change the benchmark denominator.}
+\label{tab:more}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Source & Decisions & V3 & Uniform & Tagged & Robust\\
+\midrule
+\tableinput{continuations.tex}
+\bottomrule
+\end{tabular}
+\vspace{12pt}
+\end{minipage}]
+\makeatother
+\section{Follow-up experiment: operation categories for training}
+\label{sec:followup}
+
+
+\paragraph{Question.}
+The earlier action diagnostic revealed a large gap between the local model and Jev. Can an external annotator improve the training distribution without becoming part of the inference path? We continued training from the same V3 checkpoint in three conditions. The following exploratory experiment is separate from the original benchmark study.
+
+\paragraph{Annotation.}
+We gave Jev 1.16 only two alphabetically ordered operation descriptions from each of the 500 hard training blocks. Three binary questions identify subtle scope differences (295 blocks), reading versus changing state (340) and opposing effects (37). These categories can overlap. No request, reference team or local prediction accompanied the operations. We thresholded each tag at 0.5. The original diagonal and off-diagonal labels still determine every supervised target.
+
+\paragraph{Training.}
+Every epoch visits all 500 blocks once and resamples 500 with replacement. Uniform draws from the empirical distribution. Tagged allocates half of the additional probability mass uniformly and the other half equally across categories. Within each category the draw is uniform. Robust starts with the same mixture and updates category weights after each epoch. For group $g$ with mean training cross-entropy $R_g$, its weight is multiplied by $\exp(6R_g)$ before normalization. By epoch four, opposing actions account for 73.49\% of the category-specific mass. This adaptation uses training errors only.
+
+All runs replay 250 original crossed blocks, 300 SGD pairs and 600 AgentSelect pairs per epoch. We retain the combined loss and train for four epochs of 68 AdamW updates with seed 312 and learning rate $6\cdot10^{-5}$. We select an epoch and threshold by equal-weight mean validation accuracy over four sets. They contain 200 NearAction pairs, 200 CrossAction pairs, 588 shortened AgentSelect pairs and 400 SGD pairs. Tagged wins narrowly at 88.23\%, versus 88.12\% for Uniform and 87.79\% for Robust.
+
+\paragraph{Evidence and limits.}
+NearAction uses the harder generation prompt in ten development and twelve test sectors. These are sector-disjoint from the training prompt instances. Some cases had already been inspected. Each of the 120 test blocks yields four decisions. Robust recovers 17 net false rejections and removes one net false approval relative to V3. Its accuracy gain of 3.75 points has a paired sector bootstrap interval of [1.25, 6.46]. Against Uniform, the gain is only 1.46 points with interval $[-0.63,3.54]$. Robust leads on this diagnostic but was not selected by validation.
+
+On the earlier 48 action decisions, Tagged corrects four of the twelve cases that V3 missed and Jev 1.16 answered correctly, while losing one previously correct decision. Uniform makes the same net gain. Tagged also loses 2.31 points of BFCL accuracy relative to V3. We cannot attribute all improvements to the external tags or recommend replacing V3 across sources. The historical Jev comparisons use archived decisions only. No execution performance claim follows from the synthetic results.
+
+\paragraph{Deployment.}
+Merging each continuation into the same base leaves the network shape unchanged. With the earlier timing protocol, median latency was 3.46 ms for V3, 3.49 ms for Tagged and 3.46 ms for Robust. All three run locally without remote calls. The \href{https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/curriculum}{follow-up artifacts} include the adapters, category tags, validation logits and paired intervals.
