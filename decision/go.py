@@ -6,14 +6,31 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import getproxies, proxy_bypass
 
-MODELS = ["jev-1.14", "gemini-decision-1", "gpt-6-luna-decision", "gemini-decision-2"]
+GEMINI = ("gemini-decision-1", "gemini-decision-2")
+ADDITIONAL = ("jev-1.14", "jev-1.16", "gpt-6-luna-decision")
+MODELS = GEMINI + ADDITIONAL
 QUESTION = (
     "Can agents using only the listed skills jointly complete ALL parts of the task? "
     "Allow ordinary reasoning and passing outputs between agents, but no unlisted external operations. "
     "Assume valid inputs and permissions. A missing required operation means no. Ignore unused skills."
 )
 ROOT = Path(__file__).parent
+
+
+def connect():
+    host = "opencode.ai"
+    proxy = getproxies().get("https")
+    if not proxy or proxy_bypass(host):
+        return http.client.HTTPSConnection(host, timeout=30)
+    p = urlsplit(proxy)
+    if p.scheme != "http" or not p.hostname or p.username:
+        raise ValueError("Expected an HTTP CONNECT proxy without credentials")
+    client = http.client.HTTPSConnection(p.hostname, p.port or 80, timeout=30)
+    client.set_tunnel(host, 443)
+    return client
 
 
 def call(client, model, state):
@@ -53,7 +70,7 @@ def call(client, model, state):
 
 
 def probe(model):
-    client = http.client.HTTPSConnection("opencode.ai", timeout=25)
+    client = connect()
     for skill in ["send email", "get weather"]:
         try:
             print(
@@ -73,7 +90,7 @@ def probe(model):
 def bench(model):
     from decision.data import examples
 
-    client = http.client.HTTPSConnection("opencode.ai", timeout=30)
+    client = connect()
     target = ROOT / "results" / (model + ".jsonl")
     done = len(target.read_text().splitlines()) if target.exists() else 0
     for i, (qid, y, state) in enumerate(examples("dev-go") + examples("test-go")):

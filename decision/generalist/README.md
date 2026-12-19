@@ -14,26 +14,33 @@ We reserved 160 new AgentSelect tasks for the final comparison, removed the expl
 |---|---:|---:|---:|---:|---:|
 | **ModernBERT** | **80.31%** | **80.73%** | **62.50%** | 5.14 ms | 6.18 ms |
 | MiniLM | 76.88% | 78.61% | 55.00% | **2.08 ms** | **2.53 ms** |
+| Jev 1.14 | 71.88% | 66.67% | 43.75% | 390.13 ms | 531.94 ms |
+| Jev 1.16 | 73.13% | 72.61% | 48.13% | 383.78 ms | 523.31 ms |
+| GPT-6 Luna Decision | 69.69% | 65.23% | 39.38% | 467.27 ms | 647.46 ms |
 | Gemini Decision 1 | 72.19% | 70.23% | 46.88% | 589.23 ms | 1,111.44 ms |
 | Gemini Decision 2 | 73.44% | 69.53% | 47.50% | 585.31 ms | 1,629.44 ms |
 
-ModernBERT got 257 of 320 decisions right. Compared with Gemini Decision 2 it gained **6.88 percentage points in accuracy** (95% paired bootstrap interval +2.19 to +11.56) and **11.20 points in F1** (+5.82 to +17.08). It missed fewer capable teams (28 vs. 63) but accepted more incomplete teams (35 vs. 22). If a false acceptance is costly, check required actions explicitly.
+ModernBERT correctly judged 257 of 320 candidates. Gemini Decision 2 had the highest Go accuracy at 73.44%. Jev 1.16 had the highest Go F1 at 72.61%. ModernBERT outscored Jev 1.16 by **7.19 percentage points in accuracy** (95% paired interval +2.50 to +11.88) and **8.12 points in F1** (+2.92 to +13.44). The [counts of false positives and negatives](results/metrics.csv) matter if a mistaken approval is expensive. Jev 1.14 accepted only 20 incomplete teams but rejected 70 capable ones. ModernBERT made 35 and 28 of those errors, respectively.
 
-We resampled whole tasks 10,000 times, keeping the two decisions and all models together. Intervals describe this sample and do not correct for multiple comparisons. Times include serialization, a single HTTP request and parsing. We used a warmed RTX 3090 over loopback for the local models and persistent remote HTTPS for OpenCode Go. Network time contributes to the gap. Both Gemini models received the [same fixed instruction](../go.py) and used their default 0.5 decision boundary.
+![ModernBERT outscored all five Go models on the confirmation set. All five had higher point estimates on the cross-sector sample.](results/accuracy-gaps.svg)
+
+We resampled 160 whole tasks for the left panel and 96 for the right, keeping both candidates and every model together. Intervals are unadjusted for multiple comparisons. Times measure successful attempts including serialization, transport and parsing. Local models used a warmed RTX 3090 over loopback. The Gemini results are from the original run. Jev and GPT-6 Luna used persistent HTTPS via the configured proxy, with [rate-limit retries and concurrent streams](REPRODUCE.md#repeat-the-go-comparisons). Network conditions differ. All Go models received the [same fixed instruction](../go.py) and used a 0.5 decision threshold.
 
 ## Does it transfer to other tasks?
 
-Each cell shows **accuracy / positive F1** in percent. The first two rows and the final comparison above are disjoint subsets of the full AgentSelect test by task ID. They must not be added to the full test count.
+Each cell gives **accuracy / positive F1** in percent. Bold marks the highest observed accuracy per column. Shared (512 decisions), blind (384) and confirmation (320, above) use disjoint task IDs from the same full AgentSelect test (7,094). Shared includes provider names. Blind and confirmation omit the explicit provider field. The last two columns use [generated tasks from 12 sectors](external.json) (192) and [hand-written action contrasts](challenges.tsv) (48).
 
-| Evaluation | Decisions | ModernBERT | MiniLM | Gemini 1 | Gemini 2 |
+| Model | Shared | Blind | Full test | Cross-sector | Action contrasts |
 |---|---:|---:|---:|---:|---:|
-| Original shared sample with provider text | 512 | **82.62 / 82.45** | 76.95 / 78.85 | 75.20 / 73.81 | 72.07 / 68.43 |
-| Initial sample without provider fields | 384 | **81.77 / 82.14** | 76.82 / 78.45 | 72.92 / 70.11 | 73.96 / 70.24 |
-| Full AgentSelect test with provider text | 7,094 | **83.66 / 83.96** | 78.76 / 80.38 | — | — |
-| [Cross-sector generated tasks](external.json) | 192 | 86.46 / 85.71 | 75.52 / 76.38 | **95.83 / 95.70** | 93.75 / 93.41 |
-| [Closely related operations](challenges.tsv) | 48 | 68.75 / 63.41 | 62.50 / 62.50 | **97.92 / 97.87** | 95.83 / 95.65 |
+| ModernBERT | **82.62 / 82.45** | **81.77 / 82.14** | **83.66 / 83.96** | 86.46 / 85.71 | 68.75 / 63.41 |
+| MiniLM | 76.95 / 78.85 | 76.82 / 78.45 | 78.76 / 80.38 | 75.52 / 76.38 | 62.50 / 62.50 |
+| Jev 1.14 | 69.53 / 66.23 | 71.09 / 65.63 | — | **96.35 / 96.30** | 95.83 / 95.83 |
+| Jev 1.16 | 73.24 / 73.08 | 72.66 / 71.23 | — | 94.79 / 94.57 | **97.92 / 97.87** |
+| GPT-6 Luna Decision | 69.14 / 67.36 | 67.19 / 62.28 | — | 90.10 / 89.02 | 91.67 / 91.30 |
+| Gemini Decision 1 | 75.20 / 73.81 | 72.92 / 70.11 | — | 95.83 / 95.70 | **97.92 / 97.87** |
+| Gemini Decision 2 | 72.07 / 68.43 | 73.96 / 70.24 | — | 93.75 / 93.41 | 95.83 / 95.65 |
 
-**The advantage is specific to AgentSelect.** The prior text-only classifier scored 70.31 / 73.88 on the same 512 decisions. Its history-based variant scored 85.16 / 85.10 with access to recurring team profiles. This study excludes those profiles and uses no retrieval. On 12 new sectors and a small set of hand-written action contrasts, Gemini still leads. Errors on these diagnostic sets motivated further training. They are exploratory results, not prospective estimates.
+**The ranking changes outside AgentSelect.** Jev 1.14 correctly classified 185 of 192 cross-sector candidates. On the small action contrasts, Jev 1.16 and Gemini Decision 1 each classified 47 of 48 correctly. These diagnostic tasks informed development, so they are exploratory results. The earlier text-only classifier scored 70.31 / 73.88 on the shared sample. Its history-based variant scored 85.16 / 85.10 with access to recurring team profiles. This study excludes those profiles and uses no retrieval.
 
 AgentSelect supplies recorded toolkits, not execution traces proving sufficiency. We treat the recorded set as required. A substitute may work in reality and an annotated skill may be redundant. The generated tasks also have synthetic labels. No results here measure actual task completion, non-English reliability or generalization to all unseen skills.
 

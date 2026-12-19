@@ -4,6 +4,8 @@ The [main results](results/metrics.csv) and [paired confidence intervals](result
 
 ```bash
 uv run --locked python -m decision.generalist.report
+uv run --locked python -m decision.generalist.plot
+uv run --locked python -m unittest decision.generalist.test_comparison
 ```
 
 ## Input construction
@@ -75,4 +77,21 @@ The benchmark warms each HTTP service with 32 validation requests. It records on
 - `confirm` reserves the next 160 eligible tasks in hash order. It is the primary provider-field-removed comparison. It was excluded from checkpoint selection. `test` is the full local test with provider text and includes these task IDs.
 - `challenges` contains 24 written contrasts. `external` contains 96 GLM-generated tasks across 12 sectors. Neither set was used as gradient training data. Both informed development. Neither is a human-adjudicated completion benchmark.
 - The `joint`, `joint-actions` and `modern-actions` files are intermediate diagnostics. Only `joint-final` and `modern-final` denote released models.
-- To repeat paid calls, set `OPENCODE_API_KEY` privately, archive the Gemini files for that split, and run `"$py" -m decision.generalist.compare confirm` or substitute `blind`, `challenges` or `external`. The script resumes existing records by position. Use the tracked examples unchanged. Rerunning [external.py](external.py) or [skills.py](skills.py) invokes a generative API and can change the benchmark or training set.
+
+### Repeat the Go comparisons
+
+The [probe results](results/proxy-probes.csv) are for the two skills in [the email probe](../go.py). The earlier HTTP 403 records in the parent directory describe a different network path. On the new path all three models correctly distinguished sending email from looking up weather.
+
+The following commands consume Go quota and transmit task and skill text to OpenCode. Export `OPENCODE_API_KEY` privately. The client reads `HTTPS_PROXY` and `NO_PROXY` from the environment. It supports an HTTP CONNECT proxy without proxy authentication and verifies TLS for the destination. The API key is sent inside that TLS connection. No proxy address or credential is required to analyze the saved results.
+
+```bash
+# Connectivity probe for the five decision models
+"$py" -m decision.go
+# Resume the three additional models on the five frozen comparison subsets
+"$py" -m decision.generalist.compare confirm shared blind external challenges \
+  --models jev-1.14 jev-1.16 gpt-6-luna-decision
+```
+
+The second command checks the saved task and label order and skips completed requests. Archive the corresponding result files first for a fresh run. Keep all input texts and the prompt unchanged when resuming. To regenerate Gemini results, omit `--models` and `shared`. Gemini's shared sample comes from the [earlier benchmark](../README.md). The unsuffixed Go files in this directory contain the `blind` split. Rerunning [external.py](external.py) or [skills.py](skills.py) invokes a generative API and can change the benchmark or training set.
+
+Each model and split uses a separate persistent connection with one outstanding request. We ran up to 12 streams across the new models and splits. Use `--workers 12` to request that concurrency. The default is three to reduce rate limiting. HTTP 429 responses trigger backoff. Of 4,368 new judgments, 29 required a retry (14 for Jev 1.14 and 15 for Jev 1.16). Only a valid probability is recorded, and the latency field measures the successful attempt without prior failed requests or backoff. The Gemini and local rows use the previously saved measurements. Network routes and concurrency differ, so times are descriptive, not a controlled comparison of accelerator speed.

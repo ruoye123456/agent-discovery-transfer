@@ -6,15 +6,25 @@ import json
 import numpy as np
 
 from decision.generalist.data import ROOT
+from decision.go import GEMINI, MODELS
 
 RES = ROOT / "results"
+LOCAL = ("joint-final", "modern-final")
 
 
 def rows(path, offset=0):
     raw = list(map(json.loads, path.read_text().splitlines()))[offset:]
     data = {(r["id"], r["y"]): r for r in raw}
     ids = sorted({k for k, _ in data})
-    assert len(raw) == len(data) == 2 * len(ids)
+    if (
+        len(raw) != len(data)
+        or len(raw) != 2 * len(ids)
+        or any(
+            y not in (0, 1) or not 0 <= r["p"] <= 1 or not 0 < r["ms"] < np.inf
+            for (_, y), r in data.items()
+        )
+    ):
+        raise ValueError(f"Incomplete or invalid result pairs in {path}")
     return (
         ids,
         np.array([[data[k, y]["p"] >= 0.5 for y in (0, 1)] for k in ids]),
@@ -48,33 +58,16 @@ def report():
     ]:
         preds = {}
         expected = None
-        for model in (
-            "joint-final",
-            "modern-final",
-            "gemini-decision-1",
-            "gemini-decision-2",
-        ):
-            if model.startswith("gemini"):
-                if split == "test":
-                    continue
-                if split == "shared":
-                    ids, a, ms = rows(ROOT.parent / "results" / (model + ".jsonl"), 128)
-                else:
-                    ids, a, ms = rows(
-                        RES
-                        / (
-                            model
-                            + (
-                                "-" + split
-                                if split in ("challenges", "external", "confirm")
-                                else ""
-                            )
-                            + ".jsonl"
-                        )
-                    )
+        models = LOCAL if split == "test" else LOCAL + MODELS
+        for model in models:
+            if split == "shared" and model in GEMINI:
+                # The first 128 requests in the original run were calibration only.
+                ids, a, ms = rows(ROOT.parent / "results" / (model + ".jsonl"), 128)
             else:
-                ids, a, ms = rows(RES / (model + "-" + split + ".jsonl"))
-            assert len(ids) == n and (expected is None or expected == ids)
+                suffix = "" if split == "blind" and model in MODELS else "-" + split
+                ids, a, ms = rows(RES / (model + suffix + ".jsonl"))
+            if len(ids) != n or (expected is not None and expected != ids):
+                raise ValueError(f"Task mismatch for {split}, {model}")
             expected = ids
             preds[model] = a
             summary.append(
@@ -93,8 +86,8 @@ def report():
             continue
         ix = np.random.default_rng(37).integers(n, size=(10000, n))
         boot = {k: metrics(a[ix]) for k, a in preds.items()}
-        for m in ["joint-final", "modern-final"]:
-            for g in ["gemini-decision-1", "gemini-decision-2"]:
+        for m in LOCAL:
+            for g in MODELS:
                 delta = boot[m] - boot[g]
                 for i, metric in enumerate(["accuracy", "f1"]):
                     gaps.append(

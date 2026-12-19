@@ -1,0 +1,4 @@
+model,send_email_skill,weather_skill,status
+jev-1.14,0.87,0.01,OK
+jev-1.16,0.97,0,OK
+gpt-6-luna-decision,0.99,0,OK

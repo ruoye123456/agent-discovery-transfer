@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 359" width="1000" height="359" font-family="Arial,sans-serif">
+  <title>ModernBERT minus Go model accuracy with paired task bootstrap intervals</title>
+  <rect width="1000" height="359" rx="12" fill="#f5f8fb" />
+  <text x="24" y="34" fill="#19324c" text-anchor="start" font-size="23" font-weight="700">Accuracy gap in percentage points</text>
+  <text x="975" y="34" fill="#19324c" text-anchor="end" font-size="18" font-weight="400">ModernBERT minus each Go model</text>
+  <text x="24" y="78" fill="#19324c" text-anchor="start" font-size="19" font-weight="700">Go model</text>
+  <text x="24" y="117" fill="#19324c" text-anchor="start" font-size="18" font-weight="400">Jev 1.14</text>
+  <text x="24" y="156" fill="#19324c" text-anchor="start" font-size="18" font-weight="400">Jev 1.16</text>
+  <text x="24" y="195" fill="#19324c" text-anchor="start" font-size="18" font-weight="400">GPT-6 Luna Decision</text>
+  <text x="24" y="234" fill="#19324c" text-anchor="start" font-size="18" font-weight="400">Gemini Decision 1</text>
+  <text x="24" y="273" fill="#19324c" text-anchor="start" font-size="18" font-weight="400">Gemini Decision 2</text>
+  <text x="415" y="78" fill="#19324c" text-anchor="middle" font-size="19" font-weight="700">Unseen teams · 160 tasks</text>
+  <path d="M250 91v198" stroke="#d3deea" />
+  <text x="250" y="309" fill="#19324c" text-anchor="middle" font-size="16" font-weight="400">-20</text>
+  <path d="M390 91v198" stroke="#8799af" />
+  <text x="390" y="309" fill="#19324c" text-anchor="middle" font-size="16" font-weight="400">0</text>
+  <path d="M530 91v198" stroke="#d3deea" />
+  <text x="530" y="309" fill="#19324c" text-anchor="middle" font-size="16" font-weight="400">+20</text>
+  <path d="M416.25 111H481.88 M416.25 106v10 M481.88 106v10" stroke="#006c61" stroke-width="2.5" />
+  <circle cx="449.06" cy="111" r="5.5" fill="#006c61" />
+  <text x="596" y="117" fill="#006c61" text-anchor="end" font-size="18" font-weight="700">+8.4</text>
+  <path d="M407.5 150H473.12 M407.5 145v10 M473.12 145v10" stroke="#006c61" stroke-width="2.5" />
+  <circle cx="440.31" cy="150" r="5.5" fill="#006c61" />
+  <text x="596" y="156" fill="#006c61" text-anchor="end" font-size="18" font-weight="700">+7.2</text>
+  <path d="M431.56 189H497.19 M431.56 184v10 M497.19 184v10" stroke="#006c61" stroke-width="2.5" />
+  <circle cx="464.38" cy="189" r="5.5" fill="#006c61" />
+  <text x="596" y="195" fill="#006c61" text-anchor="end" font-size="18" font-weight="700">+10.6</text>
+  <path d="M414.06 228H481.88 M414.06 223v10 M481.88 223v10" stroke="#006c61" stroke-width="2.5" />
+  <circle cx="446.87" cy="228" r="5.5" fill="#006c61" />
+  <text x="596" y="234" fill="#006c61" text-anchor="end" font-size="18" font-weight="700">+8.1</text>
+  <path d="M405.31 267H470.94 M405.31 262v10 M470.94 262v10" stroke="#006c61" stroke-width="2.5" />
+  <circle cx="438.12" cy="267" r="5.5" fill="#006c61" />
+  <text x="596" y="273" fill="#006c61" text-anchor="end" font-size="18" font-weight="700">+6.9</text>
+  <text x="795" y="78" fill="#19324c" text-anchor="middle" font-size="19" font-weight="700">Cross-sector · 96 tasks</text>
+  <path d="M630 91v198" stroke="#d3deea" />
+  <text x="630" y="309" fill="#19324c" text-anchor="middle" font-size="16" font-weight="400">-20</text>
+  <path d="M770 91v198" stroke="#8799af" />
+  <text x="770" y="309" fill="#19324c" text-anchor="middle" font-size="16" font-weight="400">0</text>
+  <path d="M910 91v198" stroke="#d3deea" />
+  <text x="910" y="309" fill="#19324c" text-anchor="middle" font-size="16" font-weight="400">+20</text>
+  <path d="M660.62 111H737.19 M660.62 106v10 M737.19 106v10" stroke="#a43b22" stroke-width="2.5" />
+  <circle cx="700.73" cy="111" r="5.5" fill="#a43b22" />
+  <text x="976" y="117" fill="#a43b22" text-anchor="end" font-size="18" font-weight="700">-9.9</text>
+  <path d="M671.56 150H751.77 M671.56 145v10 M751.77 145v10" stroke="#a43b22" stroke-width="2.5" />
+  <circle cx="711.67" cy="150" r="5.5" fill="#a43b22" />
+  <text x="976" y="156" fill="#a43b22" text-anchor="end" font-size="18" font-weight="700">-8.3</text>
+  <path d="M704.38 189H784.58 M704.38 184v10 M784.58 184v10" stroke="#50647b" stroke-width="2.5" />
+  <circle cx="744.48" cy="189" r="5.5" fill="#50647b" />
+  <text x="976" y="195" fill="#50647b" text-anchor="end" font-size="18" font-weight="700">-3.6</text>
+  <path d="M664.27 228H740.83 M664.27 223v10 M740.83 223v10" stroke="#a43b22" stroke-width="2.5" />
+  <circle cx="704.38" cy="228" r="5.5" fill="#a43b22" />
+  <text x="976" y="234" fill="#a43b22" text-anchor="end" font-size="18" font-weight="700">-9.4</text>
+  <path d="M678.85 267H755.42 M678.85 262v10 M755.42 262v10" stroke="#a43b22" stroke-width="2.5" />
+  <circle cx="718.96" cy="267" r="5.5" fill="#a43b22" />
+  <text x="976" y="273" fill="#a43b22" text-anchor="end" font-size="18" font-weight="700">-7.3</text>
+  <text x="24" y="341" fill="#19324c" text-anchor="start" font-size="18" font-weight="400">Positive values favor ModernBERT. Lines show 95% intervals from 10,000 paired task resamples.</text>
+</svg>
