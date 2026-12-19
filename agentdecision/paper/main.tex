@@ -1,0 +1,184 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}
+\fi
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=MidnightBlue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\title{Can This Team Do the Job?\\Matched Decisions Across Agent and Tool Benchmarks}
+\author{ruoye123456\\Independent course project\\
+{\small\url{https://github.com/ruoye123456/agent-discovery-transfer}}}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+An agent dispatcher often sees just one candidate. A high retrieval rank offers little guidance on whether to accept that candidate. We introduce AgentDecision, a text-only evaluation with 21,762 binary decisions from six public sources and one controlled action set. We distinguish agreement with execution judgments from coverage of a recorded solution. Our controlled design crosses two requests with two teams so that each request and each team occurs under both labels. A rank-eight attention adapter raises ModernBERT accuracy from 84.45\% to 94.75\% across twelve held-out synthetic sectors and from 75.95\% to 86.32\% on dialogue intents. Top-layer training with cross-entropy on our first curriculum already reaches 92.44\%. We find no clear further gain from the combined loss at fixed adapter configuration. On execution-derived AgentSearchBench labels the adapted model reaches only 47.86\%. These discrepancies limit what a fast description-based check can certify.
+\end{abstract}
+
+\section{Introduction}
+A festival coordinator needs the latest schedule sent to a group chat. Two teams can find the schedule. One can print it and the other can post it. A retrieval system may rank both highly because their descriptions mention the right document. The dispatcher faces two distinct risks. Rejecting both wastes an available capability. Accepting both lets an incomplete plan proceed.
+
+We ask for a binary judgment on one task and one set of advertised capabilities. No task history, alternative team, execution trace or catalog identifier is supplied as a separate feature. We study three questions. Can a model transfer a distinction between closely related actions to new sectors? Does it learn a task--team interaction or a prior on plausible-sounding teams? How far do these results extend to outcomes from agents actually attempting tasks?
+
+Our contribution is an evaluation that makes these questions separable. It pairs equal-size candidates within a request, and reverses their labels under a second request in the controlled track. The resulting four decisions expose errors hidden by a ranking metric. We also release a compact update to a prior text judge and explore the effects of additional supervision, adaptation strategy and objective design.
+
+\section{Related work}
+AgentSelect~\cite{select} studies narrative recommendation. AgentSearchBench~\cite{search} evaluates agent search using execution-based judgments. We reuse their annotations to evaluate an absolute decision on each candidate. LiveMCPBench~\cite{mcp}, BFCL~\cite{bfcl} and ToolRet~\cite{toolret} provide complementary evidence about tools. Reproducing a reference call set is a narrower goal than solving the request by any available route. Schema-Guided Dialogue (SGD)~\cite{sgd} supplies explicit user intents and competing operations within one service.
+
+The crossed design follows the intuition of Winoground~\cite{wino}, where two captions and two images demand compositional matching. Here the second modality is a set of text capabilities, and every cell must cross an absolute decision threshold in the correct direction. TypeSafe describes Jev's focus on calibrated decisions and a parallel sampler~\cite{jev}. The public overview does not specify a reproducible training recipe. We use directly observed binary labels, a proper scoring loss and a calibration diagnostic. No Jev output enters training, selection or calibration.
+
+\section{AgentDecision}
+\paragraph{Unit of evaluation.}
+For a request $q$ and skill set $S$, the model returns $\mathbf{1}[s(q,S)\geq t]$ with one global threshold $t$. The evaluator holds a reference candidate $S^+$ and a matched candidate $S^-$ of equal size. Each appears in isolation. Inputs are predominantly English free text with some non-English requests, including operation names where present in documentation. A reference label has a source-specific meaning. We report each source separately to preserve it.
+
+\paragraph{Execution-derived relevance.}
+For AgentSearchBench we use the single-agent task-query validation split. The upstream evaluation binarizes judged performance at four out of five~\cite{search}. We select one explicit zero and one explicit one in the released ranking labels by a deterministic hash of query and agent IDs. Unjudged agents never supply negatives. The input is the agent description. Partial relevance for multi-agent subtasks would require a different definition of success.
+
+\paragraph{Reference coverage.}
+AgentSelect retains the existing panel-disjoint Part II test construction, including same-size substitutions and any shared distractors. For LiveMCPBench we recover numbered tool names from annotator metadata and exclude unresolved or ambiguous names. We replace one required tool with a different one on the same server where available. BFCL v4 uses single-user requests in multiple and parallel-multiple tasks, including live variants. The reference set contains unique called functions. A replacement must be another offered function. ToolRet uses seven collections covering APIBank, AppBench, daily and multimedia TaskBench, Spotify, TMDB and ToolEmu. We use all positive relevance judgments as a reference set and draw a substitute from other tools in the same collection. When more than one replacement is available for these three sources, the removed tool is hash-selected and we maximize token Jaccard overlap with its description. Alternatives can work and relevant tools can be redundant. These labels measure agreement with a recorded set.
+
+\paragraph{Intent and controlled actions.}
+In SGD we keep the first user turn with a single frame and an explicit intent matching the active state, and contrast it with another intent from the same service. In our CrossAction set, GLM-5.3-Flash generates two tasks $q_1,q_2$, a shared skill $c$, and two exclusive actions $a_1,a_2$. Team $S_j=\{c,a_j\}$ should satisfy $q_i$ exactly when $i=j$. Of 718 generated blocks, 499 from 50 sectors train the model, 100 from ten sectors support validation, and 119 from twelve sectors form the test. Sectors are split by a fixed ordered list. The holdout concerns these sector labels in our generator. Related concepts can occur in other sources or pretraining.
+
+\paragraph{Integrity checks.}
+We exclude repeated normalized requests, empty or indistinguishable panels and tasks above 2,400 characters. Capability strings are capped at 1,200 characters. We check for exact normalized task and full-panel overlap against the materialized AgentSelect training and validation pairs, controlled training and development pairs, and auxiliary SGD examples. This check does not cover every procedurally sampled replay or semantic paraphrase. Neither answers nor annotation steps enter the encoder. A public manifest identifies every pair by source, ID and content hash. The blind exporter shuffles the candidates. There are 10,881 requests and precisely one positive per pair. The artificial class prior matters when interpreting precision or confidence.
+
+\begin{table*}[t]
+\centering
+\caption{Accuracy / positive-class F1 in percent. $N$ counts binary decisions. Mini is the prior MiniLM judge. V2 is the prior ModernBERT judge. Each subsequent pair compares ordinary binary cross-entropy (B) with the combined loss (C). Top tunes the last three blocks on the first curriculum, Mix adds hard contrasts and SGD, and LoRA uses the mixed data with adapters throughout the encoder. The bottom rows are earlier diagnostic sets excluded from AgentDecision.}
+\label{tab:all}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+Source & $N$ & Mini & V2 & Top B & Top C & Mix B & Mix C & LoRA B & LoRA C\\
+\midrule
+\tableinput{scores.tex}
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Model and training}
+\paragraph{Why cross the teams?}
+Let $s_{ij}=s(q_i,S_j)$. A task-only or team-only classifier makes exactly two correct decisions per block because both labels occur once in each row and column. More generally, define
+\begin{equation}
+ D=(s_{11}-s_{12}+s_{22}-s_{21})/2.
+\end{equation}
+If $s_{ij}=u(q_i)+v(S_j)+h(q_i,S_j)$, the first two terms cancel in $D$. Thus a purely additive score cannot have $D>0$, a necessary condition for both diagonal entries to clear a common threshold while both off-diagonal entries fall below it. The converse fails. Adding a large constant to every score preserves $D$ and can make every decision positive.
+
+\paragraph{Objective.}
+For a binary label $y$ and $p=\sigma(s)$, let $\ell$ denote binary cross-entropy. Our combined loss per four examples is
+\begin{equation}
+ L=\overline{\ell(y,p)+0.5(p-y)^2}
+    +0.3 I_{\mathrm{cross}}\log(1+e^{-D}).
+\end{equation}
+The bar averages individual losses. The indicator disables the last term on ordinary replay pairs. For a true probability $\eta$, the conditional derivative of the individual expected loss with respect to $p$ is $(p-\eta)(1/[p(1-p)]+1)$. For $0<\eta<1$ its unique interior minimizer is $\eta$. This property need not hold after adding the interaction term, sampling balanced pairs or shifting domains. We measure Brier scores directly. Using supervised gradients avoids estimating rewards by sampling discrete decisions when both outcomes are already labeled.
+
+\paragraph{Implementation.}
+The starting point is the repository's ModernBERT-base~\cite{modern} judge adapted on AgentSelect and synthetic operations. We sort distinct skills, insert separators and allocate a shared 224-token budget, reserving up to 96 task tokens. Top and Mix update the last three blocks, final normalization and classification head. The alternative uses LoRA~\cite{lora} on the joint query/key/value and attention output projections of all 22 blocks, plus the classifier. Rank eight and scale two give 811,777 trainable parameters. We merge the weights before serving, so no new operations enter the prediction path.
+
+\paragraph{Curriculum and selection.}
+Each epoch includes 499 crossed blocks, 1,000 AgentSelect replay pairs and 600 recomposed operation pairs. Mixed training adds 500 crossed blocks prompted for lexical similarity and 1,440 SGD training pairs from twelve services. SGD service IDs and normalized single-skill panels are disjoint across the auxiliary and test partitions. We use AdamW, gradient clipping at one and seed 125. Top-layer runs use six epochs, 16 groups per step and peak learning rate $3\cdot10^{-5}$. Adapter runs use four epochs, 24 groups and $1.5\cdot10^{-4}$. Each group holds four candidates.
+
+After each epoch we sweep $t$ from $-2$ to $2$ in increments of 0.1. We maximize mean accuracy across validation subsets of 200 controlled, 1,100 AgentSelect and 400 recomposed pairs, adding 940 SGD pairs for mixed training. We choose between the two mixed-data combined-loss models by this criterion. LoRA wins at epoch three with $t=-0.2$. We investigated adapter placement after seeing weaknesses of the first runs on earlier diagnostics. This is an exploratory comparison with one seed. Adapter and top-layer schedules differ.
+
+\section{Results}
+\paragraph{Metrics.}
+We report accuracy, Yes F1, and the fraction of requests for which both candidates are classified correctly. Rank credit is one when the positive scores higher and half for ties. A block succeeds only if all four decisions are correct. For paired 95\% percentile intervals, we draw 5,000 bootstrap replicates, retaining all decisions and models within each sampled cluster. Clusters are sectors for CrossAction, services for SGD, collections for ToolRet and requests otherwise. With few clusters these intervals are approximate. They omit training variance and are unadjusted for multiple comparisons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../results/change.pdf}
+\caption{Accuracy differences for the selected adapter versus V2. Bars show paired 95\% intervals. Brown rows are historical diagnostics.}
+\label{fig:change}
+\end{figure}
+\begin{table}[t]
+\centering
+\caption{Selected adapter FP and FN counts, paired success and ranking credit (\%), then raw and scaled Brier scores. Lower Brier is better.}
+\label{tab:errors}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Source & FP & FN & Both & Rank & Raw & Scaled\\
+\midrule
+\tableinput{errors.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Crossed examples transfer.}
+On CrossAction the gain over V2 is 10.29 percentage points (95\% interval 6.30 to 14.92). Complete blocks rise from 57.14\% to 81.51\%. False rejections fall from 64 to 11, while false approvals rise from 10 to 14. An exploratory subset requires token Jaccard similarity of at least 0.25 between the two nonshared skills. Across its 128 decisions, accuracy rises from 85.16\% to 92.97\%. Lexical overlap is an imperfect measure of semantic closeness.
+
+\paragraph{What explains the gain?}
+Ordinary top-layer fine-tuning already reaches 92.4\% on CrossAction (Table~\ref{tab:all}). Holding adapter placement and data fixed, the combined loss gains 0.63 points over cross-entropy, with a paired interval of $[-0.42,1.68]$ points. This comparison does not establish a benefit for the added terms. Training on mixed data also substantially improves SGD. The experiment changes both SGD supervision and the hard contrasts together, so their effects cannot be isolated.
+
+\paragraph{Where descriptions fail.}
+On LiveMCPBench the model ranks the reference panel higher in about three quarters of cases but gets both binary decisions right for only 13.6\% of tasks (Table~\ref{tab:errors}). Long panels can lose decisive text when tokenized. On AgentSearchBench, ranking credit is 44.7\%. A new threshold alone cannot repair this ordering. The selected model misses 1,781 execution-derived positives. General-purpose agents can succeed outside their advertised specialization. Our study cannot distinguish hidden capabilities from annotation noise and model error.
+
+\paragraph{Calibration and folds.}
+We fit a positive temperature $T$ on all validation logits by minimizing log loss~\cite{guo}. The diagnostic probability $\sigma((s-t)/T)$ preserves the binary boundary. The selected model has $T=1.163$. In a separate five-fold check on the ten validation sectors we fit only $T$ on eight sectors and predict the other two. The pooled Brier score changes from 0.06149 for threshold-centered logits to 0.06210 after scaling. The encoder and threshold had already used these sectors for selection. These folds probe calibration stability, not independent estimates of end-to-end generalization. Random row folds would split the same task and panel across folds. Table~\ref{tab:errors} compares uncentered raw scores with the full validation transform. Neither experiment supports universal calibration.
+
+\paragraph{Earlier comparisons and speed.}
+On the earlier 192 cross-sector decisions our model reaches 90.10\%, below the archived Jev 1.14 result of 96.35\%. On 48 hand-written action decisions it reaches 72.92\%, below Jev 1.16 at 97.92\%. On the latter set, the adapter gets 35 of 48 correct versus 33 for V2, with an interval spanning zero (Fig.~\ref{fig:change}). These are historical comparisons on shared examples. We did not evaluate Jev on the new benchmark.
+
+On an RTX 3090 we warm each merged model with 32 decisions on 16 requests, then time 240 sequential decisions across both earlier diagnostics using an FP16 CUDA graph. Median and 95th percentile times including tokenization are 3.39 and 3.44 ms, versus 3.38 and 3.79 ms for V2. These in-process measurements exclude queueing, transport and cold start.
+
+\paragraph{Two blocks in detail.}
+Table~\ref{tab:cases} shows a successful decision and a failure that a ranking evaluator misses. For the festival requests, the shared operation retrieves the schedule by date. The print and post operations separate in both directions. For the animal shelter, both teams can look up availability. One can reserve a kennel, the other can release it. Despite ordering both candidates correctly, the model approves every combination. It could cause an invalid assignment if an application treats a positive score as authorization. Some contrasts also have ambiguous labels. Adding a calendar event might create an implicit reminder even when the skill list never promises one.
+
+\begin{table}[h]
+\centering
+\caption{Logits for two CrossAction blocks. Bold marks the intended team. A score of at least $-0.2$ produces Yes.}
+\label{tab:cases}
+\small
+\begin{tabular}{lrr}
+\toprule
+Festival request & Print & Post\\
+\midrule
+Print the schedule & \textbf{6.07} & $-5.35$\\
+Share with fan group & $-7.02$ & \textbf{3.17}\\
+\midrule
+Shelter request & Reserve & Release\\
+\midrule
+Reserve a kennel & \textbf{7.30} & 1.40\\
+Release a kennel & 1.20 & \textbf{1.78}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Limitations and conclusion}
+The most reliable improvements concern explicit intent and controlled action changes. Generated examples share a generator across splits, lack exhaustive human verification and sometimes admit multiple interpretations. The small historical test leaves substantial uncertainty about subtle permissions. Coverage labels penalize alternative plans, and execution-derived labels reflect a particular agent environment. Balanced sampling cannot establish a deployment operating point. A production dispatcher should validate the threshold under its own prevalence and costs, enforce permissions separately and verify consequential actions through execution. The released boolean judge provides a fast check on advertised capabilities. Its weak transfer to execution judgments is a reason to maintain that distinction.
+
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+\appendix
+\section{Reproduction and evaluation protocol}
+\paragraph{Artifact map.}
+The \href{https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision}{AgentDecision directory} contains the generation prompts, frozen synthetic blocks, public data revisions and checksums, trial parameters, paired bootstrap intervals and adapter tensors. The source index hashes a canonical serialization of each request with both candidates. To evaluate another model, reconstruct the records, export the shuffled file, call the model once per candidate and return its key with a boolean. The scorer rejects duplicate, missing and extra predictions. The key is external bookkeeping and should never be part of the prompt.
+
+\paragraph{How to interpret the folds.}
+Each row of Table~\ref{tab:folds} holds two sectors out of the calibration fit. All four cells of each block stay together. These small folds show how little support there is for choosing a flexible confidence map. Even when temperature scaling helps one sector pair, a single transform does not consistently reduce squared error. A more costly follow-up would train fresh encoders in an outer loop over sectors and fit calibration and decision thresholds in an inner loop. Neither loop should inspect the final test labels.
+
+\begin{table}[t]
+\centering
+\caption{Grouped validation check for the selected model. Each row contains 80 decisions. Both Brier columns center logits at the selected threshold.}
+\label{tab:folds}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Held-out sectors & $T$ & Before & After\\
+\midrule
+Forums and weather & 1.412 & .0437 & .0463\\
+Customer service and video & 1.447 & .0297 & .0323\\
+Government and textiles & 1.374 & .0550 & .0537\\
+Billing and automation & 1.422 & .0576 & .0587\\
+Airports and podcasts & 1.133 & .1215 & .1195\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

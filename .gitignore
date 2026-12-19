@@ -20,3 +20,11 @@ discovery/paper/*.bbl
 discovery/deploy/.venv/
 dist/
 decision/generalist/.venv/
+.aris/traces/
+agentdecision/paper/PAPER_CLAIM_AUDIT.json
+agentdecision/paper/*.aux
+agentdecision/paper/*.bbl
+agentdecision/paper/*.blg
+agentdecision/paper/*.log
+agentdecision/paper/*.out
+agentdecision/paper/*.brf

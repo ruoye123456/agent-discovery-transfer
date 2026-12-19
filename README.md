@@ -1,4 +1,44 @@
-# Which Tools Can an Agent Afford to Lose?
+# AgentDecision · Can this team do the job?
+
+[English paper (PDF)](agentdecision/paper/main.pdf) · [Run the judge](agentdecision/#run-the-judge) · [Trained adapter](agentdecision/model/) · [Benchmark and reproduction](agentdecision/) · [All eight models](agentdecision/results/metrics.csv)
+
+A festival organizer asks an agent to **find Saturday’s schedule and post it to the fan group**. The agent can find the schedule and print it. Should a dispatcher accept the job?
+
+Our model returns **false**. Swap the printer for a group-chat publisher and it returns **true**. Ask for a printed copy and both answers reverse. A retrieval score can order the two teams correctly even when a decision system accepts both. We measure each decision separately.
+
+## What improved, and where does it fail?
+
+We trained a ModernBERT judge that reads a request and one set of skill descriptions. It needs no catalog, past requests or remote model at inference. On **12 held-out synthetic sectors**, the fraction of four-decision blocks solved perfectly rose from **57.14% to 81.51%**. The merged model took **3.39 ms median** per request on a warmed RTX 3090, including tokenization and excluding HTTP.
+
+Our benchmark contains **10,881 requests and 21,762 binary decisions**. Each request has one positive and one same-size negative panel. The meaning of a positive varies by source, so we report separate scores. Values below are percentages.
+
+| Evaluation | Decisions | What a Yes means | V2 accuracy | New accuracy | New Yes F1 |
+|---|---:|---|---:|---:|---:|
+| CrossAction | 476 | Covers the requested synthetic action | 84.45 | **94.75** | 94.78 |
+| SGD | 6,080 | Matches the stated service intent | 75.95 | **86.32** | 86.73 |
+| BFCL | 2,470 | Covers reference function names | 83.77 | 84.98 | 86.27 |
+| AgentSelect | 7,092 | Preserves the reference capabilities | 83.71 | 83.53 | 83.88 |
+| ToolRet | 690 | Contains the listed relevant tools | 72.32 | 72.75 | 73.30 |
+| LiveMCPBench | 132 | Contains the annotated tools | 57.58 | 55.30 | 47.79 |
+| AgentSearchBench | 4,822 | Received a positive execution judgment | 47.41 | **47.86** | 33.39 |
+
+**The hardest problem is predicting execution.** On AgentSearchBench the model misses 1,781 positive examples and falls below a constant classifier’s 50% accuracy. A team can have unadvertised capabilities. A reference workflow can also have valid alternatives. Use the judge for screening and verify consequential operations separately.
+
+![Differences in accuracy with 95% paired bootstrap intervals. The clearest gains are on held-out actions and dialogue intents.](agentdecision/results/change.png)
+
+The last two rows are earlier diagnostics outside this benchmark. On 48 close-action decisions the model improved from 68.75% to 72.92%, just two extra correct answers. Jev 1.16 achieved 97.92% on those examples. [Archived remote comparisons](decision/generalist/results/metrics.csv) and [paired intervals](agentdecision/results/intervals.csv) show how much uncertainty remains.
+
+## What changed in training?
+
+* **Cross the requests and teams.** Each team is correct for one request and wrong for the other. A task-only or team-only shortcut gets exactly half the block right.
+* **Train the attention layers.** We updated 811,777 parameters with rank-eight LoRA and a classifier, then merged the update into the existing model. The first curriculum with ordinary binary cross-entropy already reached 92.44% on CrossAction.
+* **Test the proposed loss.** With the same LoRA configuration, adding a Brier term and a task–team interaction term gained 0.63 percentage points over binary cross-entropy on CrossAction. The interval includes zero. Five-fold validation by sector also found no consistent improvement from temperature scaling.
+
+[How the data were selected](agentdecision/#data-sources) · [Training and ablations](agentdecision/#training) · [Score your own model](agentdecision/#evaluate-another-model)
+
+---
+
+# Earlier study · Which Tools Can an Agent Afford to Lose?
 
 [中文阅读](discovery/docs/README.zh-CN.md) · [Paper (PDF)](discovery/paper/main.pdf) · [Download the model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Reproduce the study](discovery/README.md)
 

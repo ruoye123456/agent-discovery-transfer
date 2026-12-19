@@ -1,0 +1,2 @@
+Derived from https://huggingface.co/answerdotai/ModernBERT-base (Apache-2.0). Fine-tuned for task and skill sufficiency and converted to FP16. Tokenizer unchanged.
+Further tuned on matched decision pairs. This directory distributes only the update parameters.

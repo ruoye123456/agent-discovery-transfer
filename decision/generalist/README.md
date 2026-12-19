@@ -1,5 +1,7 @@
 # Can a team do the job from its skill descriptions alone?
 
+**Latest study** · [AgentDecision benchmark, v3 adapter and paper](../../agentdecision/) · [Direct comparison with the v2 checkpoints below](../../agentdecision/results/metrics.csv)
+
 [Download weights](https://github.com/ruoye123456/agent-discovery-transfer/releases/tag/skill-judge-v2.0.0) · [Request-level results](results/) · [Accuracy and latency](results/metrics.csv) · [Paired intervals](results/paired.csv) · [Reproduce](REPRODUCE.md)
 
 A travel agent may be able to **look up** a reservation but unable to **cancel** it. A dispatcher needs a decision even when no other team has advertised exactly that combination of skills. The model reads an English task and a set of skill descriptions together and returns a single JSON boolean. There is no historical index, catalog, agent ID lookup or hosted model call at inference.

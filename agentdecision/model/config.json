@@ -1,0 +1,10 @@
+{
+  "validation": 0.8995786992263056,
+  "epoch": 3,
+  "threshold": -0.1999999999999984,
+  "temperature": 1.1631543283426724,
+  "mode": "lora-square",
+  "base": "5bc48c6813c1b09efdf5a11cd55edd54ca983b5595d9611c5c4a17198e612e15",
+  "tokenizer": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+  "update": "acd3d13c0158c2726f9464302ab011fae8215daf260af844bf55955a93232e15"
+}
