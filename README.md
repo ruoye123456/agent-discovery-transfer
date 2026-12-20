@@ -6,20 +6,24 @@
 
 AgentDecision asks whether **one proposed team can perform every operation in a request**. Given a task and a list of skills in plain text, the local judge returns yes or no, even when there is no other team to rank.
 
-**82.83% accuracy · 82.90% F1 · 1,456 decisions shared with five Go models** — our local ModernBERT encoder leads on this comparison.
+**ModernBERT is the fastest local judge. Duo and Trio reject more incomplete teams on Dock.** On the same 120 requests (240 decisions), false approvals fell from **38 to 25 to 18** while all three models incorrectly rejected 16 sufficient teams each.
 
-| Model | Timing scope | Median (ms) | p95 (ms) |
-|---|---|---:|---:|
-| [ModernBERT (curated)](agentdecision/frontier/artifacts/modern-clean.safetensors) | Local inference | 3.58 | 3.69 |
-| [Duo](agentdecision/frontier/#serve-duo-or-trio) | Local inference | 13.55 | 14.13 |
-| [Trio](agentdecision/frontier/#serve-duo-or-trio) | Local inference | 106.93 | 123.71 |
-| Jev 1.16 | Go endpoint | 384.92 | 532.60 |
-| Jev 1.14 | Go endpoint | 388.53 | 544.78 |
-| GPT-6 Luna Decision | Go endpoint | 472.54 | 621.72 |
-| Gemini Decision 2 | Go endpoint | 562.11 | 1,179.79 |
-| Gemini Decision 1 | Go endpoint | 613.53 | 1,178.30 |
+| Model | Timing scope | Median (ms) | p95 (ms) | Dock accuracy / positive F1 (%) |
+|---|---|---:|---:|---:|
+| [ModernBERT (curated)](agentdecision/frontier/artifacts/modern-clean.safetensors) | Local · Dock | 3.58 | 3.69 | 77.50 / 79.39 |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | Local · Dock | 13.55 | 14.13 | 82.92 / 83.53 |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio) | Local · Dock | 106.93 | 123.71 | **85.83 / 85.95** |
+| Jev 1.16 | Go · 1,456 decisions | 384.92 | 532.60 | — |
+| Jev 1.14 | Go · 1,456 decisions | 388.53 | 544.78 | — |
+| GPT-6 Luna Decision | Go · 1,456 decisions | 472.54 | 621.72 | — |
+| Gemini Decision 2 | Go · 1,456 decisions | 562.11 | 1,179.79 | — |
+| Gemini Decision 1 | Go · 1,456 decisions | 613.53 | 1,178.30 | — |
 
-**Local inference** covers 240 sequential Dock calls per model on a warmed RTX 3090, including tokenization and excluding HTTP. Trio shared its GPU with another workload.
+**Accuracy gains on Dock.** Duo adds a trained reranker to the curated encoder and gains **5.42 accuracy points** on Dock. Trio adds an instruction model and gains **8.33 points** over the same encoder. Jev 1.16 still leads on Dock (93.75% accuracy, 93.45% F1). Dashes keep Dock scores separate from Go timings.
+
+**Dock measurements.** [Table 2](paper/main.pdf#page=4) reports offline scores on a synthetic diagnostic used during development. The [error counts](agentdecision/frontier/results/scores.csv) are in the `blind` rows. We timed the same inputs separately, with 240 sequential calls per model on a warmed RTX 3090 including tokenization and excluding HTTP. Trio shared its GPU with another workload. [Appendix C](paper/main.pdf#page=11) reports two decisions that differed between offline batches and single-request inference for Duo, and none for the encoder or Trio.
+
+**Separate [Go comparison](#head-to-head-with-opencode-go).** On 1,456 decisions (83.5% AgentSelect), ModernBERT leads with **82.83% accuracy / 82.90% F1**. Duo and Trio trail it at 80.15% / 78.95% and 78.71% / 77.92%, respectively.
 
 **Go endpoint latency** covers the successful attempt for each of [1,456 decisions per model](agentdecision/frontier/results/go_comparison.csv), including network and queue time but excluding prior failures and retry waits. We pool the [recorded milliseconds](decision/generalist/results/) across five splits and use linear interpolation for p95. For Gemini’s shared split we skip the first 128 calibration calls in each [original log](decision/results/), following the [comparison protocol](agentdecision/frontier/evaluation/go_comparison.py#L33-L37). The local and remote tests use different inputs and timing scopes, so their ratios cannot establish a hardware speedup.
 
@@ -60,7 +64,9 @@ Each task has a positive team and an equally sized negative team. The judge sees
 
 We hold the teams fixed and change the requested action, as in the rail dispatch example. To distinguish similar operations, we continue training v3 on curated contrasts and rewrites using low-rank adapters. **ModernBERT** in the Go table is this updated encoder. The original v3 checkpoint remains the baseline in the full benchmark and action tables.
 
-**Duo** combines the updated encoder with Qwen3-Reranker-0.6B. **Trio** adds Qwen3-4B-Instruct-2507. We evaluate the final logistic classifier in five folds grouped by industry on 400 development pairs, then refit it on all 400. The underlying models already used development data for checkpoint selection. [Training and evaluation](agentdecision/frontier/#retrain-and-validate) · [Fold results](agentdecision/frontier/results/folds.csv)
+Ranking the sufficient team first still allows both teams to pass. We trained two additional judges to test whether their scores help the encoder accept the right team **and** reject the other. We adapted each Qwen model with low-rank updates for binary decisions. [Duo](agentdecision/frontier/artifacts/duo.json) combines the curated encoder and Qwen3-Reranker-0.6B. [Trio](agentdecision/frontier/artifacts/trio.json) adds Qwen3-4B-Instruct-2507. Each combination fits its own logistic regression to the raw scores and evaluates one team at a time.
+
+On 400 NearAction and CrossAction development pairs, the fraction with **both decisions correct** rose from 79.25% with the encoder score alone to 85.25% with two scores and 87.25% with three. We cross-validated only the final classifier in five folds grouped by industry, then refit on all 400 pairs. The underlying models already used development data for checkpoint selection. [Training and evaluation](agentdecision/frontier/#retrain-and-validate) · [Fold results](agentdecision/frontier/results/folds.csv)
 
 ## Head-to-head with OpenCode Go
 

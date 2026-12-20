@@ -6,20 +6,24 @@
 
 AgentDecision 研究**一个候选团队能否完成请求中的全部操作**。输入任务和自由文本形式的技能列表，即使没有其他团队可供排序，本地判决模型也能回答“是”或“否”。
 
-**准确率 82.83% · F1 为 82.90% · 与五个 Go 模型同题评测，共 1,456 次判决**。我们的本地 ModernBERT 编码器在这组对比中领先。
+**本地模型中，ModernBERT 最快，Duo 和 Trio 在 Dock 上能识别出更多能力不足的团队。** 面对相同的 120 个请求（240 次判决），三个模型的错误放行次数从 **38 次降至 25 次，再降至 18 次**，各自误拒能力充分团队的次数均为 16 次。
 
-| 模型 | 计时范围 | 中位数（ms） | p95（ms） |
-|---|---|---:|---:|
-| [ModernBERT（精选版）](agentdecision/frontier/artifacts/modern-clean.safetensors) | 本地推理 | 3.58 | 3.69 |
-| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 本地推理 | 13.55 | 14.13 |
-| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 本地推理 | 106.93 | 123.71 |
-| Jev 1.16 | Go 远程端点 | 384.92 | 532.60 |
-| Jev 1.14 | Go 远程端点 | 388.53 | 544.78 |
-| GPT-6 Luna Decision | Go 远程端点 | 472.54 | 621.72 |
-| Gemini Decision 2 | Go 远程端点 | 562.11 | 1,179.79 |
-| Gemini Decision 1 | Go 远程端点 | 613.53 | 1,178.30 |
+| 模型 | 计时范围 | 中位数（ms） | p95（ms） | Dock 准确率 / 正类 F1（%） |
+|---|---|---:|---:|---:|
+| [ModernBERT（精选版）](agentdecision/frontier/artifacts/modern-clean.safetensors) | 本地 · Dock | 3.58 | 3.69 | 77.50 / 79.39 |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 本地 · Dock | 13.55 | 14.13 | 82.92 / 83.53 |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 本地 · Dock | 106.93 | 123.71 | **85.83 / 85.95** |
+| Jev 1.16 | Go · 1,456 次判决 | 384.92 | 532.60 | — |
+| Jev 1.14 | Go · 1,456 次判决 | 388.53 | 544.78 | — |
+| GPT-6 Luna Decision | Go · 1,456 次判决 | 472.54 | 621.72 | — |
+| Gemini Decision 2 | Go · 1,456 次判决 | 562.11 | 1,179.79 | — |
+| Gemini Decision 1 | Go · 1,456 次判决 | 613.53 | 1,178.30 | — |
 
-**本地推理**在预热后的 RTX 3090 上测量，每个模型针对 Dock 样本串行调用 240 次，计时包含分词，不含 HTTP 开销。测试时，Trio 与另一项工作负载共用 GPU。
+**增加模型带来的收益。** 以精选版编码器为基线，Duo 加入经过训练的重排序模型，Dock 准确率提高 **5.42 个百分点**。Trio 再加入指令模型，相对同一基线提高 **8.33 个百分点**。Jev 1.16 在 Dock 上仍然领先（准确率 93.75%，F1 为 93.45%）。表中用横线将 Dock 分数与另一批 Go 测速结果分开。
+
+**Dock 测量条件。** [论文表 2](paper/main.pdf#page=4) 报告了离线得分，[错误数](agentdecision/frontier/results/scores.csv)见标为 `blind` 的各行。模型开发期间已使用这组合成诊断样本。我们另用相同输入在预热后的 RTX 3090 上测速，每个模型串行调用 240 次，包含分词，不含 HTTP 开销。Trio 与另一项工作负载共用 GPU。[附录 C](paper/main.pdf#page=11) 记录了离线批量判决与单条推理的差异，Duo 有 2 次判决不同，编码器和 Trio 的判决均一致。
+
+**另一组 [Go 同题对比](#head-to-head-with-opencode-go)。** 在 1,456 次判决中（AgentSelect 占 83.5%），ModernBERT 以 **82.83% 的准确率和 82.90% 的 F1** 领先。Duo 和 Trio 均低于该基线，准确率 / F1 分别为 80.15% / 78.95% 和 78.71% / 77.92%。
 
 **Go 远程端点延迟**按[每个模型 1,456 次判决](agentdecision/frontier/results/go_comparison.csv)中每次成功请求的耗时统计，包含网络和排队时间，不含此前失败的尝试及重试等待。我们合并五个分项的[逐次毫秒记录](decision/generalist/results/)，用线性插值计算 p95。两个 Gemini 模型的 shared 分项按[对比协议](agentdecision/frontier/evaluation/go_comparison.py#L33-L37)分别跳过[原始日志](decision/results/)中的前 128 次校准调用。本地和远程测试的输入与计时范围不同，不能据此推断硬件加速比。
 
@@ -62,7 +66,9 @@ AgentDecision 研究**一个候选团队能否完成请求中的全部操作**�
 
 我们固定候选团队，改变请求中的动作，正如开头的铁路调度示例。为了区分相似操作，我们用筛选后的对照样本和改写样本，通过低秩适配器继续训练 v3。Go 对比表中的 **ModernBERT** 指更新后的编码器。完整基准和动作测试表仍保留原始 v3 作为基线。
 
-**Duo** 将更新后的编码器与 Qwen3-Reranker-0.6B 结合，**Trio** 再加入 Qwen3-4B-Instruct-2507。我们在 400 对开发样本上按行业分组，对最终的逻辑回归分类器做五折交叉验证，然后用全部 400 对样本重新拟合。底层模型在选择检查点时已使用开发集。[训练与评测](agentdecision/frontier/#retrain-and-validate) · [分折结果](agentdecision/frontier/results/folds.csv)
+即使把能力充分的团队排在首位，模型仍可能同时放行两个团队。我们额外训练两个判决模型，检验它们的得分能否帮助编码器**放行正确团队，同时拒绝另一个团队**。两个 Qwen 模型均通过低秩适配学习二元判决。[Duo](agentdecision/frontier/artifacts/duo.json) 组合精选版编码器和 Qwen3-Reranker-0.6B，[Trio](agentdecision/frontier/artifacts/trio.json) 再加入 Qwen3-4B-Instruct-2507。两种组合分别用原始得分拟合逻辑回归模型，每次只评估一个团队。
+
+在 NearAction 和 CrossAction 的 400 对开发样本上，**同一请求下两次判决都正确**的比例从仅用编码器得分时的 79.25%，升至使用两个得分时的 85.25% 和三个得分时的 87.25%。我们仅对最终分类器按行业分组做五折交叉验证，再用全部 400 对样本重新拟合。底层模型在选择检查点时已使用开发集。[训练与评测](agentdecision/frontier/#retrain-and-validate) · [分折结果](agentdecision/frontier/results/folds.csv)
 
 <a name="head-to-head-with-opencode-go"></a>
 
