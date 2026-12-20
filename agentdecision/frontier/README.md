@@ -1,0 +1,60 @@
+# Local skill sufficiency models
+
+[Unified paper](../../paper/main.pdf) · [Training variants](results/development.csv) · [Evaluation](results/scores.csv) · [Sector folds](results/folds.csv) · [Deletion study](results/closure.csv)
+
+A request and one panel go in. The service returns a JSON boolean. Offline scores are stored for research only. No endpoint needs a teacher, task history or retrieval index.
+
+## Serve Duo or Trio
+
+Run from the repository root with uv, curl and a BF16-capable CUDA GPU. The [CPU-compatible encoder](../../#run-the-judge) is also a standalone option. Skip downloading bases you already have. The pinned [Qwen reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) and [4B instruction model](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) have separate terms. Only the learned updates and readouts are included here.
+
+```bash
+uv sync --locked --project decision/generalist
+py=decision/generalist/.venv/bin/python
+sha256sum -c agentdecision/frontier/artifacts/SHA256SUMS
+bash decision/generalist/download.sh modern
+"$py" -m agentdecision.frontier.export
+"$py" -m agentdecision.frontier.fetch small
+"$py" -m agentdecision.frontier.fetch large  # omit for Duo
+FRONTIER_MODEL=trio "$py" -m uvicorn agentdecision.frontier.service:app --host 127.0.0.1 --port 8894
+```
+
+Set `FRONTIER_MODEL=duo` for the two smaller models. [Example request](../../#run-the-judge). Set `CUDA_GRAPH=0` to disable graph capture. `CPU_EMBED=1` keeps the frozen 4B embedding table on the host. `CLOSURE=1` also checks all two-skill subsets of a rejected three-skill team. It can turn false rejections into correct decisions or propagate false approvals. We support only this specific size transition. No subset expansion is performed on larger panels.
+
+Use one worker per GPU. Validate inputs and add authentication and rate limits before exposing the API. The service accepts up to 32 skills, 1–1,200 characters each, and a 1–2,400 character task. Empty teams return false. Encoder sequences may truncate at 224 tokens. Qwen inputs over 512 tokens and reserved chat delimiters raise HTTP 422. We evaluated English, balanced labels and mostly short inputs. Check calibration, numerical drift and task-specific error costs before production use.
+
+## Recreate the tables without a GPU
+
+The [predictions](predictions/) contain per-panel logits in negative, positive order, individual Jev decisions and the separate control run. Raw text from external benchmarks stays outside the repository. The comparison includes 1,436 action decisions and 700 sampled public decisions. The additional 120 full teams and 120 negative controls are scored separately.
+
+```bash
+uv sync --locked
+uv run --locked python -m unittest agentdecision.frontier.test_release
+uv run --locked python -m agentdecision.frontier.combine
+for step in report deletion closure figures; do
+  uv run --locked python -m agentdecision.frontier.evaluation.$step
+done
+```
+
+[Development](results/development.csv) reports threshold selection on 400 pairs for individual models. [Fusion](combine.py) holds out two of the ten development sectors at a time, fitting only the final logistic regression. Each underlying model already used the development partition. The final weights use all development pairs. No test logits or Jev labels are features of this fit. [Macro intervals](results/macro.csv) express differences from Jev as fractions. Shared sectors are resampled together for NearAction and CrossAction. The two earlier Jev files live in [the generalist archive](../../decision/generalist/results/).
+
+## Retrain and validate
+
+First follow the [benchmark preparation instructions](../#data-sources), including the prepare step. The committed [samples](samples/) freeze the synthetic outputs. [Synthesis scripts](synthesis/) document the prompts and filtering. Regenerating text is optional, incurs API charges and changes the training set. The retained examples have heuristic checks and sampled inspection. Similar wording, common skills and undetected ambiguity can recur.
+
+```bash
+uv run --locked python -m agentdecision.frontier.synthesis.clean
+uv run --locked python -m agentdecision.frontier.evaluation.check
+export OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false
+py=decision/generalist/.venv/bin/python
+for m in modern-clean small-clean large-clean; do
+  CPU_EMBED=1 "$py" -m agentdecision.frontier.run "$m"
+  CPU_EMBED=1 "$py" -m agentdecision.frontier.run "$m" --control
+done
+```
+
+The commands overwrite prediction files. Work in a separate checkout for new experiments. Use `--score` to skip training. The runner prefers newly trained weights in `cache/front` over the bundled weights. To publish a new ensemble, copy the corresponding updates into `artifacts`, rerun the table commands, rebuild the merged encoder, refresh checksums and repeat the deployment tests. Run `"$py" -m agentdecision.frontier.evaluation.bench trio` to measure a local service in process.
+
+The raw BCE and weaker-margin experiments use 943 new blocks. The curated branch uses 823 originals and 423 paraphrases. The 4B run samples 550 intact blocks from the resulting mixture including replay. See [training](run.py), [architecture](model.py), [input integrity](evaluation/check.py) and [the earlier Jev-tagged replay experiment](../curriculum/). Jev supplied operation categories in that separate experiment. The released fusion uses reference task labels.
+
+The filenames `blind`, `near`, `cross`, `external` and `challenges` denote Dock, NearAction, CrossAction, earlier sectors and earlier close actions. Dock was inspected during development. Its internal filename does not imply a prospective blind evaluation.

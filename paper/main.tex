@@ -1,0 +1,252 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}
+\fi
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=MidnightBlue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2026}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\title{Which Skill Can We Remove?\\Testing Agent Teams Before and After Tool Loss}
+\author{ruoye123456\\Independent course project\\
+{\small\url{https://github.com/ruoye123456/agent-discovery-transfer}}}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\maketitle
+\input{abstract}
+\section{Introduction}
+A customer asks for the nearest dock with two electric bikes and a ten-minute reservation. A team can locate a dock, read an existing reservation and create a new one. Which skill can the dispatcher remove? The answer reverses when the customer asks whether a reservation already exists. A matching system may rank the right team first in both cases and still approve the wrong team.
+
+We study a decision that recurs throughout agent discovery. Given a task $q$ and a set $S$ of available tools or advertised capabilities, does $S$ suffice? A dispatcher can use the answer to choose a redundant toolkit before an outage or to reject an incomplete team afterwards. The two uses differ in the evidence available to the dispatcher. With executable retrieval modules we can replay the outage. With only descriptions we must infer its consequences.
+
+We make three contributions around this distinction.
+\begin{enumerate}
+\item We derive a routing score for preserving the same evidence across single-tool deletions. In controlled multi-hop retrieval, scoring common evidence gains 21 joint successes over maximizing the weakest run across 2,100 questions. It sacrifices nominal performance.
+\item We construct AgentDecision, a benchmark of 10,881 matched requests. We distinguish evidence for agreement with an annotated solution from evidence for execution. A separate deletion test links free-text judgments to the original intervention.
+\item We train local judges on requests whose correct teams swap under a change of action. We evaluate both sides of each decision against a remote specialist in general predicates and examine whether a judge accepts a superset of a team it already approved.
+\end{enumerate}
+These studies share an intervention and a decision interface. No learned retrieval features transfer to the language judge. The question is how much of the deletion behavior can be inferred when execution traces disappear.
+
+\section{Related work}
+\paragraph{Robust selection.}
+ToolRobustBench studies perturbations in tool calling~\cite{robust}. ToolChoiceConfusion investigates the effects of filtering candidates~\cite{tool}. Set retrieval scores groups of passages~\cite{set}. We evaluate a particular event that spans several retrieval paths. Each path has the same latent support target. This assumption lets us compute an exact event probability under an explicit support model.
+
+\paragraph{Discovery and evaluation.}
+AgentSelect matches narratives to agents~\cite{select}. AgentSearchBench evaluates agent search using execution judgments~\cite{search}. Tool benchmarks supply a variety of targets, including reference tool sets and function calls~\cite{mcp,toolret,bfcl}. We reuse their annotations at a different unit of evaluation, a single candidate facing an absolute acceptance decision. Like Winoground~\cite{wino}, we also use crossed examples to diagnose failures that marginal accuracy can hide. We add the full team so that the same block tests whether an additional skill can invalidate an earlier approval.
+
+\paragraph{Fast decisions.}
+Jev provides a general typed decision interface~\cite{jev}. Open decision systems such as Kev and Chinese Decision motivate a restricted output space~\cite{kev,chinese}. The Qwen reranker uses binary relevance scoring~\cite{rank}. We use existing encoders and decoders with low-rank updates~\cite{modern,qwen,lora}. Our study concerns training contrasts, evaluation and set consistency. We make no architectural novelty claim for the binary readout.
+
+\section{Tool loss with executable modules}
+\label{sec:exec}
+Let $D$ denote the candidate passages and $G\subseteq D$ the unknown supporting set. For a toolkit $A$ let $\mathcal F(A)$ contain $A$ and every set formed by deleting one member. The retriever restarts from an empty state for every $B\in\mathcal F(A)$ and returns four passages $R(B)$. Define $C_A=\bigcap_{B\in\mathcal F(A)}R(B)$. Then
+\begin{equation}
+\prod_{B\in\mathcal F(A)}\mathbf{1}\{G\subseteq R(B)\}
+=\mathbf{1}\{G\subseteq C_A\}.
+\end{equation}
+Indeed, each required passage must occur on every path. This identity fails as a description of success when different paths may use different valid proofs. Here we score a fixed annotation.
+
+\paragraph{Why the weakest path can mislead.}
+Suppose three possible supports $\{x,a\}$, $\{x,b\}$ and $\{x,c\}$ have probabilities $.40,.35,.25$. The first toolkit returns either $\{x,a,b\}$ or $\{x,b,c\}$, each at least once, padded with irrelevant passages. Its weakest path covers probability $.60$, yet its shared support mass is just $.35$. A second toolkit always returns $\{x,a\}$ with irrelevant padding. Its worst and joint probabilities both equal $.40$. A maximin policy prefers the first toolkit while the second preserves more probability across outages.
+
+\paragraph{Scoring common evidence.}
+A supervised passage network produces logits $\ell_i$ from lexical, title, similarity and graph features. Let $w_i=\exp(\ell_i)$. Under independent Bernoulli membership conditioned on $2\leq |G|\leq4$, a possible support $U$ has mass proportional to $\prod_{i\in U}w_i$. Hence
+\begin{equation}
+ Z(T)=\sum_{k=2}^4\sum_{\substack{U\subseteq T\\|U|=k}}\prod_{i\in U} w_i,\qquad
+ P(G\subseteq C_A)=\frac{Z(C_A)}{Z(D)}.
+\end{equation}
+The denominator is constant across toolkits. We can accumulate the numerator by initializing $e_0=1$ and $e_{1:4}=0$, then updating $e_k\gets e_k+w_i e_{k-1}$ in descending order for each $i\in C_A$. Descending order prevents a passage from contributing twice. Sum $e_2$ through $e_4$. This derivation justifies the score under its model. It does not establish statistical independence among real supports.
+
+\paragraph{Environment.}
+We choose four of eight voting modules. Static modules score BM25, title overlap, adjacent query pairs and sentence similarity~\cite{sentence}. Dynamic modules score uncovered terms, title mentions, partial title matches and similarity to selected passages. Each module awards three, two and one votes to its best remaining positive matches. We reuse the 70 four-module and 56 three-module masks. Deletions can change earlier votes and thus the entire trajectory.
+
+We take public development passages from HotpotQA~\cite{hot}, 2WikiMultiHopQA~\cite{wiki} and MuSiQue~\cite{music}, with ten, ten and twenty candidates respectively. We require two to four distinct supports, deduplicate normalized questions and split by salted source-ID hash into 1,100 fit, 300 validation and 700 test questions per dataset. Repeated passages may cross partitions. These internal splits support controlled comparisons only.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Routing score & Normal & Mean removal & All five\\\midrule
+Normal only &79.90&59.30&34.19\\
+Mean &79.48&76.01&68.24\\
+Product &78.76&75.81&68.81\\
+Maximin &77.52&74.77&69.24\\
+Shared evidence &73.67&72.55&\textbf{70.24}\\
+\bottomrule
+\end{tabular}
+\caption{Executed support coverage (\%). All policies use the same supervised evidence scorer. The last column requires success on every run for the same question.}
+\label{tab:route}
+\end{table}
+
+\paragraph{Decision rules.}
+We fix the supervised head trained with seed 17. Mean, Product and Maximin aggregate the five individual support masses using the arithmetic mean, product and minimum, respectively. Ties favor larger nominal mass and then catalog order. The nominal-only rule uses catalog order for ties.
+
+\paragraph{Measured consequences.}
+Table~\ref{tab:route} shows that the shared rule gains 27 successes and loses six versus maximin. The difference is 1.00 percentage point with a paired 95\% interval of $[0.48,1.57]$ from 10,000 question resamples stratified by corpus. MuSiQue accounts for 16 of the 21 net gains. Normal coverage falls by 3.86 points. A dispatcher expecting few outages could reasonably choose a different policy. In a separate optimization comparison, pure policy gradient~\cite{reinforce} reaches 69.48--69.71\% joint coverage over three seeds and a hybrid reaches 70.24--70.43\%. This small spread motivates retaining the simpler matched scorer for the intervention comparison.
+
+\section{AgentDecision}
+\paragraph{From outcomes to descriptions.}
+When we cannot replay the workflow, a judge receives only $q$ and a set of plain-text skill descriptions $S$. We allow intermediate results to pass between agents, assume valid permissions and require every external operation to be listed. The judge returns a Boolean without seeing alternatives, source identifiers, tools' historical outcomes or the reference solution. We use the same interface across sources but retain each source's target semantics.
+
+\paragraph{Matched construction.}
+Every retained request has a positive and a negative candidate of equal size. For AgentSelect we use a panel-disjoint Part II test and replace a reference capability. For LiveMCPBench we resolve numbered tools uniquely and prefer substitutions on the same server. For BFCL we replace a called function with an offered distractor on multiple or parallel-multiple requests. For ToolRet we substitute within the same collection. For Schema-Guided Dialogue (SGD)~\cite{sgd} we contrast explicit first-turn intents within the service. For AgentSearchBench we sample an explicitly positive and negative description by hash from the single-agent validation ranking, excluding partially relevant teams.
+
+An alternative plan could solve a coverage task after a substitution. Conversely, a reference tool may fail to execute. For this reason we interpret the first four tracks as agreement with recorded coverage, SGD as intent matching and AgentSearchBench as agreement with an execution-derived judgment. None measures deployment reliability directly.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Source & Pairs & v2 & v3 & v3 F1\\\midrule
+AgentSelect &3,546&83.71&83.53&83.88\\
+LiveMCPBench &66&57.58&55.30&47.79\\
+BFCL &1,235&83.77&84.98&86.27\\
+ToolRet &345&72.32&72.75&73.30\\
+SGD &3,040&75.95&86.32&86.73\\
+AgentSearchBench &2,411&47.41&47.86&33.39\\
+CrossAction &238&84.45&94.75&94.78\\\bottomrule
+\end{tabular}
+\caption{Full AgentDecision evaluation. The middle columns are accuracies (\%) for two ModernBERT checkpoints. F1 treats acceptance as positive. All seven tracks have equal label counts by construction.}
+\label{tab:original}
+\end{table}
+
+\paragraph{Crossed actions.}
+For requests $q_x,q_y$ we construct panels $S_x=\{c,x\}$ and $S_y=\{c,y\}$. Both tasks require $c$. The first also requires $x$ and the second requires $y$. Each row and each column contains one positive. A deterministic function of only the request or only the team gets exactly two of four decisions right. A lexical comparison can still succeed, so we separately measure shortcut strength. CrossAction splits synthetic sectors into 50 training, ten development and twelve test sectors. We filter repeated normalized tasks and indistinguishable panels and retain a hashed reconstruction manifest.
+
+\paragraph{Closing the deletion loop.}
+We commission a separate AI writer to construct 60 new English blocks in twelve sectors, five per sector. We call this set Dock after its opening example. For each task, the union $U=S_x\cup S_y$ should suffice. Removing an optional skill should preserve approval and removing a required skill should reverse it. The two tasks share $U$ but exchange the safe deletion. We report individual decisions, triples with all three correct, and blocks with all six correct. A separate size-matched control adds a skill from the next sector to the incomplete panel. This probes a strategy that simply approves larger teams. These contracts are synthetic. We have no exhaustive independent human adjudication.
+
+\section{Training a local judge}
+\paragraph{Error diagnosis.}
+The original v3 encoder improves all-four accuracy on CrossAction from 68 to 97 of 119 blocks but still struggles with subtle operations. We first asked Jev 1.16 to categorize 500 training contrasts by scope, state change and opposite effects. These tags alter sampling probabilities, while the reference blocks supply all feasibility labels. On NearAction, a related synthetic test of 480 decisions, uniform and tagged replay both reach 87.29\%, compared with 85.00\% for v3. Adaptive replay reaches 88.75\%. Its advantage over uniform has a paired interval of $[-0.63,3.54]$ points. We cannot attribute the improvement to Jev tags alone.
+
+We next examine the data. Only 77 of 1,000 hard training requests combine a connective (and, after or then) with a token Jaccard overlap of at least 0.25 between the contrasting skills. On Dock the count is 90 of 120. We generate 943 additional crossed blocks using GLM-5.3-Flash, varying target, direction, effect and format. We collect 734 paraphrases, apply a same-generator consistency screen, exclude seven suspect batches identified during inspection, reject systematically misaligned paraphrase batches by character similarity and deduplicate requests. The curated pool retains 823 originals and 423 rewrites.
+
+This process increases the frequency of overlapping actions, but a simple rule ranking the two changed skills by Jaccard similarity to the question wins 92.52\% of curated pairs and only 65.00\% on Dock, counting ties as half. Semantic difficulty remains mismatched. The diagnostic informed the research direction and was inspected during development. It is a stress test, with no claim of a prospective blind evaluation.
+
+\paragraph{Optimization.}
+We combine 499 original blocks, 500 hard blocks, 500 recompositions with an extra required step and either the raw or curated additions. For each pair let $p$ and $n$ be logits for the positive and negative panels. The binary loss is
+\begin{equation}
+ L_{\rm bin}=\tfrac12[\phi(-p)+\phi(n)],\quad
+ \phi(z)=\log(1+\exp z).
+\end{equation}
+A positive ranking gap can hide two approvals. Writing $h=(p-n)/2$ and $b=(p+n)/2$, the smaller signed margin at zero threshold is $\min(p,-n)=h-|b|$. Both margins are strictly positive exactly when $h>|b|$. We test adding $\frac12\phi(1+|b|-h)$ to emphasize the weaker decision. This surrogate targets both signs during training. We calibrate the decision threshold separately.
+
+\paragraph{Backbones.}
+We continue v3 with rank-eight updates to all attention projections and train the classifier. Two other judges adapt the last twelve attention blocks of Qwen3-Reranker-0.6B and the last six of Qwen3-4B-Instruct-2507, respectively. We update query, value and output projections with rank eight and scale two. Each decoder projects the last real hidden state onto the difference between the yes and no output embeddings. Causal masking makes right padding invisible there. We sort and deduplicate skill strings. The encoder uses at most 224 tokens. The decoders reject prompts over 512 tokens.
+
+The encoder and reranker train for three epochs with peak learning rates $8\cdot10^{-5}$ and $10^{-4}$ and batches of 44 and 16 pairs. The larger decoder trains for one epoch on 550 sampled intact blocks with rate $6\cdot10^{-5}$ and six pairs per update. We use AdamW, gradient norm clipping at one and seed 291. Compute and data budgets differ across families. Comparisons within a family are more informative about the effect of training.
+
+\paragraph{Combining complementary errors.}
+We choose checkpoints by the mean of development accuracy and the fraction of requests with both decisions correct. Each single model uses a global threshold from $[-12,12]$ in steps of 0.1, except the original v3 which retains its released threshold. We then fit logistic regression on the real-valued scores of the curated judges. Only one panel is visible at inference. Duo combines the encoder and reranker. Trio adds the larger decoder. We cross-fit this last stage on 400 development pairs from NearAction and CrossAction. We partition ten shared development sectors into five folds, keeping each sector intact. The backbones have already used development labels for checkpoint selection. This procedure measures readout transfer conditional on those choices.
+
+Using one, two and three logits gives out-of-fold accuracy of 89.50, 92.25 and 93.38\%, respectively. Both candidates are correct for 79.25, 85.25 and 87.25\% of requests. We refit the coefficients on all development pairs and fix a probability threshold of one half. No Jev evaluation output enters this fit.
+
+\section{Evaluation}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\linewidth]{decisions.pdf}
+\caption{Left, a Dock contract with reversed safe deletions. Right, accuracy differences with paired 95\% bootstrap intervals. The horizontal line separates controlled action tests and sampled public sources. Averages hide reversals across these tasks.}
+\label{fig:effects}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & &\multicolumn{2}{c}{Encoder v3}&\multicolumn{2}{c}{Curated encoder}&\multicolumn{2}{c}{Duo}&\multicolumn{2}{c}{Trio}&\multicolumn{2}{c}{Jev 1.16}\\
+Source & Decisions & Acc.& F1 & Acc.& F1& Acc.& F1 & Acc.& F1& Acc.& F1\\\midrule
+\tableinput{results.tex}
+\bottomrule
+\end{tabular}
+\caption{Matched comparisons (\%). The first five rows are action tests. The remaining rows are length- and privacy-filtered subsets of Table~\ref{tab:original}. CrossAction appears in both tables. No rows are added to the original benchmark size.}
+\label{tab:main}
+\end{table*}
+
+\paragraph{Comparison protocol.}
+We compare Jev 1.16 and the local models on 2,136 decisions. The action tests comprise Dock, two earlier diagnostics (close actions and earlier sectors), NearAction and CrossAction. The other six sources are sampled by stable hash after excluding sensitive-looking text and long panels. We take up to 64 pairs per source. The filter excludes texts with over 4\% non-ASCII characters and caps combined request and candidate length at 1,240 characters per side. LiveMCPBench retains 30 pairs. The sample can favor short English tools. We preserve the earlier remote records for the two earlier tests. Other Jev calls use one task and one sorted team per invocation. The typed predicate asks whether all operations are available and uses a 0.5 cutoff. The prompts are specific to each model's interface. We compare systems as configured.
+
+We compute positive F1 and accuracy per track and give each track equal weight within a family. We bootstrap paired differences 5,000 times with whole sectors for Dock, earlier sectors, NearAction and CrossAction, whole services for SGD and collections for ToolRet. We resample requests elsewhere. NearAction and CrossAction share sector draws. Intervals describe sample variation conditional on fitted models. With few clusters, reused diagnostics and multiple comparisons, they are exploratory.
+
+\paragraph{When does specialization help?}
+Table~\ref{tab:main} and Fig.~\ref{fig:effects} show a strong advantage on NearAction. Trio gains 14.58 accuracy points over Jev, with interval $[10.00,18.54]$, and 12.49 F1 points. On CrossAction its 2.31-point accuracy lead has an interval spanning zero. On Dock, Trio improves over v3 by 14.58 points but trails Jev by 7.92 points, with a difference interval of $[-14.58,-2.50]$. A test written in a different style changes which system a dispatcher would prefer.
+
+On the five action tests, Trio minus Jev averages $+0.13$ accuracy points $[-2.40,2.60]$ and $-0.20$ F1 points $[-2.71,2.29]$. We have no pre-specified equivalence margin. On the six public subsets Trio averages 73.98\% accuracy and 66.62\% F1 against 72.51\% and 70.28\% for Jev. In particular, agreement with execution-derived labels remains below a constant classifier's 50\% accuracy. The low positive F1 there makes the failure especially consequential for systems that reject teams automatically.
+
+\paragraph{What training changes.}
+The curated encoder gains 6.25 accuracy points over v3 on Dock but loses 1.47 points on CrossAction. The paired penalty has no consistent benefit over binary loss. For the larger decoder the raw training condition slightly exceeds curated development quality. We keep the same curated training recipe across the three components to study fusion, without claiming it wins every comparison. Appendix~\ref{sec:ablate} provides the complete action ablation.
+
+\section{Testing actual changes to the skill list}
+\paragraph{The superset failure.}
+Under our contract, unused capabilities have no cost. If $T\subset S$ can satisfy a task, $S$ can follow the same plan. Trio violates this implication on 36 of 120 Dock requests when we check the two specified subsets. Jev has zero such violations. The triple excludes deletion of the shared skill $c$. The correction below examines all three deletions. Its 85.83\% accuracy on the individual two-skill decisions translates to just 51 perfect triples. Jev solves 105 triples. On the same two-skill test, the curated 4B judge ranks the positive higher on 113 of 120 requests but only classifies 78.33\% of individual panels correctly. Relative ranking leaves the acceptance boundary unresolved.
+
+\paragraph{A restricted correction.}
+For panels with three distinct skills, consider the rule
+\begin{equation}
+ \widehat f(q,S)=\max_{T\subseteq S,\ 2\leq |T|\leq3} f(q,T),
+\end{equation}
+where $f$ is the Boolean judge. We keep $f$ unchanged at other sizes. This is the smallest extension of the three-skill approvals that preserves every two-skill approval. Each approved subset forces its superset to be approved, and the maximum adds only those forced cases. The guarantee applies to this size transition alone. A false approval can also propagate.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+System & Full & False yes & Triple & Block\\\midrule
+Jev 1.16 &115&5&105&50\\
+Encoder &73&31&39&11\\
+Encoder + rule &109&44&68&24\\
+Duo &52&20&31&5\\
+Duo + rule &106&31&81&34\\
+Trio &68&14&51&14\\
+Trio + rule &104&21&86&36\\\bottomrule
+\end{tabular}
+\caption{Dock intervention counts. Full counts correct approvals of 120 unions. False yes counts erroneous approvals on 120 separate three-skill controls. Triple counts fully correct tasks out of 120 and Block requires both tasks out of 60 blocks. Encoder uses the curated adapter.}
+\label{tab:closure}
+\end{table}
+
+Table~\ref{tab:closure} shows that the correction raises Trio's balanced three-skill accuracy from 72.50\% to 84.58\%. A perfect triple now follows whenever both deletion decisions are correct. The gain is partly mechanical. Matched negatives expose seven additional false approvals and Jev still achieves 95.83\% balanced accuracy. The rule can even hurt the curated 4B judge alone, reducing accuracy from 82.08\% to 75.00\%. We therefore leave this optional correction disabled by default.
+
+\section{Limits and conclusion}
+\paragraph{Serving costs.}
+We measure 240 sequential Dock calls per model after warm-up on RTX 3090 GPUs, including tokenization and device transfers, excluding HTTP. Median and 95th percentile latencies in milliseconds are 3.58 and 3.69 for the curated encoder, 13.55 and 14.13 for Duo and 106.93 and 123.71 for Trio. Trio shared its GPU with another workload. The Jev endpoint median of 1,275.81 ms includes the network and service queue. These measurements describe observed deployment paths. They cannot isolate a hardware speedup. The optional correction can require four calls and is excluded from timing.
+
+\paragraph{Validity.}
+We use single-seed continuations, synthetic English blocks and balanced labels. The action sets share design conventions. Repeated inspection, weak synthetic labels, paraphrase families and potential pretraining overlap all limit generalization. The system assumes cooperation and ignores cost, conflicts and access policy. A real team may face other constraints. A requested effect can also be omitted from a perfectly capable agent's description. These factors help explain why the annotation target matters, but we cannot identify their separate causal effects from these data.
+
+\paragraph{Conclusion.}
+For executable modules, optimizing evidence shared across outages improves joint coverage at a measurable nominal cost. For descriptions, training on action reversals and combining local scores brings average action performance close to a general decision service. The remaining gap is visible in a simple intervention. A judge that can identify a necessary skill may still reject the same team when it receives an extra skill. Deployments should test these changes explicitly and verify consequential actions by execution.
+
+\clearpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+}
+\clearpage
+\onecolumn
+\appendix
+\section{Training contrasts and reproducibility}
+\label{sec:ablate}
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Dev. quality & Dock & Close actions & Earlier sectors & NearAction & CrossAction\\\midrule
+\tableinput{variants.tex}
+\bottomrule
+\end{tabular}
+\caption{Training ablations. Development quality averages accuracy and both-correct rate. Other columns are accuracies in percent. For Duo and Trio development values use out-of-fold readouts.}
+\end{table}
+\paragraph{Variants.}
+The modern family starts from v3, which uses a low-rank update to the v2 encoder. Small and large refer to the Qwen reranker and instruction model. Base denotes the starting checkpoint. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses curated additions with binary loss. Trap replaces 400 curated-recipe blocks per epoch with contrasts where inspection echoes an execution command. We reuse the clean condition for all ensemble components. The code stores per-candidate scores and thresholds, enabling new metrics without queries to a remote service.
+
+\paragraph{Numerical behavior.}
+The comparison tables use length-bucketed offline batches. Serving uses CUDA graphs with batch size one. On Dock, Trio and the curated encoder reproduced all offline decisions. Duo differed on two, the small decoder on three and the large decoder on seven. Reduced-precision scores near the cutoff can change under different batch shapes. We rescore both sides of the correction experiment with a common batch protocol. Consequently its counts can differ slightly from separate forward passes.
+
+\paragraph{Data and software.}
+The repository includes manifests, split builders, model updates, reconstruction instructions and original reports on routing and benchmark construction. The raw external sources remain subject to their own terms. Synthetic cases and numeric outputs are distributed for offline analysis. The local API requires no remote judge. We used the ARIS workflow for planning, manuscript preparation and claim review, with AI-assisted coding, writing and synthetic data generation.
+\end{document}

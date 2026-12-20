@@ -1,0 +1,16 @@
+{
+  "modern-base": -0.2,
+  "modern-bce": -0.1,
+  "modern-pair": -0.2,
+  "modern-clean": -0.5,
+  "modern-trap": -0.9,
+  "small-base": 4.0,
+  "small-bce": -0.3,
+  "small-pair": 0.3,
+  "small-clean": -0.1,
+  "large-clean": -0.6,
+  "large-base": -7.4,
+  "large-bce": -0.8,
+  "duo": 0.0,
+  "trio": 0.0
+}

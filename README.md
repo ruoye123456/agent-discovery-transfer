@@ -1,128 +1,82 @@
-# AgentDecision · Can this team do the job?
+# AgentDecision · Which skill can we remove?
 
-[English paper (PDF)](agentdecision/paper/main.pdf) · [Run the judge](agentdecision/#run-the-judge) · [Trained adapter](agentdecision/model/) · [Benchmark and reproduction](agentdecision/) · [All eight models](agentdecision/results/metrics.csv)
+[Read the paper (PDF)](paper/main.pdf) · [Run the judge](#run-the-judge) · [Benchmark](agentdecision/#data-sources) · [Model weights](agentdecision/frontier/artifacts/) · [Results](agentdecision/frontier/results/) · [Evidence review](paper/PAPER_CLAIM_AUDIT.md)
 
-A festival organizer asks an agent to **find Saturday’s schedule and post it to the fan group**. The agent can find the schedule and print it. Should a dispatcher accept the job?
+A rider asks an agent to **find a dock with two e-bikes and reserve one**. A team can locate the dock and check existing reservations. Can it take the job?
 
-Our model returns **false**. Swap the printer for a group-chat publisher and it returns **true**. Ask for a printed copy and both answers reverse. A retrieval score can order the two teams correctly even when a decision system accepts both. We measure each decision separately.
+**No.** Checking a reservation cannot create one. Change the task to checking an existing hold, and the same team is enough. A search engine can rank the best candidate first and still leave the dispatcher without an answer when only one team is available.
 
-## Follow-up · Training on subtle action differences
+AgentDecision takes a task and a set of free-text skills and returns **one Boolean**. It runs locally without a catalog or a history of similar tasks.
 
-[New adapters and training code](agentdecision/curriculum/) · [Results](agentdecision/curriculum/scores.csv) · [Paired intervals](agentdecision/curriculum/gains.csv) · [Paper, Appendix B](agentdecision/paper/main.pdf)
+| Research question | What we built | Main finding |
+|---|---|---|
+| Which tools can fail without losing evidence? | [A router that tests every single-tool outage](discovery/) | Joint coverage rose from 69.24% to **70.24%** across 2,100 executed retrieval problems. Nominal coverage fell by 3.86 points. |
+| How do we test whether a team is sufficient? | [10,881 matched requests across seven tracks](agentdecision/) | Every request has an equally sized positive and negative team. Crossed tasks make a team-only shortcut score exactly 50%. |
+| Can a local model recognize a missing operation? | [Three trained judges and a learned combination](agentdecision/frontier/) | Across five action tests, **Trio scored 92.16% accuracy and 92.15% F1**. Jev 1.16 scored 92.03% and 92.35%. |
 
-Jev 1.16 categorized 500 pairs of training operations by scope, state change and opposite effects. Those tags changed how often our local model trained on each pair. The original labels supplied supervision. Inference remains fully local.
+![The correct deletion depends on whether the user wants to check or create a reservation. A paired comparison shows where Trio gains and loses accuracy against Jev.](paper/decisions.png)
 
-| Diagnostic accuracy | Original v3 | Uniform replay | Tagged replay | Adaptive replay |
-|---|---:|---:|---:|---:|
-| Earlier sectors, 192 decisions | 90.10% | 89.06% | **91.15%** | 90.10% |
-| Earlier actions, 48 decisions | 72.92% | 79.17% | 79.17% | 79.17% |
-| NearAction, 480 additional decisions | 85.00% | 87.29% | 87.29% | **88.75%** |
+## Where does the local judge win?
 
-**Tagged** won on validation. **Adaptive** gained 3.75 points over v3 on NearAction, but its 1.46-point lead over uniform replay has a 95% interval spanning zero. All continuations lost accuracy on the original CrossAction test. We retain v3 as the general default. The following benchmark results refer to v3.
+Each cell gives **accuracy / positive F1** in percent. Each system sees a single candidate at a time. Duo combines ModernBERT with a 0.6B reranker. Trio adds a 4B instruction model. The final linear classifier learns from development examples, with five-fold evaluation grouped by industry.
 
-## What improved, and where does it fail?
+| Action test | Decisions | Original encoder | Duo | Trio | Jev 1.16 |
+|---|---:|---:|---:|---:|---:|
+| NearAction · similar operations | 480 | 85.00 / 84.81 | 91.25 / 91.50 | **93.75 / 93.90** | 79.17 / 81.41 |
+| CrossAction · held-out sectors | 476 | 94.75 / 94.78 | 94.96 / 94.96 | **96.85 / 96.82** | 94.54 / 94.47 |
+| Earlier sectors | 192 | 90.10 / 90.16 | 94.27 / 94.24 | 94.79 / 94.74 | 94.79 / 94.57 |
+| Dock · independently written scenarios | 240 | 71.25 / 71.84 | 82.92 / 83.53 | 85.83 / 85.95 | **93.75 / 93.45** |
+| Earlier close actions | 48 | 72.92 / 76.36 | 81.25 / 83.02 | 89.58 / 89.36 | **97.92 / 97.87** |
 
-We trained a ModernBERT judge that reads a request and one set of skill descriptions. It needs no catalog, past requests or remote model at inference. On **12 held-out synthetic sectors**, the fraction of four-decision blocks solved perfectly rose from **57.14% to 81.51%**. The merged model took **3.39 ms median** per request on a warmed RTX 3090, including tokenization and excluding HTTP.
+**The strongest gain is on NearAction.** Trio leads Jev by 14.58 accuracy points, with a paired 95% interval of +10.00 to +18.54. On Dock, Jev leads by 7.92 points. Across the five equally weighted tests the accuracy difference has an interval of −2.40 to +2.60 points. The means are close. We have no proof of equivalence. These are inspected synthetic diagnostics with no exhaustive human adjudication.
 
-Our benchmark contains **10,881 requests and 21,762 binary decisions**. Each request has one positive and one same-size negative panel. The meaning of a positive varies by source, so we report separate scores. Values below are percentages.
+[All 11 comparisons](agentdecision/frontier/results/scores.csv) · [Paired intervals](agentdecision/frontier/results/paired.csv) · [Macro averages](agentdecision/frontier/results/macro.csv) · [Training ablations](paper/variants.tex) · [Earlier Go model comparisons](decision/generalist/results/metrics.csv)
 
-| Evaluation | Decisions | What a Yes means | V2 accuracy | New accuracy | New Yes F1 |
-|---|---:|---|---:|---:|---:|
-| CrossAction | 476 | Covers the requested synthetic action | 84.45 | **94.75** | 94.78 |
-| SGD | 6,080 | Matches the stated service intent | 75.95 | **86.32** | 86.73 |
-| BFCL | 2,470 | Covers reference function names | 83.77 | 84.98 | 86.27 |
-| AgentSelect | 7,092 | Preserves the reference capabilities | 83.71 | 83.53 | 83.88 |
-| ToolRet | 690 | Contains the listed relevant tools | 72.32 | 72.75 | 73.30 |
-| LiveMCPBench | 132 | Contains the annotated tools | 57.58 | 55.30 | 47.79 |
-| AgentSearchBench | 4,822 | Received a positive execution judgment | 47.41 | **47.86** | 33.39 |
+## What happens when a team gains a skill?
 
-**The hardest problem is predicting execution.** On AgentSearchBench the model misses 1,781 positive examples and falls below a constant classifier’s 50% accuracy. A team can have unadvertised capabilities. A reference workflow can also have valid alternatives. Use the judge for screening and verify consequential operations separately.
+A team that can already complete a task should still be able to do so with an optional tool. We test the full team, then remove an optional skill and a required skill in separate calls. **All three answers must be correct.** A separate negative control adds an unrelated skill to an incomplete team.
 
-![Differences in accuracy with 95% paired bootstrap intervals. The clearest gains are on held-out actions and dialogue intents.](agentdecision/results/change.png)
+| System | Perfect triples ↑ | Incorrect approvals on controls ↓ |
+|---|---:|---:|
+| Trio | 51 / 120 | 14 / 120 |
+| Trio with subset checks | **86 / 120** | 21 / 120 |
+| Jev 1.16 | 105 / 120 | 5 / 120 |
 
-The last two rows are earlier diagnostics outside this benchmark. On 48 close-action decisions the model improved from 68.75% to 72.92%, just two extra correct answers. Jev 1.16 achieved 97.92% on those examples. [Archived remote comparisons](decision/generalist/results/metrics.csv) and [paired intervals](agentdecision/results/intervals.csv) show how much uncertainty remains.
-
-## What changed in training?
-
-* **Cross the requests and teams.** Each team is correct for one request and wrong for the other. A task-only or team-only shortcut gets exactly half the block right.
-* **Train the attention layers.** We updated 811,777 parameters with rank-eight LoRA and a classifier, then merged the update into the existing model. The first curriculum with ordinary binary cross-entropy already reached 92.44% on CrossAction.
-* **Test the proposed loss.** With the same LoRA configuration, adding a Brier term and a task–team interaction term gained 0.63 percentage points over binary cross-entropy on CrossAction. The interval includes zero. Five-fold validation by sector also found no consistent improvement from temperature scaling.
-
-[How the data were selected](agentdecision/#data-sources) · [Training and ablations](agentdecision/#training) · [Score your own model](agentdecision/#evaluate-another-model)
-
----
-
-# Earlier study · Which Tools Can an Agent Afford to Lose?
-
-[中文阅读](discovery/docs/README.zh-CN.md) · [Paper (PDF)](discovery/paper/main.pdf) · [Download the model and API](https://github.com/ruoye123456/agent-discovery-transfer/releases/download/v1.0.0/evidence-router-1.0.0.tar.gz) · [Reproduce the study](discovery/README.md)
-
-[Text-only skill judge](decision/generalist/) · [ModernBERT and MiniLM weights](https://github.com/ruoye123456/agent-discovery-transfer/releases/tag/skill-judge-v2.0.0) · [Go decision model comparisons](decision/generalist/results/metrics.csv) · [Earlier catalog model](decision/)
-
-**Two retrieval agents return the same four passages. If one tool goes offline, which agent still finds everything needed to answer the question?**
-
-We built a router that chooses four of eight local retrieval tools for each English question. It checks what evidence would survive the loss of any one selected tool. On 2,100 held-out questions, this rule kept all the required evidence in all five runs for **21 more questions** than a rule that optimizes the worst individual run. The trade-off was lower accuracy when every tool worked.
-
-## A failure hidden by the first result
-
-One MuSiQue question requires linking Sambas to Indonesia, Indonesia to a joint commission with East Timor, and East Timor to its president. Both toolkits initially find all three supporting passages. When title matching disappears, one toolkit loses the passage that places Sambas in Indonesia. The other uses a tool that searches for question terms still missing from the retrieved text. It recovers that passage on its fourth step.
-
-![Both toolkits start with passages 19, 7, 12 and 18. Without title matching, only shared evidence routing retains passage 7.](discovery/docs/replay-en.svg)
-
-The numbers are passage IDs in retrieval order. The last column counts successes in the normal run and all four single-tool removals. This is the first MuSiQue win in test order. The [paper’s case study](discovery/paper/cases.tex) also examines a loss.
-
-## How the router decides
-
-1. **Try the alternatives.** Eight modules give 70 four-tool combinations. We run each combination normally, then start over four times, disabling a different tool each time. Reusing identical configurations reduces 350 runs to 126.
-2. **Find the common evidence.** A question has one annotated set of required passages. All five runs succeed exactly when their intersection contains that set.
-3. **Choose before seeing the answer.** A learned passage scorer estimates how likely the required set is to lie inside each intersection. The router chooses the highest-scoring toolkit and returns its five retrieval paths.
-
-![In the MuSiQue example, passages 7, 12 and 19 survive all five runs. Deep Sets supplies weights for three pairs and one triple. Their products sum to the toolkit score.](discovery/docs/overview-en.svg)
-
-**Reading the figure.** Each filled circle marks a retrieved passage. Only 7, 12 and 19 appear in every row. The model considers support sets of two to four passages, so this intersection allows three pairs and one triple. It multiplies the learned weights within each set and adds the four products. At inference time, the router has no labels telling it which passages are required.
-
-**Maximin** scores the weakest run, even if different runs rely on different passages. **Shared evidence** scores only the sets that survive every run.
-
-## What improved, and what it cost
-
-We tested 700 questions each from HotpotQA, 2WikiMultiHopQA and MuSiQue using internal splits of public development data. Every row below uses the **same supervised passage scorer**. Only the toolkit selection rule changes.
-
-| Selection rule | All tools working | Average after one removal | All five runs succeed |
-| --- | ---: | ---: | ---: |
-| Optimize the nominal run | **79.90%** | 59.30% | 34.19% |
-| Maximize the five-run average | 79.48% | **76.01%** | 68.24% |
-| Maximin | 77.52% | 74.77% | 69.24% |
-| Shared evidence | 73.67% | 72.55% | **70.24%** |
-
-Against Maximin, shared evidence gained 27 questions and lost 6. The net gain was **1.00 percentage point** (paired 95% bootstrap interval 0.48–1.57). Normal success fell by **3.85 points**. MuSiQue accounted for 16 of the 21 net wins. [Full results](discovery/results/scores.csv) · [Paired comparisons](discovery/results/paired.csv)
-
-**Which setting should I use?** If every single-tool outage must be covered, the released service defaults to `robust_weight=1`. If normal performance also matters, `0.5` achieved 80.33% normal and 68.71% joint success in the [weight sweep](discovery/results/tradeoff.csv). The release uses a different checkpoint trained with supervision and REINFORCE. It tied the supervised reference at 70.24% joint success.
+The optional rule accepts a three-skill team if any two-skill subset passes. It fixes contradictions but propagates some mistakes and can require four calls. It is disabled by default. [Deletion tests](agentdecision/frontier/results/deletion.csv) · [Matched controls](agentdecision/frontier/results/closure.csv)
 
 ## How this relates to other work
 
-These papers study different tasks. The numerical comparisons above come from our controlled experiment. The table below compares what each approach lets a user decide.
+[AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) evaluates recommendation. Our matched tests ask whether each proposed team clears an acceptance threshold. [AgentSearchBench](https://arxiv.org/abs/2604.22436) supplies execution-derived judgments. The difference matters because satisfying a listed capability and successfully executing a task can disagree.
 
-| Related research | Question it addresses | What this project adds |
-| --- | --- | --- |
-| [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) | Which agent profile matches a request? | We execute candidate configurations and show exactly which evidence each removal loses or recovers. |
-| [ToolRobustBench](https://arxiv.org/abs/2608.23635) | Where do perturbations disrupt tool use? | We use removal outcomes to choose a toolkit before an outage occurs. |
-| [Scoring a Set, Not Summing Passage Scores](https://arxiv.org/abs/2607.05712) | Which passages are useful together? | We score the passages shared across multiple executions of the same toolkit. |
+The original benchmark contains **21,762 decisions** from AgentSelect, AgentSearchBench, LiveMCPBench, BFCL, ToolRet, SGD and CrossAction. The newer comparison covers **2,136 decisions**, including CrossAction and filtered subsets of the six public sources. The counts overlap. We report the [full encoder evaluation](agentdecision/results/metrics.csv) separately.
 
-**Scope.** This works when a directory can simulate local modules over supplied documents. A shared encoder failure is outside the experiment. We measure retrieval of annotated evidence, not final answer accuracy. If different evidence sets can each support a correct answer, the intersection rule can be too strict.
+Across the six public subsets, Trio averages 73.98% accuracy and 66.62% F1. Jev averages 72.51% and 70.28%. On the AgentSearchBench subset Trio reaches just **45.31% accuracy and 14.63% F1**. Use these models for screening. Verify permissions, execution and consequential actions separately.
 
-## Run locally
+## Run the judge
 
-From the repository root, with [uv](https://docs.astral.sh/uv/). The bundled CPU model requires no GPU or API key.
+The fast encoder works on CPU or CUDA. Start at the repository root with uv. Skip the download if the v2 base is already extracted.
 
 ```bash
-uv sync --locked
-uv run --locked python -m discovery.tests.smoke
-uv run --locked uvicorn discovery.inference.api:app --host 127.0.0.1 --port 8000
+bash decision/generalist/download.sh modern
+uv sync --locked --project decision/generalist
+py=decision/generalist/.venv/bin/python
+"$py" -m agentdecision.frontier.export
+SKILL_MODEL=dist/generalist/modern-clean "$py" -m uvicorn decision.generalist.service:app --host 127.0.0.1 --port 8894
 ```
-
-Open [the API docs](http://127.0.0.1:8000/docs) or try the [sample question](discovery/example.json) in another shell.
 
 ```bash
-curl -fsS http://127.0.0.1:8000/v1/route -H 'Content-Type: application/json' --data-binary @discovery/example.json
+curl -sS http://127.0.0.1:8894/decide -H 'Content-Type: application/json' \
+  -d '{"task":"Find the nearest dock with two electric bikes and put one of them aside for me for ten minutes.","skills":["Locate the closest station meeting a specified e-bike inventory threshold.","Read the rider\u0027s existing reservation status at a station."]}'
 ```
 
-[Model card](discovery/MODEL_CARD.md) · [Inference code](discovery/inference/) · [Training](discovery/training/) · [Evaluation](discovery/evaluation/) · [Earlier study on agent reuse bias](agentselect/)
+The encoder returns `false`. Replace the second skill with `Create a ten-minute reservation for an available cycle at a station.` and it returns `true`.
+
+| Local choice | Median / p95 | Use |
+|---|---:|---|
+| [Curated encoder](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 ms | Fast screening |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 ms | Two local models |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 106.93 / 123.71 ms | Highest action average among our tested systems |
+
+Warmed RTX 3090, 240 sequential Dock calls per model including tokenization and excluding HTTP. Trio shared its GPU with another workload. Jev's observed endpoint median was 1,275.81 ms including network and queue time. These timings describe different serving environments.
+
+[Reproduce training and evaluation](agentdecision/frontier/) · [Tool routing model](discovery/#quick-start) · [Earlier tag-based training](agentdecision/curriculum/) · [Research workflow and sources](paper/) · [Agent reuse study](agentselect/)

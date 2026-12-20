@@ -28,3 +28,11 @@ agentdecision/paper/*.blg
 agentdecision/paper/*.log
 agentdecision/paper/*.out
 agentdecision/paper/*.brf
+
+paper/PAPER_CLAIM_AUDIT.json
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.brf

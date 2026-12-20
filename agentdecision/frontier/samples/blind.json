@@ -1,0 +1,446 @@
+{
+  "bicycle sharing": [
+    [
+      "Find the nearest dock with two electric bikes and tell me whether a hold is already in place there for me.",
+      "Find the nearest dock with two electric bikes and put one of them aside for me for ten minutes.",
+      "Locate the closest station meeting a specified e-bike inventory threshold.",
+      "Read the rider's existing reservation status at a station.",
+      "Create a ten-minute reservation for an available cycle at a station."
+    ],
+    [
+      "Identify the bicycle I rode this morning and take it out of circulation.",
+      "Identify the bicycle I rode this morning and put it back into circulation.",
+      "Resolve a rider's dated trip history to a fleet serial number.",
+      "Suspend further rentals for a specified fleet unit.",
+      "Restore a fleet unit to the pool available for hire."
+    ],
+    [
+      "Pull the docking log for the busiest station yesterday and deliver it as a spreadsheet in Excel's native workbook format.",
+      "Pull the docking log for the busiest station yesterday and deliver it as tab-separated plain text.",
+      "Retrieve the full event history of the highest-volume station for a given day.",
+      "Write a supplied event table to an XLSX file.",
+      "Write a supplied event table to a TSV file."
+    ],
+    [
+      "Locate the shift covering the riverside docks tonight and let Pat see its roster without being able to make edits.",
+      "Locate the shift covering the riverside docks tonight and let Pat change staff assignments on its roster.",
+      "Look up a redistribution shift by neighborhood and time.",
+      "Grant read-only access to a shift's personnel list.",
+      "Grant a named user permission to modify the personnel list for a shift."
+    ],
+    [
+      "Use the latest depot count to identify the fullest depot, then move five spare batteries from there to the central store.",
+      "Use the latest depot count to identify the fullest depot, then move five spare batteries there from the central store.",
+      "Rank depots by on-hand stock in the most recent inventory snapshot.",
+      "Return replacement power packs from a selected depot to central storage.",
+      "Dispatch replacement power packs from central storage to a selected depot."
+    ]
+  ],
+  "seed preservation": [
+    [
+      "Trace the bean sample donated by Pine Farm last May and check whether it is cleared for distribution.",
+      "Trace the bean sample donated by Pine Farm last May and give it clearance for distribution.",
+      "Identify a germplasm accession from crop, donor and acquisition date.",
+      "Inspect the current release authorization of an accession.",
+      "Authorize an accession for release to growers."
+    ],
+    [
+      "Find the oldest pea lot in cold storage and print a label with its code in raised dots.",
+      "Find the oldest pea lot in cold storage and print a label with its code as a QR symbol.",
+      "Look up the earliest stored batch of a chosen crop and its identifier.",
+      "Emboss an accession identifier in Braille on adhesive stock.",
+      "Produce adhesive labels encoding an accession identifier as a QR code."
+    ],
+    [
+      "Get the list of wheat varieties collected in June and make it visible to registered researchers only.",
+      "Get the list of wheat varieties collected in June and make it visible to anyone, even without an account.",
+      "Compile a cultivar list by species and collection month.",
+      "Publish a supplied catalog inside a portal reserved for registered researchers.",
+      "Publish a supplied catalog on the unrestricted public website."
+    ],
+    [
+      "Track down the newest sample from the delta and exclude it from future exchange offers.",
+      "Track down the newest sample from the delta and include it in future exchange offers.",
+      "Retrieve the most recently acquired lot from a geographic region.",
+      "Remove a lot from the recurring seed swap list.",
+      "Enroll a lot in the recurring seed swap list."
+    ],
+    [
+      "Retrieve the latest viability figures for rye and use them to overwrite the current entry in the central register.",
+      "Retrieve the latest viability figures for rye and add them as a separate entry in the central register.",
+      "Fetch the most recent germination test results for a crop.",
+      "Replace the contents of an existing master database observation in place.",
+      "Insert an additional observation in the master database, retaining prior records."
+    ]
+  ],
+  "planetarium programming": [
+    [
+      "Find this weekend's last show about Saturn and check whether the dome is booked for it.",
+      "Find this weekend's last show about Saturn and book the dome for it.",
+      "Identify the final screening in a date range by astronomical topic.",
+      "Read the auditorium reservation status of a screening.",
+      "Reserve the auditorium for a screening."
+    ],
+    [
+      "Fetch the presentation used for the most recent school visit and run it on the operator's preview monitor.",
+      "Fetch the presentation used for the most recent school visit and run it on the projection dome for the audience.",
+      "Retrieve the media package associated with the latest school group event.",
+      "Play a media package on the private control-room display.",
+      "Play a media package through the main auditorium projection system."
+    ],
+    [
+      "Look up the next comet talk and have it start fifteen minutes later than planned.",
+      "Look up the next comet talk and have it start fifteen minutes earlier than planned.",
+      "Find the next scheduled lecture on a specified celestial phenomenon.",
+      "Reschedule a lecture to begin later by a supplied interval.",
+      "Reschedule a lecture to begin earlier by a supplied interval."
+    ],
+    [
+      "Pull the seat map for tonight's sold-out screening and send it to the ushers as a vector graphic in SVG.",
+      "Pull the seat map for tonight's sold-out screening and send it to the ushers as a PNG image.",
+      "Obtain the seating diagram for a full-capacity session on a specified evening.",
+      "Transmit diagrams to the usher team as SVG attachments.",
+      "Transmit diagrams to the usher team as PNG attachments."
+    ],
+    [
+      "Identify the astronomy club that attended yesterday and let it reserve a private viewing just once.",
+      "Identify the astronomy club that attended yesterday and let it reserve private viewings indefinitely.",
+      "Resolve a visit date to the attending club's membership account.",
+      "Issue a single-use private-session booking entitlement.",
+      "Issue a standing private-session booking entitlement with no expiration."
+    ]
+  ],
+  "software localization": [
+    [
+      "Open the French resource bundle from the last stable build and check which strings are locked.",
+      "Open the French resource bundle from the last stable build and lock all its strings.",
+      "Load a locale's message catalog from the latest production release.",
+      "Enumerate entries in a catalog that currently prohibit edits.",
+      "Apply write protection to every entry in a catalog."
+    ],
+    [
+      "Locate the glossary for the mobile checkout screen and let the vendor propose terminology changes for approval.",
+      "Locate the glossary for the mobile checkout screen and give the vendor authority to approve proposed terminology changes.",
+      "Resolve an application screen to its associated terminology database.",
+      "Assign the vendor a contributor role for submitting suggestions.",
+      "Assign the vendor an approval-only role with final sign-off rights."
+    ],
+    [
+      "Retrieve the Spanish text for the onboarding flow and package it as a GNU gettext source catalog.",
+      "Retrieve the Spanish text for the onboarding flow and package it as a compiled GNU gettext binary catalog.",
+      "Collect translated messages by language and interface flow.",
+      "Generate a PO source artifact from supplied messages.",
+      "Generate an MO binary artifact from supplied messages."
+    ],
+    [
+      "Find the two translation memories for the travel app and copy entries from staging into production.",
+      "Find the two translation memories for the travel app and copy entries from production into staging.",
+      "Resolve an application to its paired live and test translation stores.",
+      "Promote entries from the test store to the live store.",
+      "Refresh the test store with entries taken from the live store."
+    ],
+    [
+      "Find the German version of the checkout warning and restore the previous wording in its place.",
+      "Find the German version of the checkout warning and show me the previous wording without changing the current version.",
+      "Look up a localized message identifier by screen, language and description.",
+      "Roll back the active message to its preceding revision without displaying its text.",
+      "Read a message's preceding revision without modifying the active entry."
+    ]
+  ],
+  "community fabrication lab": [
+    [
+      "Identify the last laser-cutting job I submitted and tell me whether it is paused.",
+      "Identify the last laser-cutting job I submitted and put it on pause.",
+      "Look up the latest job ID for a member and machine type.",
+      "Read whether processing is suspended for a job.",
+      "Suspend processing of a queued fabrication job."
+    ],
+    [
+      "Get the design used for yesterday's badge workshop and produce an outline for a cutter in DXF format.",
+      "Get the design used for yesterday's badge workshop and produce a mesh for a printer in STL format.",
+      "Retrieve the design asset attached to a workshop by name and date.",
+      "Convert a design into a DXF cutting contour.",
+      "Convert a design into a triangulated STL model."
+    ],
+    [
+      "Find the member who finished the lathe course first this month and grant access to the lathe during staffed hours only.",
+      "Find the member who finished the lathe course first this month and grant round-the-clock access to the lathe.",
+      "Identify the earliest course graduate in a given month and subject.",
+      "Enable machine access limited to supervised opening times.",
+      "Enable unrestricted 24-hour access to a specified machine."
+    ],
+    [
+      "Locate the newest roll of blue filament and debit 200 grams from its recorded balance.",
+      "Locate the newest roll of blue filament and credit 200 grams to its recorded balance.",
+      "Identify the most recently received spool of a specified color.",
+      "Decrease the inventory weight for a selected spool by a supplied amount.",
+      "Increase the inventory weight for a selected spool by a supplied amount."
+    ],
+    [
+      "Find the milling machine with the longest queue and move my job to the front of that queue.",
+      "Find the milling machine with the longest queue and move my job to the back of that queue.",
+      "Identify the busiest mill by number of pending jobs.",
+      "Promote a member's pending job to first position on a mill.",
+      "Demote a member's pending job to last position on a mill."
+    ]
+  ],
+  "apiary management": [
+    [
+      "Trace the hive that supplied the latest honey batch and check whether a visit has been arranged for next week.",
+      "Trace the hive that supplied the latest honey batch and arrange a visit to it next week.",
+      "Resolve the latest harvest lot to its source colony.",
+      "Query existing inspection appointments for a colony and week.",
+      "Create a colony inspection appointment in a specified week."
+    ],
+    [
+      "Get last month's hive scale readings from the hill site and save the individual measurements to a CSV file.",
+      "Get last month's hive scale readings from the hill site and save a line chart of them as a PDF.",
+      "Retrieve time-stamped colony weight observations by site and month.",
+      "Export the raw observations as comma-delimited records.",
+      "Export an observation series as a PDF trend plot."
+    ],
+    [
+      "Identify the keeper assigned to the orchard and let them view the harvest ledger without editing it.",
+      "Identify the keeper assigned to the orchard and let them enter new records into the harvest ledger.",
+      "Find the staff account responsible for a named apiary.",
+      "Grant an account read-only privileges on the yield register.",
+      "Grant an account append privileges on the yield register."
+    ],
+    [
+      "Look up the hive with the biggest weight gain this week and turn on daily scale reports for it.",
+      "Look up the hive with the biggest weight gain this week and turn off daily scale reports for it.",
+      "Rank colonies by net mass change over the current week.",
+      "Subscribe a colony to recurring daily weighing summaries.",
+      "Unsubscribe a colony from recurring daily weighing summaries."
+    ],
+    [
+      "Pull the location of the most recently installed hive and send its coordinates privately to the landowner.",
+      "Pull the location of the most recently installed hive and post its coordinates in the beekeeping club's shared channel.",
+      "Retrieve the GPS position of the newest colony installation.",
+      "Deliver a coordinate pair by direct message to the property owner.",
+      "Publish a coordinate pair in the association's group chat."
+    ]
+  ],
+  "genealogy research": [
+    [
+      "From the parish ledger, locate the earliest entry for Ada Bell. Link it to her family tree as supporting evidence.",
+      "From the parish ledger, locate the earliest entry for Ada Bell. Remove its link to her family tree.",
+      "Search church registers for the first record under a given name.",
+      "Attach an identified source citation to a person's pedigree.",
+      "Detach an identified source citation from a person's pedigree."
+    ],
+    [
+      "Which cousins did the last import bring in? Send each of them an invitation to collaborate.",
+      "Which cousins did the last import bring in? Tell me which of them have already accepted an invitation to collaborate.",
+      "Return profiles of relatives of a specified relationship type from the latest data load.",
+      "Dispatch genealogy workspace invitations to selected profiles.",
+      "Retrieve invitation acceptance states for selected profiles."
+    ],
+    [
+      "Find my grandmother's latest family chart and provide a file I can import into another genealogy app as GEDCOM.",
+      "Find my grandmother's latest family chart and provide a file I can hang on the wall as a printable PDF.",
+      "Retrieve a relative's newest ancestry graph.",
+      "Serialize pedigree relationships to a GEDCOM exchange file.",
+      "Render an ancestry graph as a poster-size PDF."
+    ],
+    [
+      "Locate all living people on my father's branch and hide their birth dates from visitors.",
+      "Locate all living people on my father's branch and reveal their birth dates to visitors.",
+      "List the surviving members of a specified parental lineage.",
+      "Conceal date-of-birth fields on selected public profiles.",
+      "Expose date-of-birth fields on selected public profiles."
+    ],
+    [
+      "Which tree did I edit last? Give my sister permission to comment there without letting her change any facts.",
+      "Which tree did I edit last? Let my sister correct the facts there herself.",
+      "Identify the pedigree most recently modified by a user.",
+      "Give a relative comment-only rights on a pedigree.",
+      "Give a relative direct editing rights for biographical fields on a pedigree."
+    ]
+  ],
+  "wildlife observation network": [
+    [
+      "Bring up the newest unverified owl sighting and mark it as confirmed.",
+      "Bring up the newest unverified owl sighting and dismiss it as a misidentification.",
+      "Retrieve the latest pending observation for a species.",
+      "Validate a submitted species identification.",
+      "Reject a submitted species identification as incorrect."
+    ],
+    [
+      "Get last week's heron sightings for the marsh and put them on an interactive web map.",
+      "Get last week's heron sightings for the marsh and give me a static map as a JPEG.",
+      "Fetch geotagged records by bird, wetland and week.",
+      "Publish a zoomable browser map with a marker for each record.",
+      "Render supplied locations to a fixed JPEG map image."
+    ],
+    [
+      "Identify our most active volunteer this spring and tell me whether they have permission to moderate sightings.",
+      "Identify our most active volunteer this spring and give them permission to moderate sightings.",
+      "Rank contributors by report volume for a season.",
+      "Read a contributor's current observation-review privileges.",
+      "Assign a contributor the observation-review role."
+    ],
+    [
+      "Get the latest bat count for East Cave and add it to the regional tally.",
+      "Get the latest bat count for East Cave and subtract it from the regional tally.",
+      "Retrieve the most recent survey result for a specified cave and species.",
+      "Increment the district census total by a supplied count.",
+      "Decrement the district census total by a supplied count."
+    ],
+    [
+      "Identify which observation stations went offline overnight and notify just the coordinators responsible for those stations.",
+      "Identify which observation stations went offline overnight and broadcast their names to the whole volunteer network.",
+      "List field stations that lost connectivity during a given time window.",
+      "Send a station list privately to the corresponding area supervisors.",
+      "Circulate a station list to every participant in the network."
+    ]
+  ],
+  "craft cheese maturation": [
+    [
+      "Which wheels have spent six months in cellar two? Release them for sale.",
+      "Which wheels have spent six months in cellar two? Show me whether they are already released for sale.",
+      "List cheese wheels by aging room and elapsed maturation period.",
+      "Clear specified batches for commercial distribution.",
+      "Read the commercial clearance flag on specified batches."
+    ],
+    [
+      "Find the lot made from Tuesday's milk and move its stock record from the aging room to the tasting room.",
+      "Find the lot made from Tuesday's milk and move its stock record from the tasting room to the aging room.",
+      "Trace a milk intake date to the resulting production lot.",
+      "Record an inventory transfer out of maturation into sampling.",
+      "Record an inventory transfer out of sampling into maturation."
+    ],
+    [
+      "Pull up the current grading sheet for the oldest batch and put my initials on it as the first reviewer.",
+      "Pull up the current grading sheet for the oldest batch and sign it off with my final authorization.",
+      "Open the latest assessment form for the earliest production lot.",
+      "Apply a preliminary examiner's endorsement to an assessment form.",
+      "Apply a final approver's signature to an assessment form."
+    ],
+    [
+      "Retrieve the rind photos for the latest inspection and bundle the original files into a ZIP archive.",
+      "Retrieve the rind photos for the latest inspection and put thumbnails together on a single PDF contact sheet.",
+      "Obtain the images attached to the most recent quality check.",
+      "Compress intact images into one ZIP package.",
+      "Lay out reduced image previews on one PDF page."
+    ],
+    [
+      "Find all lots from our first run this month and extend their scheduled aging periods by two weeks.",
+      "Find all lots from our first run this month and shorten their scheduled aging periods by two weeks.",
+      "Identify all batches from the earliest production session in a month.",
+      "Postpone maturation end dates by a specified number of days.",
+      "Set maturation end dates earlier by a specified number of days."
+    ]
+  ],
+  "transit fare cards": [
+    [
+      "Look up the card I used on the tram this morning and find out if it refills automatically.",
+      "Look up the card I used on the tram this morning and activate automatic refills on it.",
+      "Resolve a rider's trip time and mode to a fare medium identifier.",
+      "Query the stored auto-reload setting of a fare medium.",
+      "Enroll a fare medium in automatic balance replenishment."
+    ],
+    [
+      "Get my two most recently issued passes and transfer the balance from the older one to the newer one.",
+      "Get my two most recently issued passes and transfer the balance from the newer one to the older one.",
+      "Retrieve a rider's two latest fare cards in issue order.",
+      "Migrate stored funds from the earlier-issued card to the more recent card.",
+      "Move stored funds from the more recent card back onto the earlier-issued card."
+    ],
+    [
+      "Find the card registered to my youngest child and add a ticket good for just one ride.",
+      "Find the card registered to my youngest child and add a ticket good for unlimited rides today.",
+      "Identify the fare card of the youngest dependent on a household account.",
+      "Load a single-journey entitlement onto a rider's card.",
+      "Load an unrestricted calendar-day travel pass onto a rider's card."
+    ],
+    [
+      "Locate my last fare dispute and withdraw it.",
+      "Locate my last fare dispute and check whether it has already been withdrawn.",
+      "Find a passenger's most recent charge challenge.",
+      "Rescind an existing charge challenge.",
+      "Read the current cancellation status of a charge challenge."
+    ],
+    [
+      "Pull the usage history of our company passes for April and send a separate statement to each pass holder.",
+      "Pull the usage history of our company passes for April and send one combined statement to the finance office.",
+      "Retrieve monthly trip records across an employer's fare accounts.",
+      "Generate and deliver individualized travel summaries to the respective riders.",
+      "Generate and deliver a consolidated travel summary to corporate finance."
+    ]
+  ],
+  "geological specimen exchange": [
+    [
+      "Find the oldest uncatalogued fossil in the latest shipment and give it a permanent museum number.",
+      "Find the oldest uncatalogued fossil in the latest shipment and give it a temporary intake number.",
+      "Select the geologically earliest unregistered specimen from the newest delivery.",
+      "Assign a permanent accession identifier to a specimen.",
+      "Assign a provisional receiving identifier to a specimen."
+    ],
+    [
+      "Look up the mineral I borrowed last Friday and ask the lender for more time.",
+      "Look up the mineral I borrowed last Friday and see whether the lender has granted me more time.",
+      "Resolve a borrower's checkout date to the item on loan.",
+      "Submit a renewal request to the owning collection.",
+      "Read the owning collection's decision on a renewal request."
+    ],
+    [
+      "Bring up the newest scan of the meteorite and export its surface as an OBJ model.",
+      "Bring up the newest scan of the meteorite and export the unconnected points as a PLY file.",
+      "Load the most recent 3D capture of a specified specimen.",
+      "Generate a Wavefront OBJ mesh from scan data.",
+      "Generate a PLY point cloud without faces from scan data."
+    ],
+    [
+      "Identify the specimens on loan to River College and return ownership of their catalog records to our museum.",
+      "Identify the specimens on loan to River College and hand ownership of their catalog records over to the college.",
+      "List the items currently lent to a named institution.",
+      "Reclaim administrative ownership of selected entries for the home museum.",
+      "Transfer administrative ownership of selected entries to the borrowing institution."
+    ],
+    [
+      "Find the mineral case with the most vacant slots and reserve two of those spaces for incoming specimens.",
+      "Find the mineral case with the most vacant slots and see how many of those spaces are already reserved for incoming specimens.",
+      "Rank display cabinets by number of physically empty positions.",
+      "Block a specified number of cabinet positions for future arrivals.",
+      "Count existing holds on cabinet positions allocated to future arrivals."
+    ]
+  ],
+  "orchestral instrument lending": [
+    [
+      "Find the viola I had last season and put my name on its waiting list.",
+      "Find the viola I had last season and take my name off its waiting list.",
+      "Resolve instrument type and past loan season to a specific asset.",
+      "Register a borrower in an instrument's reservation queue.",
+      "Remove a borrower from an instrument's reservation queue."
+    ],
+    [
+      "Which student has the oldest bassoon loan? Send the overdue notice to their guardian rather than to the student.",
+      "Which student has the oldest bassoon loan? Send the overdue notice to the student rather than to their guardian.",
+      "Identify the longest-standing borrower for a specified instrument family.",
+      "Deliver a late-return reminder directly to a borrower's registered parent.",
+      "Deliver a late-return reminder directly to the borrower."
+    ],
+    [
+      "Find the most recent loan agreement for my oboe and check that my signature is on it.",
+      "Find the most recent loan agreement for my oboe and put my electronic signature on it.",
+      "Retrieve a player's latest rental contract for an instrument type.",
+      "Verify the presence of the borrower's signature on a contract.",
+      "Apply the borrower's electronic signature to a contract."
+    ],
+    [
+      "Retrieve the condition reports for all cellos lent out last term and generate an audio reading of each one.",
+      "Retrieve the condition reports for all cellos lent out last term and generate a large-print copy of each one.",
+      "Fetch inspection notes by instrument type and academic loan term.",
+      "Synthesize individual spoken recordings from supplied text records.",
+      "Produce individual paper documents with enlarged type from supplied text records."
+    ],
+    [
+      "Find the practice room currently assigned to the brass section and authorize Maya to enter by herself.",
+      "Find the practice room currently assigned to the brass section and authorize Maya to enter only when accompanied by a tutor.",
+      "Resolve an ensemble section to its current rehearsal space.",
+      "Grant a named player independent entry rights for a rehearsal space.",
+      "Grant a named player instructor-escorted entry rights for a rehearsal space."
+    ]
+  ]
+}
