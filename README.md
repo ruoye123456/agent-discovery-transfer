@@ -8,13 +8,20 @@ AgentDecision asks whether **one proposed team can perform every operation in a 
 
 **82.83% accuracy · 82.90% F1 · 1,456 decisions shared with five Go models** — our local ModernBERT encoder leads on this comparison.
 
-| Local choice | Median / p95 | Use |
-|---|---:|---|
-| [Curated encoder](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 ms | Fast screening |
-| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 ms | Two local models |
-| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 106.93 / 123.71 ms | Highest action average among our tested systems |
+| Model | Timing scope | Median (ms) | p95 (ms) |
+|---|---|---:|---:|
+| [ModernBERT (curated)](agentdecision/frontier/artifacts/modern-clean.safetensors) | Local inference | 3.58 | 3.69 |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | Local inference | 13.55 | 14.13 |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio) | Local inference | 106.93 | 123.71 |
+| Jev 1.16 | Go endpoint | 384.92 | Not reported |
+| Jev 1.14 | Go endpoint | 388.53 | Not reported |
+| GPT-6 Luna Decision | Go endpoint | 472.54 | Not reported |
+| Gemini Decision 2 | Go endpoint | 562.11 | Not reported |
+| Gemini Decision 1 | Go endpoint | 613.53 | Not reported |
 
-Warmed RTX 3090, 240 sequential Dock calls per model including tokenization and excluding HTTP. Trio shared its GPU with another workload. The Go endpoint medians on the separate 1,456-decision comparison were 384.92 ms for Jev 1.16, 388.53 ms for Jev 1.14, 472.54 ms for GPT-6 Luna Decision, 562.11 ms for Gemini Decision 2 and 613.53 ms for Gemini Decision 1. Remote measurements include network and queue time, so they cannot establish a hardware speedup.
+**Local inference** covers 240 sequential Dock calls per model on a warmed RTX 3090, including tokenization and excluding HTTP. Trio shared its GPU with another workload.
+
+**Go endpoint latency** includes network and queue time on a separate set of [1,456 decisions](agentdecision/frontier/results/go_comparison.csv). The pooled results report only the median. Different inputs and timing scopes prevent interpreting these ratios as hardware speedups.
 
 **Checkout is down. The top-ranked team can find the faulty release and preview a rollback. Should the dispatcher hand it the recovery job?**
 

@@ -8,13 +8,20 @@ AgentDecision 研究**一个候选团队能否完成请求中的全部操作**�
 
 **准确率 82.83% · F1 为 82.90% · 与五个 Go 模型同题评测，共 1,456 次判决**。我们的本地 ModernBERT 编码器在这组对比中领先。
 
-| 本地模型 | 中位数 / p95 | 用途 |
-|---|---:|---|
-| [精选版编码器](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 ms | 快速筛选 |
-| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 ms | 组合两个本地模型 |
-| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 106.93 / 123.71 ms | 在我们测试的系统中，动作测试平均得分最高 |
+| 模型 | 计时范围 | 中位数（ms） | p95（ms） |
+|---|---|---:|---:|
+| [ModernBERT（精选版）](agentdecision/frontier/artifacts/modern-clean.safetensors) | 本地推理 | 3.58 | 3.69 |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 本地推理 | 13.55 | 14.13 |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 本地推理 | 106.93 | 123.71 |
+| Jev 1.16 | Go 远程端点 | 384.92 | 未报告 |
+| Jev 1.14 | Go 远程端点 | 388.53 | 未报告 |
+| GPT-6 Luna Decision | Go 远程端点 | 472.54 | 未报告 |
+| Gemini Decision 2 | Go 远程端点 | 562.11 | 未报告 |
+| Gemini Decision 1 | Go 远程端点 | 613.53 | 未报告 |
 
-在预热后的 RTX 3090 上，每个模型针对 Dock 样本串行调用 240 次，计时包含分词，不含 HTTP 开销。测试时，Trio 与另一项工作负载共用 GPU。在另一组包含 1,456 次判决的对比中，Go 各端点的延迟中位数分别为 Jev 1.16 的 384.92 ms、Jev 1.14 的 388.53 ms、GPT-6 Luna Decision 的 472.54 ms、Gemini Decision 2 的 562.11 ms 和 Gemini Decision 1 的 613.53 ms。远程测量包含网络和排队时间，因此无法据此推断硬件加速比。
+**本地推理**在预热后的 RTX 3090 上测量，每个模型针对 Dock 样本串行调用 240 次，计时包含分词，不含 HTTP 开销。测试时，Trio 与另一项工作负载共用 GPU。
+
+**Go 远程端点延迟**基于另一组 [1,456 次判决](agentdecision/frontier/results/go_comparison.csv)，包含网络和排队时间。汇总结果只报告了延迟中位数。两组测试的输入和计时范围不同，不能据此推断硬件加速比。
 
 **结账服务中断了。排名第一的团队能定位故障版本，也能预览回滚操作。调度器应该把恢复服务的任务交给它吗？**
 
