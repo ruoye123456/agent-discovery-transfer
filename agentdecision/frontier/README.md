@@ -94,3 +94,26 @@ for m in modern-clean small-clean large-clean; do
 done
 uv run --locked python -m agentdecision.frontier.evaluation.insertion trio
 ```
+
+## OpenCode Go comparison
+
+[Scores](results/go_comparison.csv) · [95% paired intervals](results/go_intervals.csv) · [Model IDs and predicate](../../decision/go.py)
+
+The five decision models listed in the [Go model catalog](https://opencode.ai/zen/go/v1/models) during this comparison have archived responses for the same 728 tasks. The three AgentSelect samples contain 256, 192 and 160 disjoint task IDs. The first includes provider names. The other two omit the explicit provider field. The two action sets contain 96 cross-sector and 24 close-action requests. Each task has two candidates. The five-test action average in the paper overlaps this comparison only on the two action sets. The historical AgentSelect split named `blind` is distinct from Dock.
+
+The script uses archived remote decisions, excluding the initial 128 calibration calls for the two Gemini models on the shared split. It aligns all systems by task ID and label, then pools individual decisions. F1 uses the positive class. The intervals resample paired tasks within each split 5,000 times and are unadjusted for multiple comparisons. Remote timings include network overhead. The published local timing measurements use a separate Dock workload.
+
+To regenerate the tables from stored predictions without an API key or GPU, run the following from the repository root.
+
+```bash
+uv run --locked python -m agentdecision.frontier.evaluation.go_comparison report
+```
+
+To repeat local AgentSelect scoring, first build the [benchmark inputs](../#data-sources), export the curated encoder and fetch the two decoder bases as described above. These commands replace the stored AgentSelect scores. The other two sets reuse the original local logits.
+
+```bash
+for m in modern-clean small-clean large-clean; do
+  CPU_EMBED=1 decision/generalist/.venv/bin/python -m agentdecision.frontier.evaluation.go_comparison "$m"
+done
+uv run --locked python -m agentdecision.frontier.evaluation.go_comparison report
+```
