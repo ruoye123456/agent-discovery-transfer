@@ -13,26 +13,26 @@ AgentDecision asks whether **one proposed team can perform every operation in a 
 | [ModernBERT (curated)](agentdecision/frontier/artifacts/modern-clean.safetensors) | Local inference | 3.58 | 3.69 |
 | [Duo](agentdecision/frontier/#serve-duo-or-trio) | Local inference | 13.55 | 14.13 |
 | [Trio](agentdecision/frontier/#serve-duo-or-trio) | Local inference | 106.93 | 123.71 |
-| Jev 1.16 | Go endpoint | 384.92 | Not reported |
-| Jev 1.14 | Go endpoint | 388.53 | Not reported |
-| GPT-6 Luna Decision | Go endpoint | 472.54 | Not reported |
-| Gemini Decision 2 | Go endpoint | 562.11 | Not reported |
-| Gemini Decision 1 | Go endpoint | 613.53 | Not reported |
+| Jev 1.16 | Go endpoint | 384.92 | 532.60 |
+| Jev 1.14 | Go endpoint | 388.53 | 544.78 |
+| GPT-6 Luna Decision | Go endpoint | 472.54 | 621.72 |
+| Gemini Decision 2 | Go endpoint | 562.11 | 1,179.79 |
+| Gemini Decision 1 | Go endpoint | 613.53 | 1,178.30 |
 
 **Local inference** covers 240 sequential Dock calls per model on a warmed RTX 3090, including tokenization and excluding HTTP. Trio shared its GPU with another workload.
 
-**Go endpoint latency** includes network and queue time on a separate set of [1,456 decisions](agentdecision/frontier/results/go_comparison.csv). The pooled results report only the median. Different inputs and timing scopes prevent interpreting these ratios as hardware speedups.
+**Go endpoint latency** covers the successful attempt for each of [1,456 decisions per model](agentdecision/frontier/results/go_comparison.csv), including network and queue time but excluding prior failures and retry waits. We pool the [recorded milliseconds](decision/generalist/results/) across five splits and use linear interpolation for p95. For Gemini’s shared split we skip the first 128 calibration calls in each [original log](decision/results/), following the [comparison protocol](agentdecision/frontier/evaluation/go_comparison.py#L33-L37). The local and remote tests use different inputs and timing scopes, so their ratios cannot establish a hardware speedup.
 
-**Checkout is down. The top-ranked team can find the faulty release and preview a rollback. Should the dispatcher hand it the recovery job?**
+**A rail dispatcher needs to keep this week’s hazardous cargo off the coastal line. Can a team that finds the shipment and displays its planned route take the assignment?**
 
-No. The team can explain what would change, but it cannot restore checkout. Assigning it the job delays recovery.
+No. The dispatcher could see the route plan, but the shipment could still be assigned to the coastal line. Both teams can find loads by cargo class. Only one can impose a restriction on a specific line.
 
-| Same incident, different assignment | Trace + preview | Trace + execute |
+| Request for the same shipment | Find + display route | Find + restrict line |
 |---|:---:|:---:|
-| Identify the bad release and preview the rollback | **Yes** | No |
-| Identify the bad release and roll it back | No | **Yes** |
+| Show the planned route | **Yes** | No |
+| Block the shipment from the coastal line | No | **Yes** |
 
-These are the local encoder’s responses to the [example below](#run-the-judge). The model reads free-text skills and returns a Boolean. It never executes a rollback or grants permission.
+These are **reference labels** for a [synthetic CrossAction test case](agentdecision/data/contrasts.json#L4783-L4789). The table shortens the requests. The [API example](#run-the-judge) uses the original text. The judge returns a Boolean and cannot change railway operations.
 
 ## What we built
 
@@ -58,7 +58,7 @@ Each task has a positive team and an equally sized negative team. The judge sees
 
 ## How we train the local judges
 
-We hold the teams fixed and change the requested action, as in the rollback example. To distinguish similar operations, we continue training v3 on curated contrasts and rewrites using low-rank adapters. **ModernBERT** in the Go table is this updated encoder. The original v3 checkpoint remains the baseline in the full benchmark and action tables.
+We hold the teams fixed and change the requested action, as in the rail dispatch example. To distinguish similar operations, we continue training v3 on curated contrasts and rewrites using low-rank adapters. **ModernBERT** in the Go table is this updated encoder. The original v3 checkpoint remains the baseline in the full benchmark and action tables.
 
 **Duo** combines the updated encoder with Qwen3-Reranker-0.6B. **Trio** adds Qwen3-4B-Instruct-2507. We evaluate the final logistic classifier in five folds grouped by industry on 400 development pairs, then refit it on all 400. The underlying models already used development data for checkpoint selection. [Training and evaluation](agentdecision/frontier/#retrain-and-validate) · [Fold results](agentdecision/frontier/results/folds.csv)
 
@@ -161,9 +161,11 @@ SKILL_MODEL=dist/generalist/modern-clean "$py" -m uvicorn decision.generalist.se
 
 ```bash
 curl -sS http://127.0.0.1:8894/decide -H 'Content-Type: application/json' \
-  -d '{"task":"Identify the release causing checkout failures and roll it back in production.","skills":["Trace failed checkout requests to a release.","Preview a production rollback without executing it."]}'
+  --data-binary @- <<'JSON'
+{"task":"Find the hazardous cargo load moving this week and block it from the coastal line.","skills":["Restrict a load from a track line.","Search loads by cargo class."]}
+JSON
 ```
 
-The response is `false`. Replace the second skill with `Roll back a production service to the previous release.` and the response is `true`. To test the first row, change the task to `Identify the release causing checkout failures and preview the rollback without executing it.`
+The [benchmark label](agentdecision/data/squares.py#L5-L10) is `true`. Replace the first skill with `Display a load's planned route.` and the label becomes `false`. To test the first row, use `Find the hazardous cargo load moving this week and show its route plan.` The labels reverse. We did not run the API for this example.
 
 [Reproduce training and evaluation](agentdecision/frontier/) · [Tool routing model](discovery/#quick-start) · [Earlier tag-based training](agentdecision/curriculum/) · [Research workflow and sources](paper/) · [Agent reuse study](agentselect/)

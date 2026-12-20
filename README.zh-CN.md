@@ -13,26 +13,26 @@ AgentDecision 研究**一个候选团队能否完成请求中的全部操作**�
 | [ModernBERT（精选版）](agentdecision/frontier/artifacts/modern-clean.safetensors) | 本地推理 | 3.58 | 3.69 |
 | [Duo](agentdecision/frontier/#serve-duo-or-trio) | 本地推理 | 13.55 | 14.13 |
 | [Trio](agentdecision/frontier/#serve-duo-or-trio) | 本地推理 | 106.93 | 123.71 |
-| Jev 1.16 | Go 远程端点 | 384.92 | 未报告 |
-| Jev 1.14 | Go 远程端点 | 388.53 | 未报告 |
-| GPT-6 Luna Decision | Go 远程端点 | 472.54 | 未报告 |
-| Gemini Decision 2 | Go 远程端点 | 562.11 | 未报告 |
-| Gemini Decision 1 | Go 远程端点 | 613.53 | 未报告 |
+| Jev 1.16 | Go 远程端点 | 384.92 | 532.60 |
+| Jev 1.14 | Go 远程端点 | 388.53 | 544.78 |
+| GPT-6 Luna Decision | Go 远程端点 | 472.54 | 621.72 |
+| Gemini Decision 2 | Go 远程端点 | 562.11 | 1,179.79 |
+| Gemini Decision 1 | Go 远程端点 | 613.53 | 1,178.30 |
 
 **本地推理**在预热后的 RTX 3090 上测量，每个模型针对 Dock 样本串行调用 240 次，计时包含分词，不含 HTTP 开销。测试时，Trio 与另一项工作负载共用 GPU。
 
-**Go 远程端点延迟**基于另一组 [1,456 次判决](agentdecision/frontier/results/go_comparison.csv)，包含网络和排队时间。汇总结果只报告了延迟中位数。两组测试的输入和计时范围不同，不能据此推断硬件加速比。
+**Go 远程端点延迟**按[每个模型 1,456 次判决](agentdecision/frontier/results/go_comparison.csv)中每次成功请求的耗时统计，包含网络和排队时间，不含此前失败的尝试及重试等待。我们合并五个分项的[逐次毫秒记录](decision/generalist/results/)，用线性插值计算 p95。两个 Gemini 模型的 shared 分项按[对比协议](agentdecision/frontier/evaluation/go_comparison.py#L33-L37)分别跳过[原始日志](decision/results/)中的前 128 次校准调用。本地和远程测试的输入与计时范围不同，不能据此推断硬件加速比。
 
-**结账服务中断了。排名第一的团队能定位故障版本，也能预览回滚操作。调度器应该把恢复服务的任务交给它吗？**
+**铁路调度员需要禁止本周运输的一批危险品经由沿海线通行。能找到这批货并显示计划路线的团队，能接下这个任务吗？**
 
-不应该。这个团队能解释回滚会带来哪些变化，却无法恢复结账服务。把任务交给它会耽误恢复工作。
+不能。调度员能看到运输计划，但这批货仍可被安排走沿海线。两个团队都能按货物类别查找运输批次，只有一个能为指定批次设置线路禁行限制。
 
-| 同一故障，不同任务 | 定位 + 预览 | 定位 + 执行 |
+| 针对同一批货的请求 | 查找 + 显示路线 | 查找 + 设置线路限制 |
 |---|:---:|:---:|
-| 定位故障版本并预览回滚 | **是** | 否 |
-| 定位故障版本并执行回滚 | 否 | **是** |
+| 显示计划运输路线 | **是** | 否 |
+| 禁止这批货经由沿海线通行 | 否 | **是** |
 
-上表展示了本地编码器对[下方示例](#run-the-judge)的回答。模型读取自由文本形式的技能描述，返回布尔值。它不会执行回滚，也不会授予权限。
+上表采用 [CrossAction 合成测试样本](agentdecision/data/contrasts.json#L4783-L4789)的**参考标签**。表中请求为简译，[API 示例](#run-the-judge)使用英文原文。判决模型只返回布尔值，无法更改铁路调度安排。
 
 ## 主要贡献
 
@@ -60,7 +60,7 @@ AgentDecision 研究**一个候选团队能否完成请求中的全部操作**�
 
 ## 本地判决模型如何训练？
 
-我们固定候选团队，改变请求中的动作，正如开头的回滚示例。为了区分相似操作，我们用筛选后的对照样本和改写样本，通过低秩适配器继续训练 v3。Go 对比表中的 **ModernBERT** 指更新后的编码器。完整基准和动作测试表仍保留原始 v3 作为基线。
+我们固定候选团队，改变请求中的动作，正如开头的铁路调度示例。为了区分相似操作，我们用筛选后的对照样本和改写样本，通过低秩适配器继续训练 v3。Go 对比表中的 **ModernBERT** 指更新后的编码器。完整基准和动作测试表仍保留原始 v3 作为基线。
 
 **Duo** 将更新后的编码器与 Qwen3-Reranker-0.6B 结合，**Trio** 再加入 Qwen3-4B-Instruct-2507。我们在 400 对开发样本上按行业分组，对最终的逻辑回归分类器做五折交叉验证，然后用全部 400 对样本重新拟合。底层模型在选择检查点时已使用开发集。[训练与评测](agentdecision/frontier/#retrain-and-validate) · [分折结果](agentdecision/frontier/results/folds.csv)
 
@@ -167,9 +167,11 @@ SKILL_MODEL=dist/generalist/modern-clean "$py" -m uvicorn decision.generalist.se
 
 ```bash
 curl -sS http://127.0.0.1:8894/decide -H 'Content-Type: application/json' \
-  -d '{"task":"Identify the release causing checkout failures and roll it back in production.","skills":["Trace failed checkout requests to a release.","Preview a production rollback without executing it."]}'
+  --data-binary @- <<'JSON'
+{"task":"Find the hazardous cargo load moving this week and block it from the coastal line.","skills":["Restrict a load from a track line.","Search loads by cargo class."]}
+JSON
 ```
 
-返回值为 `false`。将第二项技能替换为 `Roll back a production service to the previous release.`，返回值就会变为 `true`。要测试开头示例表格中的第一行，请将任务改为 `Identify the release causing checkout failures and preview the rollback without executing it.`。
+[基准标签](agentdecision/data/squares.py#L5-L10)为 `true`。将第一项技能替换为 `Display a load's planned route.`，标签变为 `false`。要测试表格第一行，将任务改为 `Find the hazardous cargo load moving this week and show its route plan.`，两个团队的标签随之互换。这里列出的是参考标签，未经本次 API 实测。
 
 [复现训练与评测](agentdecision/frontier/) · [工具路由模型](discovery/#quick-start) · [早期基于标签的训练](agentdecision/curriculum/) · [研究流程与资料来源](paper/) · [智能体复用研究](agentselect/)
