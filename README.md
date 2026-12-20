@@ -1,12 +1,24 @@
 # AgentDecision · Can this team finish the job?
 
-[Paper (PDF)](paper/main.pdf) · [All five Go models](#head-to-head-with-opencode-go) · [Seven benchmark tracks](#what-is-in-agentdecision) · [Run locally](#run-the-judge) · [Trained adapters](agentdecision/frontier/artifacts/)
+**English** · [简体中文](README.zh-CN.md)
+
+[Paper (PDF)](paper/main.pdf) · [Seven benchmark tracks](#what-is-in-agentdecision) · [All five Go models](#head-to-head-with-opencode-go) · [Run locally](#run-the-judge) · [Trained adapters](agentdecision/frontier/artifacts/)
+
+AgentDecision asks whether **one proposed team can perform every operation in a request**. Given a task and a list of skills in plain text, the local judge returns yes or no, even when there is no other team to rank.
 
 **82.83% accuracy · 82.90% F1 · 1,456 decisions shared with five Go models** — our local ModernBERT encoder leads on this comparison.
 
+| Local choice | Median / p95 | Use |
+|---|---:|---|
+| [Curated encoder](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 ms | Fast screening |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 ms | Two local models |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 106.93 / 123.71 ms | Highest action average among our tested systems |
+
+Warmed RTX 3090, 240 sequential Dock calls per model including tokenization and excluding HTTP. Trio shared its GPU with another workload. The Go endpoint medians on the separate 1,456-decision comparison were 384.92 ms for Jev 1.16, 388.53 ms for Jev 1.14, 472.54 ms for GPT-6 Luna Decision, 562.11 ms for Gemini Decision 2 and 613.53 ms for Gemini Decision 1. Remote measurements include network and queue time, so they cannot establish a hardware speedup.
+
 **Checkout is down. The top-ranked team can find the faulty release and preview a rollback. Should the dispatcher hand it the recovery job?**
 
-No. The team can explain what would change, but it cannot restore checkout. A dispatcher that accepts it loses time before anyone starts the recovery. AgentDecision checks whether one proposed team covers every requested operation, even when there is no second candidate to rank.
+No. The team can explain what would change, but it cannot restore checkout. Assigning it the job delays recovery.
 
 | Same incident, different assignment | Trace + preview | Trace + execute |
 |---|:---:|:---:|
@@ -15,13 +27,40 @@ No. The team can explain what would change, but it cannot restore checkout. A di
 
 These are the local encoder’s responses to the [example below](#run-the-judge). The model reads free-text skills and returns a Boolean. It never executes a rollback or grants permission.
 
-## Three contributions
+## What we built
 
-1. **[Choose tools that survive outages.](discovery/)** We score the evidence retained across every single-tool deletion. On 2,100 retrieval tasks this preserved all required passages on **21 more tasks** than maximin routing (69.24% → 70.24%). Normal coverage fell by 3.86 points.
-2. **[Measure whether a team is sufficient.](agentdecision/)** AgentDecision turns **AgentSelect, AgentSearchBench, LiveMCPBench, BFCL, ToolRet and SGD** into matched tests and adds **CrossAction**, our own test of action reversals. Together they cover **10,881 tasks and 21,762 decisions**.
-3. **[Train a local yes/no judge.](agentdecision/frontier/)** We train on tasks that swap which team is correct. Our fast encoder takes **3.58 ms** per request at the median. Our three-model classifier, **Trio**, scores **92.16% accuracy and 92.15% positive F1** averaged across five action tests.
+1. **[A benchmark for team sufficiency](agentdecision/)** with 10,881 matched tasks and 21,762 decisions across seven tracks. Each task tests whether a judge can accept a sufficient team and reject a plausible alternative.
+2. **[Local decision models](agentdecision/frontier/)** trained on pairs of requests that reverse which team is correct. The fast encoder takes **3.58 ms** per request at the median on Dock. Trio averages **92.16% accuracy and 92.15% positive F1** across five action tests.
+3. **[Tests of how decisions change](agentdecision/frontier/#controlled-changes-to-the-candidate-sets)** when a skill is added or removed, or when we match agents by platform and description length. On CrossAction, Trio ranks every pair correctly after insertion but rejects both teams for 31 requests.
+
+## What is in AgentDecision?
+
+Each task has a positive team and an equally sized negative team. The judge sees each separately. We remove duplicate normalized requests and indistinguishable teams. These labels measure different things. A missing reference capability can leave another solution open. Only AgentSearchBench uses judgments of observed executions. The last two columns report **ModernBERT v3** on the full benchmark.
+
+| Source | Decisions | What a positive label means | Accuracy | F1 |
+|---|---:|---|---:|---:|
+| [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) | 7,092 | Preserves the reference capabilities | 83.53 | 83.88 |
+| [Schema-Guided Dialogue (SGD)](https://github.com/google-research-datasets/dstc8-schema-guided-dialogue) | 6,080 | Matches the requested service intent | 86.32 | 86.73 |
+| [AgentSearchBench](https://arxiv.org/abs/2604.22436) | 4,822 | Received a positive execution judgment | 47.86 | 33.39 |
+| [BFCL](https://proceedings.mlr.press/v267/patil25a.html) | 2,470 | Covers the called functions | 84.98 | 86.27 |
+| [ToolRet](https://huggingface.co/datasets/mteb/ToolRetrieval) | 690 | Contains the listed relevant tools | 72.75 | 73.30 |
+| [CrossAction (ours)](agentdecision/data/contrasts.json) | 476 | Covers the exact operation in a held-out sector | 94.75 | 94.78 |
+| [LiveMCPBench](https://github.com/icip-cas/LiveMCPBench) | 132 | Includes the annotated MCP tools | 55.30 | 47.79 |
+
+[Dataset construction](agentdecision/#data-sources) · [Pair manifest](agentdecision/results/index.csv) · [Full benchmark results](agentdecision/results/metrics.csv)
+
+## How we train the local judges
+
+We hold the teams fixed and change the requested action, as in the rollback example. To distinguish similar operations, we continue training v3 on curated contrasts and rewrites using low-rank adapters. **ModernBERT** in the Go table is this updated encoder. The original v3 checkpoint remains the baseline in the full benchmark and action tables.
+
+**Duo** combines the updated encoder with Qwen3-Reranker-0.6B. **Trio** adds Qwen3-4B-Instruct-2507. We evaluate the final logistic classifier in five folds grouped by industry on 400 development pairs, then refit it on all 400. The underlying models already used development data for checkpoint selection. [Training and evaluation](agentdecision/frontier/#retrain-and-validate) · [Fold results](agentdecision/frontier/results/folds.csv)
 
 ## Head-to-head with OpenCode Go
+
+**ModernBERT led all five Go models on both pooled metrics across 1,456 decisions.** AgentSelect accounted for 1,216 decisions (83.5%) and drove the overall lead.
+
+- **Accuracy improved by 5.43 percentage points** over Gemini Decision 1, the most accurate Go model (82.83% vs. 77.40%). ModernBERT made **79 fewer errors**. The paired 95% confidence interval for the gain was +3.23 to +7.49 points.
+- **Positive F1 improved by 6.79 points** over Jev 1.16, the strongest Go model on this metric (82.90% vs. 76.11%). The paired 95% confidence interval for the gain was +4.51 to +9.05 points. [Paired intervals](agentdecision/frontier/results/go_intervals.csv)
 
 We compared the local models with all five decision models in the [Go catalog](https://opencode.ai/zen/go/v1/models). Each system judged the **same 728 tasks and 1,456 candidates**. The table combines frozen local predictions with archived Go responses matched by task ID and candidate. Each cell gives **accuracy / positive F1 (%)**.
 
@@ -36,34 +75,23 @@ We compared the local models with all five decision models in the [Go catalog](h
 | Jev 1.16 | 76.72 / 76.11 | 73.03 / 72.39 | 94.79 / 94.57 | **97.92 / 97.87** |
 | GPT-6 Luna Decision | 72.25 / 69.30 | 68.67 / 65.27 | 90.10 / 89.02 | 91.67 / 91.30 |
 
-**ModernBERT made 79 fewer errors than Gemini Decision 1**, the most accurate Go model here. Its accuracy lead was 5.43 percentage points (paired 95% interval +3.23 to +7.49). Its F1 lead over Jev 1.16, the strongest Go model on F1, was 6.79 points (+4.51 to +9.05). **Jev 1.14 led across sectors**, while Jev 1.16 and Gemini Decision 1 each answered 47 of 48 close-action cases correctly. [Paired intervals](agentdecision/frontier/results/go_intervals.csv)
+**Where the lead came from.** Compared with Gemini Decision 1, ModernBERT made 98 fewer errors on AgentSelect and 19 more across the two action tests combined. **Jev 1.14 led on the 192 cross-sector decisions.** Jev 1.16 and Gemini Decision 1 each answered 47 of 48 close-action cases correctly.
 
-The pooled score counts each decision equally, so **AgentSelect contributes 83.5% of the total**. These are three disjoint AgentSelect samples plus two action tests. The five-test action average above uses a different mix. [Per-split scores, error counts and remote timings](agentdecision/frontier/results/go_comparison.csv) · [Reproduce the comparison](agentdecision/frontier/#opencode-go-comparison)
-
-## What is in AgentDecision?
-
-Each task has a positive team and an equally sized negative team. The judge sees each team separately. The last two columns show our **v3 ModernBERT** results on the complete benchmark. The Go comparison covers a smaller set.
-
-| Source | Decisions | What a positive label means | Accuracy | F1 |
-|---|---:|---|---:|---:|
-| [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) | 7,092 | Preserves the reference capabilities | 83.53 | 83.88 |
-| [Schema-Guided Dialogue (SGD)](https://github.com/google-research-datasets/dstc8-schema-guided-dialogue) | 6,080 | Matches the requested service intent | 86.32 | 86.73 |
-| [AgentSearchBench](https://arxiv.org/abs/2604.22436) | 4,822 | Received a positive execution judgment | 47.86 | 33.39 |
-| [BFCL](https://proceedings.mlr.press/v267/patil25a.html) | 2,470 | Covers the called functions | 84.98 | 86.27 |
-| [ToolRet](https://huggingface.co/datasets/mteb/ToolRetrieval) | 690 | Contains the listed relevant tools | 72.75 | 73.30 |
-| [CrossAction (ours)](agentdecision/data/contrasts.json) | 476 | Covers the exact operation in a held-out sector | 94.75 | 94.78 |
-| [LiveMCPBench](https://github.com/icip-cas/LiveMCPBench) | 132 | Includes the annotated MCP tools | 55.30 | 47.79 |
-
-**Execution is the hardest target.** We repeated the AgentSearchBench comparison on 2,168 requests after matching candidates by platform and description length. Trio scored 49.58%. Even the best common threshold selected using test labels reached just 50.42%. A dispatcher still needs to verify actual execution. [Rematching experiment](agentdecision/frontier/results/transfer_match.csv) · [Full benchmark results](agentdecision/results/metrics.csv) · [Dataset construction](agentdecision/#data-sources)
+Each decision has equal weight. The three disjoint AgentSelect samples reuse 256, 192 and 160 benchmark requests. Only the first retains explicit provider names, so a shared request ID need not imply identical skill text. The two remaining tests also appear below. [Per-split scores, error counts and remote timings](agentdecision/frontier/results/go_comparison.csv) · [Reproduce the comparison](agentdecision/frontier/#opencode-go-comparison)
 
 ## Which local model should I use?
 
-Choose **ModernBERT** for fast screening. **Duo** combines its scores with a 0.6B reranker. **Trio** also uses a 4B instruction model and performs best among our models on the five synthetic action tests. A linear classifier combines the scores. We evaluated this classifier with five folds grouped by industry.
+Choose **ModernBERT** for fast screening. **Trio** has the highest action average among our models. The paper compares local models with Jev 1.16 on two groups of tests, averaging each metric equally across tracks within a group.
+
+- **Action diagnostics (1,436 decisions).** CrossAction reuses all 476 benchmark decisions. Earlier sectors (192) and earlier close actions (48) are the two action tests in the Go table. NearAction (480) and Dock (240) add similar operations and independently written scenarios. Trio averages **92.16% accuracy / 92.15% F1**, versus **92.03% / 92.35%** for Jev.
+- **Public subsets (700 decisions).** We filter the other six benchmark tracks for length and sensitive text, then sample by hash. Five contribute 64 pairs each and LiveMCPBench contributes 30. The AgentSelect sample shares 12 request IDs with the Go comparison. Trio averages **73.98% accuracy / 66.62% F1**, versus **72.51% / 70.28%** for Jev.
+
+These 2,136 decisions overlap the other evaluations. The averages describe different task mixes and cannot measure improvement over the pooled Go score. [Evaluation samples](agentdecision/frontier/results/index.csv) · [Macro averages](agentdecision/frontier/results/macro.csv)
 
 <details>
 <summary>Five action tests in the paper · Trio vs Jev 1.16</summary>
 
-| Action test | Decisions | Original encoder | Duo | Trio | Jev 1.16 |
+| Action test | Decisions | Encoder v3 | Duo | Trio | Jev 1.16 |
 |---|---:|---:|---:|---:|---:|
 | NearAction · similar operations | 480 | 85.00 / 84.81 | 91.25 / 91.50 | **93.75 / 93.90** | 79.17 / 81.41 |
 | CrossAction · held-out sectors | 476 | 94.75 / 94.78 | 94.96 / 94.96 | **96.85 / 96.82** | 94.54 / 94.47 |
@@ -73,9 +101,15 @@ Choose **ModernBERT** for fast screening. **Duo** combines its scores with a 0.6
 
 **The strongest gain is on NearAction.** Trio leads Jev by 14.58 accuracy points, with a paired 95% interval of +10.00 to +18.54. On Dock, Jev leads by 7.92 points. Across the five equally weighted tests the accuracy difference has an interval of −2.40 to +2.60 points. The means are close. We have no proof of equivalence. These are inspected synthetic diagnostics with no exhaustive human adjudication.
 
-[Complete action and public-source results](agentdecision/frontier/results/scores.csv) · [Paired intervals](agentdecision/frontier/results/paired.csv) · [Macro averages](agentdecision/frontier/results/macro.csv)
+[Complete action and public-source results](agentdecision/frontier/results/scores.csv) · [Paired intervals](agentdecision/frontier/results/paired.csv)
 
 </details>
+
+## What changes a dispatch decision?
+
+**Execution outcomes.** On 2,168 AgentSearchBench requests, Trio scored 49.84% with the original candidates and 49.58% after matching platform and description length. The best common threshold chosen with test labels reached only 50.42% after matching. This diagnostic reuses observed outcomes. A dispatcher still needs to verify execution. [Rematching experiment](agentdecision/frontier/results/transfer_match.csv)
+
+**Skill changes.** We reuse the 120 Dock requests for deletion tests. For insertion, we also include 240 NearAction and 238 CrossAction requests. These interventions change the teams while keeping the requests fixed.
 
 <details>
 <summary>Why a correct ranking can still lead to a failed dispatch</summary>
@@ -100,6 +134,12 @@ On CrossAction, subset checks bring accuracy from 92.23% to 96.01%. On NearActio
 
 </details>
 
+## Extension to tool selection under outages
+
+A team can ignore an optional skill. A retrieval module that votes on the next passage can instead displace evidence. In a separate experiment we select four of eight modules and rerun retrieval after each single deletion. Success requires all supporting passages in the original run and in every deletion.
+
+On **2,100 multi-hop questions** (700 each from HotpotQA, 2WikiMultiHopQA and MuSiQue), selecting tools by shared evidence preserved all required passages on **21 more questions** than maximin routing (69.24% → 70.24%). Normal coverage fell by 3.86 percentage points. These percentages measure joint retrieval success, separate from the judge’s accuracy. [Routing method](discovery/) · [Retrieval results](discovery/results/scores.csv)
+
 ## Run the judge
 
 The fast encoder works on CPU or CUDA. From the repository root, skip the download if the v2 base is already extracted.
@@ -118,13 +158,5 @@ curl -sS http://127.0.0.1:8894/decide -H 'Content-Type: application/json' \
 ```
 
 The response is `false`. Replace the second skill with `Roll back a production service to the previous release.` and the response is `true`. To test the first row, change the task to `Identify the release causing checkout failures and preview the rollback without executing it.`
-
-| Local choice | Median / p95 | Use |
-|---|---:|---|
-| [Curated encoder](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 ms | Fast screening |
-| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 ms | Two local models |
-| [Trio](agentdecision/frontier/#serve-duo-or-trio) | 106.93 / 123.71 ms | Highest action average among our tested systems |
-
-Warmed RTX 3090, 240 sequential Dock calls per model including tokenization and excluding HTTP. Trio shared its GPU with another workload. The Go endpoint medians on the separate 1,456-decision comparison were 384.92 ms for Jev 1.16, 388.53 ms for Jev 1.14, 472.54 ms for GPT-6 Luna Decision, 562.11 ms for Gemini Decision 2 and 613.53 ms for Gemini Decision 1. Remote measurements include network and queue time, so they cannot establish a hardware speedup.
 
 [Reproduce training and evaluation](agentdecision/frontier/) · [Tool routing model](discovery/#quick-start) · [Earlier tag-based training](agentdecision/curriculum/) · [Research workflow and sources](paper/) · [Agent reuse study](agentselect/)
