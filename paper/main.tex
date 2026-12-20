@@ -11,7 +11,7 @@
 \def\confYear{2026}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
-\title{Which Skill Can We Remove?\\Agent Selection Before and After Tool Loss}
+\title{AgentDecision: Can This Team Complete the Task?\\Testing Skill Sufficiency Beyond Ranking}
 \author{ruoye123456\\
 {\small\url{https://github.com/ruoye123456/agent-discovery-transfer}}}
 \makeatletter\let\tableinput\@@input\makeatother
@@ -23,80 +23,27 @@ A rider asks for a dock with two electric bikes and a ten-minute reservation. A 
 
 A dispatcher that ranks candidates can order these two teams correctly and still turn down both. In our CrossAction experiment, a local judge ranks the sufficient team above the incomplete one for every one of 238 requests. Yet after we add the same optional skill to both teams, it rejects 31 sufficient teams. A ranking metric is insensitive to a shift that pushes both scores below the acceptance threshold.
 
-Should an additional tool ever make a team less capable? For a fixed execution policy it can. A new retrieval module votes on which passage to read next and may displace essential evidence. For a contract that permits the team to ignore unused skills, the answer is different. Write $f_q(S)=1$ if some plan using skills from $S$ meets every requirement of task $q$. Every such plan remains available under $S\cup\{d\}$, so $f_q(S)\le f_q(S\cup\{d\})$. This distinction suggests two tests. We can replay an execution policy to find sets that tolerate an outage. We can also change a team's description to test whether a judge preserves the feasibility of an existing plan.
+We introduce AgentDecision to study this gap between ranking and acceptance. A judge sees one request and one team at a time. Let $f_q(S)=1$ if some plan using skills from $S$ satisfies every requirement of request $q$. When a team can ignore an optional skill $d$, every existing plan remains available, so $f_q(S)\le f_q(S\cup\{d\})$. This gives a testable prediction even when we cannot run the team.
 
-We study three aspects of this problem.
 \begin{enumerate}
-\item \textbf{Robust tool selection.} We compute the probability that a fixed support set survives all single-tool deletions under a learned support model. Optimizing this probability yields 21 more jointly successful requests than maximin routing on 2,100 multi-hop questions.
-\item \textbf{Testing sufficiency.} AgentDecision provides 10,881 matched requests across seven tracks. We measure the sensitivity of execution scores to candidate sampling by matching platform and description length within requests.
-\item \textbf{Local decisions under set changes.} Trio combines three locally trained judges with a linear classifier. We add a contract-irrelevant skill to paired teams on 598 requests and compare two ways to recover rejected teams.
+\item \textbf{Benchmark.} We construct 10,881 matched requests across seven tracks. We distinguish coverage of reference capabilities, agreement with a service intent and agreement with observed executions.
+\item \textbf{Training and evaluation.} We train three local judges on contrasting actions and combine their scores in Trio. We compare absolute decisions and pairwise rankings, then vary skills on 598 requests and rematch candidates within execution-labeled requests.
+\item \textbf{Extension to executed tools.} A fixed retrieval policy may use every available module. We derive a score for retaining the same evidence under any single outage and test it on an independent multi-hop retrieval task.
 \end{enumerate}
 
 \section{Related work}
-\paragraph{Robust selection.}
-ToolRobustBench studies perturbations in tool calling~\cite{robust}. ToolChoiceConfusion investigates the effects of filtering candidates~\cite{tool}. Set retrieval scores groups of passages~\cite{set}. We evaluate a particular event that spans several retrieval paths. Each path has the same latent support target. This assumption lets us compute an exact event probability under an explicit support model.
-
 \paragraph{Discovery and evaluation.}
 AgentSelect matches narratives to agents~\cite{select}. AgentSearchBench evaluates agent search using execution judgments~\cite{search}. Tool benchmarks supply a variety of targets, including reference tool sets and function calls~\cite{mcp,toolret,bfcl}. We reuse their annotations at a different unit of evaluation, a single candidate facing an absolute acceptance decision. Like Winoground~\cite{wino}, we also use crossed examples to diagnose failures that marginal accuracy can hide. We add the full team so that the same block tests whether an additional skill can invalidate an earlier approval.
 
 \paragraph{Fast decisions.}
 Jev provides a general typed decision interface~\cite{jev}. Open decision systems such as Kev and Chinese Decision motivate a restricted output space~\cite{kev,chinese}. The Qwen reranker uses binary relevance scoring~\cite{rank}. We adapt encoders and decoders with low-rank updates~\cite{modern,qwen,lora}. A single threshold converts each model's score into an acceptance decision. We measure changes in both candidate order and acceptance under the same intervention.
 
-\section{Tool loss with executable modules}
-\label{sec:exec}
-Let $D$ denote the candidate passages and $G\subseteq D$ the unknown supporting set. For a toolkit $A$ let $\mathcal F(A)$ contain $A$ and every set formed by deleting one member. The retriever restarts from an empty state for every $B\in\mathcal F(A)$ and returns four passages $R(B)$. Define $C_A=\bigcap_{B\in\mathcal F(A)}R(B)$. Then
-\begin{equation}
-\prod_{B\in\mathcal F(A)}\mathbf{1}\{G\subseteq R(B)\}
-=\mathbf{1}\{G\subseteq C_A\}.
-\end{equation}
-Each annotated passage must occur on every path. The intersection is sufficient here because the target $G$ is fixed across paths. Allowing alternative proofs would change the success event.
+\paragraph{Robust selection.}
+ToolRobustBench studies perturbations in tool calling~\cite{robust}. ToolChoiceConfusion investigates the effects of filtering candidates~\cite{tool}. Set retrieval scores groups of passages~\cite{set}. We evaluate a particular event that spans several retrieval paths. Each path has the same latent support target. This assumption lets us compute an exact event probability under an explicit support model.
 
-\paragraph{Why the weakest path can mislead.}
-Suppose three possible supports $\{x,a\}$, $\{x,b\}$ and $\{x,c\}$ have probabilities $.40,.35,.25$. The first toolkit returns either $\{x,a,b\}$ or $\{x,b,c\}$, each at least once, padded with irrelevant passages. Its weakest path covers probability $.60$, yet its shared support mass is just $.35$. A second toolkit always returns $\{x,a\}$ with irrelevant padding. Its worst and joint probabilities both equal $.40$. A maximin policy prefers the first toolkit while the second preserves more probability across outages.
-
-\paragraph{Scoring common evidence.}
-We train a permutation-equivariant passage scorer~\cite{deep} by binary cross-entropy on support membership. A shared 64-unit layer embeds 28 lexical, similarity and graph features. We concatenate each embedding with its pool mean and apply a 48-unit hidden layer to predict a logit $\ell_i$. Let $w_i=\exp(\ell_i)$. Under independent Bernoulli membership conditioned on $2\leq |G|\leq4$, a possible support $U$ has mass proportional to $\prod_{i\in U}w_i$. Hence
-\begin{equation}
- Z(T)=\sum_{k=2}^4\sum_{\substack{U\subseteq T\\|U|=k}}\prod_{i\in U} w_i,\qquad
- P(G\subseteq C_A)=\frac{Z(C_A)}{Z(D)}.
-\end{equation}
-The denominator is constant across toolkits. We can accumulate the numerator by initializing $e_0=1$ and $e_{1:4}=0$, then updating $e_k\gets e_k+w_i e_{k-1}$ in descending order for each $i\in C_A$. Descending order prevents a passage from contributing twice. Sum $e_2$ through $e_4$. The resulting score depends on joint survival of passages even though the underlying membership model factorizes before conditioning.
-
-\paragraph{Environment.}
-We choose four of eight voting modules. Static modules score BM25, title overlap, adjacent query pairs and sentence similarity~\cite{sentence}. Dynamic modules score uncovered terms, title mentions, partial title matches and similarity to selected passages. Each module awards three, two and one votes to its best remaining positive matches. We reuse the 70 four-module and 56 three-module masks. Deletions can change earlier votes and thus the entire trajectory.
-
-We take public development passages from HotpotQA~\cite{hot}, 2WikiMultiHopQA~\cite{wiki} and MuSiQue~\cite{music}, with ten, ten and twenty candidates respectively. We require two to four distinct supports, deduplicate normalized questions and split by salted source-ID hash into 1,100 fit, 300 validation and 700 test questions per dataset. We split by question, so passages can recur across partitions.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Routing score & Normal & Mean removal & All five\\\midrule
-Normal only &79.90&59.30&34.19\\
-Mean &79.48&76.01&68.24\\
-Product &78.76&75.81&68.81\\
-Maximin &77.52&74.77&69.24\\
-Shared evidence &73.67&72.55&\textbf{70.24}\\
-\bottomrule
-\end{tabular}
-\caption{Executed support coverage (\%). All policies use the same supervised evidence scorer. The last column requires success on every run for the same question.}
-\label{tab:route}
-\end{table}
-
-\paragraph{When removing a module helps.}
-For each of 2,100 test questions we examine all 70 toolkits and four possible deletions per toolkit. In 28,971 of 588,000 comparisons the smaller toolkit retrieves all required passages and the larger one fails. This happens at least once on 1,586 questions. These are genuine policy reversals. Forcing the four-module prediction to agree with any successful three-module subset would conceal them.
-
-\paragraph{Decision rules.}
-We fix the supervised head trained with seed 17. Mean, Product and Maximin aggregate the five individual support masses using the arithmetic mean, product and minimum, respectively. Ties favor larger nominal mass and then catalog order. The nominal-only rule uses catalog order for ties.
-
-\paragraph{Measured consequences.}
-Table~\ref{tab:route} shows that the shared rule gains 27 successes and loses six versus maximin. The difference is 1.00 percentage point with a paired 95\% interval of $[0.48,1.57]$ from 10,000 question resamples stratified by corpus. MuSiQue accounts for 16 of the 21 net gains. Normal coverage falls by 3.86 points. Mean removal coverage also falls, from 74.77\% to 72.55\%. Of the 1,628 nominal successes for maximin, 174 fail under at least one deletion. Shared evidence reduces this count to 72 of 1,547. Avoiding 102 fragile successes offsets the loss of 81 nominal successes. For an outage sampled uniformly among the four modules, Mean achieves the highest average coverage in Table~\ref{tab:route}.
-
-We also compare training signals for the shared score. We sample eight toolkits per question, reward joint success plus 0.1 times nominal success and apply REINFORCE with a leave-one-out baseline~\cite{reinforce,loo}. Across three seeds this gives 69.48--69.71\% joint coverage. Initializing from the supervised scorer and retaining a weighted membership loss gives 70.24--70.43\%.
-
-\section{AgentDecision}
-\paragraph{From outcomes to descriptions.}
-When we cannot replay the workflow, a judge receives only $q$ and a set of plain-text skill descriptions $S$. We allow intermediate results to pass between agents, assume valid permissions and require every external operation to be listed. The judge returns a Boolean without seeing alternatives, source identifiers, tools' historical outcomes or the reference solution. We use the same interface across sources but retain each source's target semantics.
+\section{Building AgentDecision}
+\paragraph{Task and assumptions.}
+A judge receives only $q$ and a set of plain-text skill descriptions $S$. We allow intermediate results to pass between agents, assume valid permissions and require every external operation to be listed. The judge returns a Boolean without seeing alternatives, source identifiers, tools' historical outcomes or the reference solution. We use the same interface across sources but retain each source's target semantics.
 
 \paragraph{Matched construction.}
 Every retained request has a positive and a negative candidate of equal size. For AgentSelect we use a panel-disjoint Part II test and replace a reference capability. For LiveMCPBench we resolve numbered tools uniquely and prefer substitutions on the same server. For BFCL we replace a called function with an offered distractor on multiple or parallel-multiple requests. For ToolRet we substitute within the same collection. For Schema-Guided Dialogue (SGD)~\cite{sgd} we contrast explicit first-turn intents within the service. For AgentSearchBench we sample an explicitly positive and negative description by hash from the single-agent validation ranking, excluding partially relevant teams.
@@ -160,7 +107,10 @@ Using one, two and three logits gives out-of-fold accuracy of 89.50, 92.25 and 9
 \end{equation}
 where the three inputs are raw logits from the encoder, reranker and instruction model. We round coefficients here for display and accept when $z\geq0$.
 
-\section{Evaluation}
+\section{Evaluating team sufficiency}
+\paragraph{Comparison with five OpenCode Go models.}
+On 1,456 matched decisions the curated encoder leads the strongest Go baseline for each metric by 5.43 accuracy points and 6.79 positive F1 points (Table~\ref{tab:go}). AgentSelect accounts for 83.5\% of decisions. Relative to Gemini Decision 1, the encoder makes 98 fewer errors there and 19 more on the two action tests combined. We next separate performance by task family.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.94\linewidth]{decisions.pdf}
@@ -182,8 +132,8 @@ Source & Decisions & Acc.& F1 & Acc.& F1& Acc.& F1 & Acc.& F1& Acc.& F1\\\midrul
 \label{tab:main}
 \end{table*}
 
-\paragraph{Comparison protocol.}
-We compare Jev 1.16 and the local models on 2,136 decisions. The five action tests comprise Dock, two archived tests of close actions and unseen sectors, NearAction and CrossAction. We used these diagnostics during model development, including NearAction for replay comparisons and Dock for data design. We froze the resulting systems before the symmetric insertion and rematching experiments. The other six sources are sampled by stable hash after excluding sensitive-looking text and long panels. We take up to 64 pairs per source. The filter excludes texts with over 4\% non-ASCII characters and caps combined request and candidate length at 1,240 characters per side. LiveMCPBench retains 30 pairs. We reuse archived Jev responses for the 48- and 192-decision tests. Other Jev calls use one task and one sorted team per invocation. The typed predicate asks whether all operations are available and uses a 0.5 cutoff. The prompts are specific to each model's interface. All systems score candidates separately.
+\paragraph{Action diagnostics and public subsets.}
+We compare Jev 1.16 and the local models on 2,136 decisions (1,436 action and 700 public). The five action tests comprise Dock, two archived tests of close actions and unseen sectors, NearAction and CrossAction. We used these diagnostics during model development, including NearAction for replay comparisons and Dock for data design. We froze the resulting systems before the symmetric insertion and rematching experiments. The other six sources are sampled by stable hash after excluding sensitive-looking text and long panels. We take up to 64 pairs per source. The filter excludes texts with over 4\% non-ASCII characters and caps combined request and candidate length at 1,240 characters per side. LiveMCPBench retains 30 pairs. We reuse archived Jev responses for the 48- and 192-decision tests. Other Jev calls use one task and one sorted team per invocation. The typed predicate asks whether all operations are available and uses a 0.5 cutoff. The prompts are specific to each model's interface. All systems score candidates separately.
 
 We compute positive F1 and accuracy per track and give each track equal weight within a family. We bootstrap paired differences 5,000 times with whole sectors for Dock, earlier sectors, NearAction and CrossAction, whole services for SGD and collections for ToolRet. We resample requests elsewhere. NearAction and CrossAction share sector draws. We report pointwise 95\% intervals conditional on the fitted checkpoints.
 
@@ -229,15 +179,70 @@ Trio + rule &104&21&86&36\\\bottomrule
 Table~\ref{tab:closure} shows that the correction raises Trio's balanced three-skill accuracy from 72.50\% to 84.58\%. The 36 extra correct approvals come with seven extra false approvals. The balance reverses for the 4B judge alone, where the rule adds 16 true and 33 false approvals, reducing balanced accuracy from 82.08\% to 75.00\%.
 
 \input{analysis}
-\section{Discussion}
-\paragraph{Choosing the evaluation target.}
-For voting modules, the choice of metric changes the preferred policy. Shared evidence preserves the annotated support across more outages, whereas Mean succeeds more often on a randomly chosen single outage. For advertised capabilities, an extra skill is optional by construction. Under that assumption, an approval withdrawn after insertion identifies an inconsistency even without running the agent. The synthetic contracts test this implication for generated English workflows. A production policy that charges for every assigned tool changes the premise.
 
+\section{Extension to executable retrieval tools}
+\label{sec:exec}
+An advertised skill can remain unused. A voting module, by contrast, can redirect retrieval and displace essential evidence. We therefore evaluate a separate outcome on independent question sets. Can a router select a toolkit that retrieves all required evidence both normally and under any single outage?
+
+Let $D$ denote the candidate passages and $G\subseteq D$ the unknown supporting set. For a toolkit $A$ let $\mathcal F(A)$ contain $A$ and every set formed by deleting one member. The retriever restarts from an empty state for every $B\in\mathcal F(A)$ and returns four passages $R(B)$. Define $C_A=\bigcap_{B\in\mathcal F(A)}R(B)$. Then
+\begin{equation}
+\prod_{B\in\mathcal F(A)}\mathbf{1}\{G\subseteq R(B)\}
+=\mathbf{1}\{G\subseteq C_A\}.
+\end{equation}
+Each annotated passage must occur on every path. The intersection is sufficient here because the target $G$ is fixed across paths. Allowing alternative proofs would change the success event.
+
+\paragraph{Why the weakest path can mislead.}
+Suppose three possible supports $\{x,a\}$, $\{x,b\}$ and $\{x,c\}$ have probabilities $.40,.35,.25$. The first toolkit returns either $\{x,a,b\}$ or $\{x,b,c\}$, each at least once, padded with irrelevant passages. Its weakest path covers probability $.60$, yet its shared support mass is just $.35$. A second toolkit always returns $\{x,a\}$ with irrelevant padding. Its worst and joint probabilities both equal $.40$. A maximin policy prefers the first toolkit while the second preserves more probability across outages.
+
+\paragraph{Scoring common evidence.}
+We train a permutation-equivariant passage scorer~\cite{deep} by binary cross-entropy on support membership. A shared 64-unit layer embeds 28 lexical, similarity and graph features. We concatenate each embedding with its pool mean and apply a 48-unit hidden layer to predict a logit $\ell_i$. Let $w_i=\exp(\ell_i)$. Under independent Bernoulli membership conditioned on $2\leq |G|\leq4$, a possible support $U$ has mass proportional to $\prod_{i\in U}w_i$. Hence
+\begin{equation}
+ Z(T)=\sum_{k=2}^4\sum_{\substack{U\subseteq T\\|U|=k}}\prod_{i\in U} w_i,\qquad
+ P(G\subseteq C_A)=\frac{Z(C_A)}{Z(D)}.
+\end{equation}
+The denominator is constant across toolkits. We can accumulate the numerator by initializing $e_0=1$ and $e_{1:4}=0$, then updating $e_k\gets e_k+w_i e_{k-1}$ in descending order for each $i\in C_A$. Descending order prevents a passage from contributing twice. Sum $e_2$ through $e_4$. The resulting score depends on joint survival of passages even though the underlying membership model factorizes before conditioning.
+
+\paragraph{Environment.}
+We choose four of eight voting modules. Static modules score BM25, title overlap, adjacent query pairs and sentence similarity~\cite{sentence}. Dynamic modules score uncovered terms, title mentions, partial title matches and similarity to selected passages. Each module awards three, two and one votes to its best remaining positive matches. We reuse the 70 four-module and 56 three-module masks. Deletions can change earlier votes and thus the entire trajectory.
+
+We take public development passages from HotpotQA~\cite{hot}, 2WikiMultiHopQA~\cite{wiki} and MuSiQue~\cite{music}, with ten, ten and twenty candidates respectively. We require two to four distinct supports, deduplicate normalized questions and split by salted source-ID hash into 1,100 fit, 300 validation and 700 test questions per dataset. We split by question, so passages can recur across partitions.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Routing score & Normal & Mean removal & All five\\\midrule
+Normal only &79.90&59.30&34.19\\
+Mean &79.48&76.01&68.24\\
+Product &78.76&75.81&68.81\\
+Maximin &77.52&74.77&69.24\\
+Shared evidence &73.67&72.55&\textbf{70.24}\\
+\bottomrule
+\end{tabular}
+\caption{Executed support coverage (\%). All policies use the same supervised evidence scorer. The last column requires success on every run for the same question.}
+\label{tab:route}
+\end{table}
+
+\paragraph{When removing a module helps.}
+For each of 2,100 test questions we examine all 70 toolkits and four possible deletions per toolkit. In 28,971 of 588,000 comparisons the smaller toolkit retrieves all required passages and the larger one fails. This happens at least once on 1,586 questions. These are genuine policy reversals. Forcing the four-module prediction to agree with any successful three-module subset would conceal them.
+
+\paragraph{Decision rules.}
+We fix the supervised head trained with seed 17. Mean, Product and Maximin aggregate the five individual support masses using the arithmetic mean, product and minimum, respectively. Ties favor larger nominal mass and then catalog order. The nominal-only rule uses catalog order for ties.
+
+\paragraph{Measured consequences.}
+Table~\ref{tab:route} shows that the shared rule gains 27 successes and loses six versus maximin. The difference is 1.00 percentage point with a paired 95\% interval of $[0.48,1.57]$ from 10,000 question resamples stratified by corpus. MuSiQue accounts for 16 of the 21 net gains. Normal coverage falls by 3.86 points. Mean removal coverage also falls, from 74.77\% to 72.55\%. Of the 1,628 nominal successes for maximin, 174 fail under at least one deletion. Shared evidence reduces this count to 72 of 1,547. Avoiding 102 fragile successes offsets the loss of 81 nominal successes. For an outage sampled uniformly among the four modules, Mean achieves the highest average coverage in Table~\ref{tab:route}.
+
+We also compare training signals for the shared score. We sample eight toolkits per question, reward joint success plus 0.1 times nominal success and apply REINFORCE with a leave-one-out baseline~\cite{reinforce,loo}. Across three seeds this gives 69.48--69.71\% joint coverage. Initializing from the supervised scorer and retaining a weighted membership loss gives 70.24--70.43\%.
+
+\section{Discussion}
 \paragraph{Scope of the evidence.}
 The crossed blocks hold each team fixed while changing the requested action. The execution study holds the request fixed while changing which judged agents are compared. These designs answer different questions. A capability description can match a task even when one sampled execution fails. Thus an execution-derived rejection does not establish that the team lacks a required skill. We report sampling intervals for fixed models trained with one continuation seed. The five action sets serve as development diagnostics, and the controlled insertion results concern new combinations of their existing texts.
 
+\paragraph{Choosing the evaluation target.}
+Under an optional-skill contract, withdrawing approval after insertion violates feasibility. A policy that charges for every assigned tool changes that premise. For voting modules, shared evidence preserves the annotated support across more outage scenarios jointly, whereas Mean succeeds more often on a randomly chosen single outage.
+
 \section{Conclusion}
-The most informative error depends on the decision. A router can cover the evidence in most runs and still lose a required passage in one outage. A skill judge can rank every pair correctly and still reject feasible teams. In our experiments, scoring shared evidence addresses the first error. Checking approved subsets recovers 3.78 accuracy points on CrossAction but only 0.42 on NearAction, where false approvals offset most of the gain. On execution labels, even an optimal common threshold reaches only 50.42\% after rematching. An evaluation of agent discovery should therefore report survival under deletion, consistency under optional additions and agreement with observed runs separately.
+AgentDecision separates the decision to dispatch one team from the ranking of alternatives. On CrossAction, Trio ranks every pair correctly after insertion but rejects both teams on 31 requests. Checking approved subsets recovers 3.78 accuracy points there and only 0.42 on NearAction, where false approvals offset most of the gain. For rematched execution labels even the best common threshold reaches only 50.42\%. The retrieval extension shows why an execution policy needs its own test. Optimizing support across outages improves joint coverage at a cost in normal operation.
 
 \clearpage
 {\small
@@ -247,7 +252,7 @@ The most informative error depends on the decision. A router can cover the evide
 \clearpage
 \onecolumn
 \appendix
-\section{Training contrasts and reproducibility}
+\section{Training contrasts}
 \label{sec:ablate}
 \begin{table}[!ht]
 \centering\small
@@ -262,8 +267,38 @@ Model & Dev. quality & Dock & Close actions & Earlier sectors & NearAction & Cro
 \paragraph{Variants.}
 The modern family starts from v3, which uses a low-rank update to the v2 encoder. Small and large refer to the Qwen reranker and instruction model. Base denotes the starting checkpoint. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses curated additions with binary loss. Trap replaces 400 curated-recipe blocks per epoch with contrasts where inspection echoes an execution command. We reuse the clean condition for all ensemble components. The code stores per-candidate scores and thresholds, enabling new metrics without queries to a remote service.
 
+\section{Matched OpenCode Go comparison}
+\begin{table}[!ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Pooled (1,456)}&\multicolumn{2}{c}{AgentSelect (1,216)}&\multicolumn{2}{c}{Earlier sectors (192)}&\multicolumn{2}{c}{Close actions (48)}\\
+Model & Acc. & F1 & Acc. & F1 & Acc. & F1 & Acc. & F1\\\midrule
+Curated encoder & \textbf{82.83} & \textbf{82.90} & \textbf{81.74} & \textbf{81.74} & 90.62 & 90.62 & 79.17 & 81.48\\
+Duo & 80.15 & 78.95 & 77.88 & 76.17 & 94.27 & 94.24 & 81.25 & 83.02\\
+Trio & 78.71 & 77.92 & 75.74 & 74.72 & 94.79 & 94.74 & 89.58 & 89.36\\
+Gemini Decision 1 & 77.40 & 75.90 & 73.68 & 71.73 & 95.83 & 95.70 & \textbf{97.92} & \textbf{97.87}\\
+Gemini Decision 2 & 76.51 & 73.61 & 73.03 & 69.29 & 93.75 & 93.41 & 95.83 & 95.65\\
+Jev 1.14 & 74.86 & 71.67 & 70.64 & 66.16 & \textbf{96.35} & \textbf{96.30} & 95.83 & 95.83\\
+Jev 1.16 & 76.72 & 76.11 & 73.03 & 72.39 & 94.79 & 94.57 & \textbf{97.92} & \textbf{97.87}\\
+GPT-6 Luna Decision & 72.25 & 69.30 & 68.67 & 65.27 & 90.10 & 89.02 & 91.67 & 91.30\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy and positive F1 (\%) on 728 requests with two candidates each. Each decision has equal weight.}
+\label{tab:go}
+\end{table}
+
+We match archived \href{https://opencode.ai/zen/go/v1/models}{OpenCode Go} responses to frozen local predictions by request ID and candidate. Three disjoint AgentSelect samples reuse 256, 192 and 160 requests from the full track. Only the first keeps explicit provider names. Twelve request IDs also occur in the 64-request AgentSelect sample in Table~\ref{tab:main}. The remaining 96 earlier sector and 24 close-action requests are the same ones used in that table. Jev 1.14 leads on earlier sectors (96.35\% accuracy). Jev 1.16 and Gemini Decision 1 lead on close actions (47 of 48 correct each).
+
+We bootstrap whole requests within each of the five samples 5,000 times. The encoder's paired 95\% intervals are $[3.23,7.49]$ accuracy points over Gemini Decision 1 and $[4.51,9.05]$ F1 points over Jev 1.16. The \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/go_comparison.csv}{per-split results} include error counts and endpoint latencies.
+
+\section{Serving and reproducibility}
+\paragraph{Remote timing.}
+On the 1,456 pooled decisions in Table~\ref{tab:go}, endpoint medians were 384.92 ms for Jev 1.16, 388.53 ms for Jev 1.14, 472.54 ms for GPT-6 Luna Decision, 562.11 ms for Gemini Decision 2 and 613.53 ms for Gemini Decision 1. Network and queue time contribute to these measurements. The local timing experiment uses different inputs and excludes HTTP, so the ratio cannot isolate hardware speedup.
+
 \paragraph{Serving protocol.}
-We time 240 sequential Dock calls after warm-up on RTX 3090 GPUs, including tokenization and transfers. Median and 95th percentile latencies are 3.58 and 3.69 ms for the encoder, 13.55 and 14.13 ms for Duo, and 106.93 and 123.71 ms for Trio on a shared GPU. The subset rule takes up to four calls. Jev's median end-to-end latency was 1,275.81 ms including network and queue time. All local measurements exclude HTTP.
+We time 240 sequential Dock calls after warm-up on RTX 3090 GPUs, including tokenization and transfers. Median and 95th percentile latencies are 3.58 and 3.69 ms for the encoder, 13.55 and 14.13 ms for Duo, and 106.93 and 123.71 ms for Trio on a shared GPU. The subset rule takes up to four calls. On Dock, Jev 1.16's median end-to-end latency was 1,275.81 ms including network and queue time. All local measurements exclude HTTP.
 \paragraph{Numerical behavior.}
 The comparison tables use length-bucketed offline batches. Serving uses CUDA graphs with batch size one. On Dock, Trio and the curated encoder reproduced all offline decisions. Duo differed on two, the small decoder on three and the large decoder on seven. Reduced-precision scores near the cutoff can change under different batch shapes. We rescore both sides of the correction experiment with a common batch protocol. Consequently its counts can differ slightly from separate forward passes.
 
