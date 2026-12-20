@@ -1,5 +1,19 @@
 # Numerical evidence review
 
+## Current manuscript
+
+Two new independent Codex contexts checked the additional experiments against saved predictions and routing traces. The final numerical review found no remaining mismatch.
+
+| Evidence | Checks |
+|---|---|
+| [Routing transitions](../agentdecision/frontier/results/routing_changes.csv) | Recovered 28,971 reversals among 588,000 comparisons directly from passage masks. |
+| [Insertions](../agentdecision/frontier/results/insertion.csv) and [donors](../agentdecision/frontier/results/donors.csv) | Verified all three sector intervals, the 20 fallback assignments and the development offset. On CrossAction, 24 pairs became incorrect and two became correct. The text now reports the net loss of 22. |
+| [Rematching](../agentdecision/frontier/results/rematch.csv) and [Trio](../agentdecision/frontier/results/transfer_match.csv) | Recomputed paired differences, intervals, and the threshold ceiling. The reviewer independently swept cutoffs and recovered 49.5849% accuracy and a 50.4151% ceiling. |
+
+The numerical reviewers used the saved candidate predictions. They did not independently reconstruct selection from the upstream agent records. The [reproduction instructions](../agentdecision/frontier/#controlled-changes-to-the-candidate-sets) include the selection and inference steps. The original table counts below describe the earlier manuscript.
+
+## Original manuscript
+
 **One rounding issue was corrected.** The nominal cost of the shared-evidence rule is 81 lost successes out of 2,100, or 3.86 percentage points. Subtracting rounded table values gives 3.85. We now use the count-derived value throughout the unified study.
 
 | Evidence | Verification |

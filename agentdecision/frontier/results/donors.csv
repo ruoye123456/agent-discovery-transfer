@@ -1,0 +1,999 @@
+split,request,sector,donor_request,skill_index
+blind,0,0,2,0
+blind,1,0,2,0
+blind,2,0,4,0
+blind,3,0,4,0
+blind,4,0,6,0
+blind,5,0,6,0
+blind,6,0,8,0
+blind,7,0,8,0
+blind,8,0,0,0
+blind,9,0,0,0
+blind,10,1,12,0
+blind,11,1,12,0
+blind,12,1,14,0
+blind,13,1,14,0
+blind,14,1,16,0
+blind,15,1,16,0
+blind,16,1,18,0
+blind,17,1,18,0
+blind,18,1,10,0
+blind,19,1,10,0
+blind,20,2,22,0
+blind,21,2,22,0
+blind,22,2,24,0
+blind,23,2,24,0
+blind,24,2,26,0
+blind,25,2,26,0
+blind,26,2,28,0
+blind,27,2,28,0
+blind,28,2,20,0
+blind,29,2,20,0
+blind,30,3,32,0
+blind,31,3,32,0
+blind,32,3,34,0
+blind,33,3,34,0
+blind,34,3,36,0
+blind,35,3,36,0
+blind,36,3,38,0
+blind,37,3,38,0
+blind,38,3,30,0
+blind,39,3,30,0
+blind,40,4,42,0
+blind,41,4,42,0
+blind,42,4,44,0
+blind,43,4,44,0
+blind,44,4,46,0
+blind,45,4,46,0
+blind,46,4,48,0
+blind,47,4,48,0
+blind,48,4,40,0
+blind,49,4,40,0
+blind,50,5,52,0
+blind,51,5,52,0
+blind,52,5,54,0
+blind,53,5,54,0
+blind,54,5,56,0
+blind,55,5,56,0
+blind,56,5,58,0
+blind,57,5,58,0
+blind,58,5,50,0
+blind,59,5,50,0
+blind,60,6,62,0
+blind,61,6,62,0
+blind,62,6,64,0
+blind,63,6,64,0
+blind,64,6,66,0
+blind,65,6,66,0
+blind,66,6,68,0
+blind,67,6,68,0
+blind,68,6,60,0
+blind,69,6,60,0
+blind,70,7,72,0
+blind,71,7,72,0
+blind,72,7,74,0
+blind,73,7,74,0
+blind,74,7,76,0
+blind,75,7,76,0
+blind,76,7,78,0
+blind,77,7,78,0
+blind,78,7,70,0
+blind,79,7,70,0
+blind,80,8,82,0
+blind,81,8,82,0
+blind,82,8,84,0
+blind,83,8,84,0
+blind,84,8,86,0
+blind,85,8,86,0
+blind,86,8,88,0
+blind,87,8,88,0
+blind,88,8,80,0
+blind,89,8,80,0
+blind,90,9,92,0
+blind,91,9,92,0
+blind,92,9,94,0
+blind,93,9,94,0
+blind,94,9,96,0
+blind,95,9,96,0
+blind,96,9,98,0
+blind,97,9,98,0
+blind,98,9,90,0
+blind,99,9,90,0
+blind,100,10,102,0
+blind,101,10,102,0
+blind,102,10,104,0
+blind,103,10,104,0
+blind,104,10,106,0
+blind,105,10,106,0
+blind,106,10,108,0
+blind,107,10,108,0
+blind,108,10,100,0
+blind,109,10,100,0
+blind,110,11,112,0
+blind,111,11,112,0
+blind,112,11,114,0
+blind,113,11,114,0
+blind,114,11,116,0
+blind,115,11,116,0
+blind,116,11,118,0
+blind,117,11,118,0
+blind,118,11,110,0
+blind,119,11,110,0
+near,0,music festivals,2,0
+near,1,music festivals,2,0
+near,2,music festivals,4,0
+near,3,music festivals,4,0
+near,4,music festivals,6,0
+near,5,music festivals,6,0
+near,6,music festivals,8,0
+near,7,music festivals,8,0
+near,8,music festivals,10,0
+near,9,music festivals,10,0
+near,10,music festivals,12,0
+near,11,music festivals,12,0
+near,12,music festivals,14,0
+near,13,music festivals,14,0
+near,14,music festivals,16,0
+near,15,music festivals,16,0
+near,16,music festivals,18,0
+near,17,music festivals,18,0
+near,18,music festivals,0,0
+near,19,music festivals,0,0
+near,20,animal shelter,22,0
+near,21,animal shelter,22,0
+near,22,animal shelter,24,0
+near,23,animal shelter,24,0
+near,24,animal shelter,26,0
+near,25,animal shelter,26,0
+near,26,animal shelter,28,0
+near,27,animal shelter,28,0
+near,28,animal shelter,30,0
+near,29,animal shelter,30,0
+near,30,animal shelter,32,0
+near,31,animal shelter,32,0
+near,32,animal shelter,34,0
+near,33,animal shelter,34,0
+near,34,animal shelter,36,0
+near,35,animal shelter,36,0
+near,36,animal shelter,38,0
+near,37,animal shelter,38,0
+near,38,animal shelter,20,0
+near,39,animal shelter,20,0
+near,40,repair shop,42,0
+near,41,repair shop,42,0
+near,42,repair shop,44,0
+near,43,repair shop,44,0
+near,44,repair shop,46,0
+near,45,repair shop,46,0
+near,46,repair shop,48,0
+near,47,repair shop,48,0
+near,48,repair shop,50,0
+near,49,repair shop,50,0
+near,50,repair shop,52,0
+near,51,repair shop,52,0
+near,52,repair shop,54,0
+near,53,repair shop,54,0
+near,54,repair shop,56,0
+near,55,repair shop,56,0
+near,56,repair shop,58,0
+near,57,repair shop,58,0
+near,58,repair shop,40,0
+near,59,repair shop,40,0
+near,60,photography,62,0
+near,61,photography,62,0
+near,62,photography,64,0
+near,63,photography,64,0
+near,64,photography,66,0
+near,65,photography,66,0
+near,66,photography,68,0
+near,67,photography,68,0
+near,68,photography,70,0
+near,69,photography,70,0
+near,70,photography,72,0
+near,71,photography,72,0
+near,72,photography,74,0
+near,73,photography,74,0
+near,74,photography,76,0
+near,75,photography,76,0
+near,76,photography,78,0
+near,77,photography,78,0
+near,78,photography,60,0
+near,79,photography,60,0
+near,80,marina operations,82,0
+near,81,marina operations,82,0
+near,82,marina operations,84,0
+near,83,marina operations,84,0
+near,84,marina operations,86,0
+near,85,marina operations,86,0
+near,86,marina operations,88,0
+near,87,marina operations,88,0
+near,88,marina operations,90,0
+near,89,marina operations,90,0
+near,90,marina operations,92,0
+near,91,marina operations,92,0
+near,92,marina operations,94,0
+near,93,marina operations,94,0
+near,94,marina operations,96,0
+near,95,marina operations,96,0
+near,96,marina operations,98,0
+near,97,marina operations,98,0
+near,98,marina operations,80,0
+near,99,marina operations,80,0
+near,100,home renovation,102,0
+near,101,home renovation,102,0
+near,102,home renovation,104,0
+near,103,home renovation,104,0
+near,104,home renovation,106,0
+near,105,home renovation,106,0
+near,106,home renovation,108,0
+near,107,home renovation,108,0
+near,108,home renovation,110,0
+near,109,home renovation,110,0
+near,110,home renovation,112,0
+near,111,home renovation,112,0
+near,112,home renovation,114,0
+near,113,home renovation,114,0
+near,114,home renovation,116,0
+near,115,home renovation,116,0
+near,116,home renovation,118,0
+near,117,home renovation,118,0
+near,118,home renovation,100,0
+near,119,home renovation,100,0
+near,120,freight railway,122,0
+near,121,freight railway,122,0
+near,122,freight railway,124,0
+near,123,freight railway,124,0
+near,124,freight railway,126,0
+near,125,freight railway,126,0
+near,126,freight railway,128,0
+near,127,freight railway,128,0
+near,128,freight railway,130,0
+near,129,freight railway,130,0
+near,130,freight railway,132,0
+near,131,freight railway,132,0
+near,132,freight railway,134,0
+near,133,freight railway,134,0
+near,134,freight railway,136,0
+near,135,freight railway,136,0
+near,136,freight railway,138,0
+near,137,freight railway,138,0
+near,138,freight railway,120,0
+near,139,freight railway,120,0
+near,140,fashion studio,142,0
+near,141,fashion studio,142,0
+near,142,fashion studio,144,0
+near,143,fashion studio,144,0
+near,144,fashion studio,146,0
+near,145,fashion studio,146,0
+near,146,fashion studio,148,0
+near,147,fashion studio,148,0
+near,148,fashion studio,150,0
+near,149,fashion studio,150,0
+near,150,fashion studio,152,0
+near,151,fashion studio,152,0
+near,152,fashion studio,154,0
+near,153,fashion studio,154,0
+near,154,fashion studio,156,0
+near,155,fashion studio,156,0
+near,156,fashion studio,158,0
+near,157,fashion studio,158,0
+near,158,fashion studio,140,0
+near,159,fashion studio,140,0
+near,160,flower delivery,162,0
+near,161,flower delivery,162,0
+near,162,flower delivery,164,0
+near,163,flower delivery,164,0
+near,164,flower delivery,166,0
+near,165,flower delivery,166,0
+near,166,flower delivery,168,0
+near,167,flower delivery,168,0
+near,168,flower delivery,170,0
+near,169,flower delivery,170,0
+near,170,flower delivery,172,0
+near,171,flower delivery,172,0
+near,172,flower delivery,174,0
+near,173,flower delivery,174,0
+near,174,flower delivery,176,0
+near,175,flower delivery,176,0
+near,176,flower delivery,178,0
+near,177,flower delivery,178,0
+near,178,flower delivery,160,0
+near,179,flower delivery,160,0
+near,180,public parks,182,0
+near,181,public parks,182,0
+near,182,public parks,184,0
+near,183,public parks,184,0
+near,184,public parks,186,0
+near,185,public parks,186,0
+near,186,public parks,188,0
+near,187,public parks,188,0
+near,188,public parks,190,0
+near,189,public parks,190,0
+near,190,public parks,192,0
+near,191,public parks,192,0
+near,192,public parks,194,0
+near,193,public parks,194,0
+near,194,public parks,196,0
+near,195,public parks,196,0
+near,196,public parks,198,0
+near,197,public parks,198,0
+near,198,public parks,180,0
+near,199,public parks,180,0
+near,200,game development,202,0
+near,201,game development,202,0
+near,202,game development,204,0
+near,203,game development,204,0
+near,204,game development,206,0
+near,205,game development,206,0
+near,206,game development,208,0
+near,207,game development,208,0
+near,208,game development,210,0
+near,209,game development,210,0
+near,210,game development,212,0
+near,211,game development,212,0
+near,212,game development,214,0
+near,213,game development,214,0
+near,214,game development,216,0
+near,215,game development,216,0
+near,216,game development,218,0
+near,217,game development,218,0
+near,218,game development,200,0
+near,219,game development,200,0
+near,220,sporting events,222,0
+near,221,sporting events,222,0
+near,222,sporting events,224,0
+near,223,sporting events,224,0
+near,224,sporting events,226,0
+near,225,sporting events,226,0
+near,226,sporting events,228,0
+near,227,sporting events,228,0
+near,228,sporting events,230,0
+near,229,sporting events,230,0
+near,230,sporting events,232,0
+near,231,sporting events,232,0
+near,232,sporting events,234,0
+near,233,sporting events,234,0
+near,234,sporting events,236,0
+near,235,sporting events,236,0
+near,236,sporting events,238,0
+near,237,sporting events,238,0
+near,238,sporting events,220,0
+near,239,sporting events,220,0
+cross,0,music festivals,2,0
+cross,1,music festivals,2,0
+cross,2,music festivals,4,0
+cross,3,music festivals,4,0
+cross,4,music festivals,6,0
+cross,5,music festivals,6,0
+cross,6,music festivals,8,0
+cross,7,music festivals,8,0
+cross,8,music festivals,10,0
+cross,9,music festivals,10,0
+cross,10,music festivals,12,0
+cross,11,music festivals,12,0
+cross,12,music festivals,14,0
+cross,13,music festivals,14,0
+cross,14,music festivals,16,0
+cross,15,music festivals,16,0
+cross,16,music festivals,0,0
+cross,17,music festivals,0,0
+cross,18,animal shelter,20,0
+cross,19,animal shelter,20,0
+cross,20,animal shelter,22,0
+cross,21,animal shelter,22,0
+cross,22,animal shelter,24,0
+cross,23,animal shelter,24,0
+cross,24,animal shelter,26,0
+cross,25,animal shelter,26,0
+cross,26,animal shelter,28,0
+cross,27,animal shelter,28,0
+cross,28,animal shelter,30,0
+cross,29,animal shelter,30,0
+cross,30,animal shelter,32,0
+cross,31,animal shelter,32,0
+cross,32,animal shelter,34,0
+cross,33,animal shelter,34,0
+cross,34,animal shelter,36,0
+cross,35,animal shelter,36,0
+cross,36,animal shelter,18,0
+cross,37,animal shelter,18,0
+cross,38,repair shop,40,0
+cross,39,repair shop,40,0
+cross,40,repair shop,42,0
+cross,41,repair shop,42,0
+cross,42,repair shop,44,0
+cross,43,repair shop,44,0
+cross,44,repair shop,46,0
+cross,45,repair shop,46,0
+cross,46,repair shop,48,0
+cross,47,repair shop,48,0
+cross,48,repair shop,50,0
+cross,49,repair shop,50,0
+cross,50,repair shop,52,0
+cross,51,repair shop,52,0
+cross,52,repair shop,54,0
+cross,53,repair shop,54,0
+cross,54,repair shop,56,0
+cross,55,repair shop,56,0
+cross,56,repair shop,38,0
+cross,57,repair shop,38,0
+cross,58,photography,60,0
+cross,59,photography,60,0
+cross,60,photography,62,0
+cross,61,photography,62,0
+cross,62,photography,64,0
+cross,63,photography,64,0
+cross,64,photography,66,0
+cross,65,photography,66,0
+cross,66,photography,68,0
+cross,67,photography,68,0
+cross,68,photography,70,0
+cross,69,photography,70,0
+cross,70,photography,72,0
+cross,71,photography,72,0
+cross,72,photography,74,0
+cross,73,photography,74,0
+cross,74,photography,76,0
+cross,75,photography,76,0
+cross,76,photography,58,0
+cross,77,photography,58,0
+cross,78,marina operations,80,0
+cross,79,marina operations,80,0
+cross,80,marina operations,82,0
+cross,81,marina operations,82,0
+cross,82,marina operations,84,0
+cross,83,marina operations,84,0
+cross,84,marina operations,86,0
+cross,85,marina operations,86,0
+cross,86,marina operations,88,0
+cross,87,marina operations,88,0
+cross,88,marina operations,90,0
+cross,89,marina operations,90,0
+cross,90,marina operations,92,0
+cross,91,marina operations,92,0
+cross,92,marina operations,94,0
+cross,93,marina operations,94,0
+cross,94,marina operations,96,0
+cross,95,marina operations,96,0
+cross,96,marina operations,78,0
+cross,97,marina operations,78,0
+cross,98,home renovation,100,0
+cross,99,home renovation,100,0
+cross,100,home renovation,102,0
+cross,101,home renovation,102,0
+cross,102,home renovation,104,0
+cross,103,home renovation,104,0
+cross,104,home renovation,106,0
+cross,105,home renovation,106,0
+cross,106,home renovation,108,0
+cross,107,home renovation,108,0
+cross,108,home renovation,110,0
+cross,109,home renovation,110,0
+cross,110,home renovation,112,0
+cross,111,home renovation,112,0
+cross,112,home renovation,114,0
+cross,113,home renovation,114,0
+cross,114,home renovation,116,0
+cross,115,home renovation,116,0
+cross,116,home renovation,98,0
+cross,117,home renovation,98,0
+cross,118,freight railway,120,0
+cross,119,freight railway,120,0
+cross,120,freight railway,122,0
+cross,121,freight railway,122,0
+cross,122,freight railway,124,0
+cross,123,freight railway,124,0
+cross,124,freight railway,126,0
+cross,125,freight railway,126,0
+cross,126,freight railway,128,0
+cross,127,freight railway,128,0
+cross,128,freight railway,130,0
+cross,129,freight railway,130,0
+cross,130,freight railway,132,0
+cross,131,freight railway,132,0
+cross,132,freight railway,134,0
+cross,133,freight railway,134,0
+cross,134,freight railway,136,0
+cross,135,freight railway,136,0
+cross,136,freight railway,118,0
+cross,137,freight railway,118,0
+cross,138,fashion studio,140,0
+cross,139,fashion studio,140,0
+cross,140,fashion studio,142,0
+cross,141,fashion studio,142,0
+cross,142,fashion studio,144,0
+cross,143,fashion studio,144,0
+cross,144,fashion studio,146,0
+cross,145,fashion studio,146,0
+cross,146,fashion studio,148,0
+cross,147,fashion studio,148,0
+cross,148,fashion studio,150,0
+cross,149,fashion studio,150,0
+cross,150,fashion studio,152,0
+cross,151,fashion studio,152,0
+cross,152,fashion studio,154,0
+cross,153,fashion studio,154,0
+cross,154,fashion studio,156,0
+cross,155,fashion studio,156,0
+cross,156,fashion studio,138,0
+cross,157,fashion studio,138,0
+cross,158,flower delivery,160,0
+cross,159,flower delivery,160,0
+cross,160,flower delivery,162,0
+cross,161,flower delivery,162,0
+cross,162,flower delivery,164,0
+cross,163,flower delivery,164,0
+cross,164,flower delivery,166,0
+cross,165,flower delivery,166,0
+cross,166,flower delivery,168,0
+cross,167,flower delivery,168,0
+cross,168,flower delivery,170,0
+cross,169,flower delivery,170,0
+cross,170,flower delivery,172,0
+cross,171,flower delivery,172,0
+cross,172,flower delivery,174,0
+cross,173,flower delivery,174,0
+cross,174,flower delivery,176,0
+cross,175,flower delivery,176,0
+cross,176,flower delivery,158,0
+cross,177,flower delivery,158,0
+cross,178,public parks,180,1
+cross,179,public parks,180,1
+cross,180,public parks,182,1
+cross,181,public parks,182,1
+cross,182,public parks,184,1
+cross,183,public parks,184,1
+cross,184,public parks,186,1
+cross,185,public parks,186,1
+cross,186,public parks,188,1
+cross,187,public parks,188,1
+cross,188,public parks,190,1
+cross,189,public parks,190,1
+cross,190,public parks,192,1
+cross,191,public parks,192,1
+cross,192,public parks,194,1
+cross,193,public parks,194,1
+cross,194,public parks,196,1
+cross,195,public parks,196,1
+cross,196,public parks,178,1
+cross,197,public parks,178,1
+cross,198,game development,200,0
+cross,199,game development,200,0
+cross,200,game development,202,0
+cross,201,game development,202,0
+cross,202,game development,204,0
+cross,203,game development,204,0
+cross,204,game development,206,0
+cross,205,game development,206,0
+cross,206,game development,208,0
+cross,207,game development,208,0
+cross,208,game development,210,0
+cross,209,game development,210,0
+cross,210,game development,212,0
+cross,211,game development,212,0
+cross,212,game development,214,0
+cross,213,game development,214,0
+cross,214,game development,216,0
+cross,215,game development,216,0
+cross,216,game development,198,0
+cross,217,game development,198,0
+cross,218,sporting events,220,0
+cross,219,sporting events,220,0
+cross,220,sporting events,222,0
+cross,221,sporting events,222,0
+cross,222,sporting events,224,0
+cross,223,sporting events,224,0
+cross,224,sporting events,226,0
+cross,225,sporting events,226,0
+cross,226,sporting events,228,0
+cross,227,sporting events,228,0
+cross,228,sporting events,230,0
+cross,229,sporting events,230,0
+cross,230,sporting events,232,0
+cross,231,sporting events,232,0
+cross,232,sporting events,234,0
+cross,233,sporting events,234,0
+cross,234,sporting events,236,0
+cross,235,sporting events,236,0
+cross,236,sporting events,218,0
+cross,237,sporting events,218,0
+near-dev,0,room automation,2,0
+near-dev,1,room automation,2,0
+near-dev,2,room automation,4,0
+near-dev,3,room automation,4,0
+near-dev,4,room automation,6,0
+near-dev,5,room automation,6,0
+near-dev,6,room automation,8,0
+near-dev,7,room automation,8,0
+near-dev,8,room automation,10,0
+near-dev,9,room automation,10,0
+near-dev,10,room automation,12,0
+near-dev,11,room automation,12,0
+near-dev,12,room automation,14,0
+near-dev,13,room automation,14,0
+near-dev,14,room automation,16,0
+near-dev,15,room automation,16,0
+near-dev,16,room automation,18,0
+near-dev,17,room automation,18,0
+near-dev,18,room automation,0,0
+near-dev,19,room automation,0,0
+near-dev,20,video editing,22,0
+near-dev,21,video editing,22,0
+near-dev,22,video editing,24,0
+near-dev,23,video editing,24,0
+near-dev,24,video editing,26,0
+near-dev,25,video editing,26,0
+near-dev,26,video editing,28,0
+near-dev,27,video editing,28,0
+near-dev,28,video editing,30,0
+near-dev,29,video editing,30,0
+near-dev,30,video editing,32,0
+near-dev,31,video editing,32,0
+near-dev,32,video editing,34,0
+near-dev,33,video editing,34,0
+near-dev,34,video editing,36,0
+near-dev,35,video editing,36,0
+near-dev,36,video editing,38,0
+near-dev,37,video editing,38,0
+near-dev,38,video editing,20,0
+near-dev,39,video editing,20,0
+near-dev,40,weather reports,42,0
+near-dev,41,weather reports,42,0
+near-dev,42,weather reports,44,0
+near-dev,43,weather reports,44,0
+near-dev,44,weather reports,46,0
+near-dev,45,weather reports,46,0
+near-dev,46,weather reports,48,0
+near-dev,47,weather reports,48,0
+near-dev,48,weather reports,50,0
+near-dev,49,weather reports,50,0
+near-dev,50,weather reports,52,0
+near-dev,51,weather reports,52,0
+near-dev,52,weather reports,54,0
+near-dev,53,weather reports,54,0
+near-dev,54,weather reports,56,0
+near-dev,55,weather reports,56,0
+near-dev,56,weather reports,58,0
+near-dev,57,weather reports,58,0
+near-dev,58,weather reports,40,0
+near-dev,59,weather reports,40,0
+near-dev,60,billing,62,0
+near-dev,61,billing,62,0
+near-dev,62,billing,64,0
+near-dev,63,billing,64,0
+near-dev,64,billing,66,0
+near-dev,65,billing,66,0
+near-dev,66,billing,68,0
+near-dev,67,billing,68,0
+near-dev,68,billing,70,0
+near-dev,69,billing,70,0
+near-dev,70,billing,72,0
+near-dev,71,billing,72,0
+near-dev,72,billing,74,0
+near-dev,73,billing,74,0
+near-dev,74,billing,76,0
+near-dev,75,billing,76,0
+near-dev,76,billing,78,0
+near-dev,77,billing,78,0
+near-dev,78,billing,60,0
+near-dev,79,billing,60,0
+near-dev,80,online forums,82,0
+near-dev,81,online forums,82,0
+near-dev,82,online forums,84,0
+near-dev,83,online forums,84,0
+near-dev,84,online forums,86,0
+near-dev,85,online forums,86,0
+near-dev,86,online forums,88,0
+near-dev,87,online forums,88,0
+near-dev,88,online forums,90,0
+near-dev,89,online forums,90,0
+near-dev,90,online forums,92,0
+near-dev,91,online forums,92,0
+near-dev,92,online forums,94,0
+near-dev,93,online forums,94,0
+near-dev,94,online forums,96,0
+near-dev,95,online forums,96,0
+near-dev,96,online forums,98,0
+near-dev,97,online forums,98,0
+near-dev,98,online forums,80,0
+near-dev,99,online forums,80,0
+near-dev,100,airport operations,102,0
+near-dev,101,airport operations,102,0
+near-dev,102,airport operations,104,0
+near-dev,103,airport operations,104,0
+near-dev,104,airport operations,106,0
+near-dev,105,airport operations,106,0
+near-dev,106,airport operations,108,0
+near-dev,107,airport operations,108,0
+near-dev,108,airport operations,110,0
+near-dev,109,airport operations,110,0
+near-dev,110,airport operations,112,0
+near-dev,111,airport operations,112,0
+near-dev,112,airport operations,114,0
+near-dev,113,airport operations,114,0
+near-dev,114,airport operations,116,0
+near-dev,115,airport operations,116,0
+near-dev,116,airport operations,118,0
+near-dev,117,airport operations,118,0
+near-dev,118,airport operations,100,0
+near-dev,119,airport operations,100,0
+near-dev,120,customer service,122,0
+near-dev,121,customer service,122,0
+near-dev,122,customer service,124,0
+near-dev,123,customer service,124,0
+near-dev,124,customer service,126,0
+near-dev,125,customer service,126,0
+near-dev,126,customer service,128,0
+near-dev,127,customer service,128,0
+near-dev,128,customer service,130,0
+near-dev,129,customer service,130,0
+near-dev,130,customer service,132,0
+near-dev,131,customer service,132,0
+near-dev,132,customer service,134,0
+near-dev,133,customer service,134,0
+near-dev,134,customer service,136,0
+near-dev,135,customer service,136,0
+near-dev,136,customer service,138,0
+near-dev,137,customer service,138,0
+near-dev,138,customer service,120,0
+near-dev,139,customer service,120,0
+near-dev,140,textile factory,142,0
+near-dev,141,textile factory,142,0
+near-dev,142,textile factory,144,0
+near-dev,143,textile factory,144,0
+near-dev,144,textile factory,146,0
+near-dev,145,textile factory,146,0
+near-dev,146,textile factory,148,0
+near-dev,147,textile factory,148,0
+near-dev,148,textile factory,150,0
+near-dev,149,textile factory,150,0
+near-dev,150,textile factory,152,0
+near-dev,151,textile factory,152,0
+near-dev,152,textile factory,154,0
+near-dev,153,textile factory,154,0
+near-dev,154,textile factory,156,0
+near-dev,155,textile factory,156,0
+near-dev,156,textile factory,158,0
+near-dev,157,textile factory,158,0
+near-dev,158,textile factory,140,0
+near-dev,159,textile factory,140,0
+near-dev,160,podcast production,162,0
+near-dev,161,podcast production,162,0
+near-dev,162,podcast production,164,0
+near-dev,163,podcast production,164,0
+near-dev,164,podcast production,166,0
+near-dev,165,podcast production,166,0
+near-dev,166,podcast production,168,0
+near-dev,167,podcast production,168,0
+near-dev,168,podcast production,170,0
+near-dev,169,podcast production,170,0
+near-dev,170,podcast production,172,0
+near-dev,171,podcast production,172,0
+near-dev,172,podcast production,174,0
+near-dev,173,podcast production,174,0
+near-dev,174,podcast production,176,0
+near-dev,175,podcast production,176,0
+near-dev,176,podcast production,178,0
+near-dev,177,podcast production,178,0
+near-dev,178,podcast production,160,0
+near-dev,179,podcast production,160,0
+near-dev,180,civic government,182,0
+near-dev,181,civic government,182,0
+near-dev,182,civic government,184,0
+near-dev,183,civic government,184,0
+near-dev,184,civic government,186,0
+near-dev,185,civic government,186,0
+near-dev,186,civic government,188,0
+near-dev,187,civic government,188,0
+near-dev,188,civic government,190,0
+near-dev,189,civic government,190,0
+near-dev,190,civic government,192,0
+near-dev,191,civic government,192,0
+near-dev,192,civic government,194,0
+near-dev,193,civic government,194,0
+near-dev,194,civic government,196,0
+near-dev,195,civic government,196,0
+near-dev,196,civic government,198,0
+near-dev,197,civic government,198,0
+near-dev,198,civic government,180,0
+near-dev,199,civic government,180,0
+cross-dev,0,room automation,2,0
+cross-dev,1,room automation,2,0
+cross-dev,2,room automation,4,0
+cross-dev,3,room automation,4,0
+cross-dev,4,room automation,6,0
+cross-dev,5,room automation,6,0
+cross-dev,6,room automation,8,0
+cross-dev,7,room automation,8,0
+cross-dev,8,room automation,10,0
+cross-dev,9,room automation,10,0
+cross-dev,10,room automation,12,0
+cross-dev,11,room automation,12,0
+cross-dev,12,room automation,14,0
+cross-dev,13,room automation,14,0
+cross-dev,14,room automation,16,0
+cross-dev,15,room automation,16,0
+cross-dev,16,room automation,18,0
+cross-dev,17,room automation,18,0
+cross-dev,18,room automation,0,0
+cross-dev,19,room automation,0,0
+cross-dev,20,video editing,22,0
+cross-dev,21,video editing,22,0
+cross-dev,22,video editing,24,0
+cross-dev,23,video editing,24,0
+cross-dev,24,video editing,26,0
+cross-dev,25,video editing,26,0
+cross-dev,26,video editing,28,0
+cross-dev,27,video editing,28,0
+cross-dev,28,video editing,30,0
+cross-dev,29,video editing,30,0
+cross-dev,30,video editing,32,0
+cross-dev,31,video editing,32,0
+cross-dev,32,video editing,34,0
+cross-dev,33,video editing,34,0
+cross-dev,34,video editing,36,0
+cross-dev,35,video editing,36,0
+cross-dev,36,video editing,38,0
+cross-dev,37,video editing,38,0
+cross-dev,38,video editing,20,0
+cross-dev,39,video editing,20,0
+cross-dev,40,weather reports,42,0
+cross-dev,41,weather reports,42,0
+cross-dev,42,weather reports,44,0
+cross-dev,43,weather reports,44,0
+cross-dev,44,weather reports,46,0
+cross-dev,45,weather reports,46,0
+cross-dev,46,weather reports,48,0
+cross-dev,47,weather reports,48,0
+cross-dev,48,weather reports,50,0
+cross-dev,49,weather reports,50,0
+cross-dev,50,weather reports,52,0
+cross-dev,51,weather reports,52,0
+cross-dev,52,weather reports,54,0
+cross-dev,53,weather reports,54,0
+cross-dev,54,weather reports,56,0
+cross-dev,55,weather reports,56,0
+cross-dev,56,weather reports,58,0
+cross-dev,57,weather reports,58,0
+cross-dev,58,weather reports,40,0
+cross-dev,59,weather reports,40,0
+cross-dev,60,billing,62,0
+cross-dev,61,billing,62,0
+cross-dev,62,billing,64,0
+cross-dev,63,billing,64,0
+cross-dev,64,billing,66,0
+cross-dev,65,billing,66,0
+cross-dev,66,billing,68,0
+cross-dev,67,billing,68,0
+cross-dev,68,billing,70,0
+cross-dev,69,billing,70,0
+cross-dev,70,billing,72,0
+cross-dev,71,billing,72,0
+cross-dev,72,billing,74,0
+cross-dev,73,billing,74,0
+cross-dev,74,billing,76,0
+cross-dev,75,billing,76,0
+cross-dev,76,billing,78,0
+cross-dev,77,billing,78,0
+cross-dev,78,billing,60,0
+cross-dev,79,billing,60,0
+cross-dev,80,online forums,82,0
+cross-dev,81,online forums,82,0
+cross-dev,82,online forums,84,0
+cross-dev,83,online forums,84,0
+cross-dev,84,online forums,86,0
+cross-dev,85,online forums,86,0
+cross-dev,86,online forums,88,0
+cross-dev,87,online forums,88,0
+cross-dev,88,online forums,90,0
+cross-dev,89,online forums,90,0
+cross-dev,90,online forums,92,0
+cross-dev,91,online forums,92,0
+cross-dev,92,online forums,94,0
+cross-dev,93,online forums,94,0
+cross-dev,94,online forums,96,0
+cross-dev,95,online forums,96,0
+cross-dev,96,online forums,98,0
+cross-dev,97,online forums,98,0
+cross-dev,98,online forums,80,0
+cross-dev,99,online forums,80,0
+cross-dev,100,airport operations,102,0
+cross-dev,101,airport operations,102,0
+cross-dev,102,airport operations,104,0
+cross-dev,103,airport operations,104,0
+cross-dev,104,airport operations,106,0
+cross-dev,105,airport operations,106,0
+cross-dev,106,airport operations,108,0
+cross-dev,107,airport operations,108,0
+cross-dev,108,airport operations,110,0
+cross-dev,109,airport operations,110,0
+cross-dev,110,airport operations,112,0
+cross-dev,111,airport operations,112,0
+cross-dev,112,airport operations,114,0
+cross-dev,113,airport operations,114,0
+cross-dev,114,airport operations,116,0
+cross-dev,115,airport operations,116,0
+cross-dev,116,airport operations,118,0
+cross-dev,117,airport operations,118,0
+cross-dev,118,airport operations,100,0
+cross-dev,119,airport operations,100,0
+cross-dev,120,customer service,122,0
+cross-dev,121,customer service,122,0
+cross-dev,122,customer service,124,0
+cross-dev,123,customer service,124,0
+cross-dev,124,customer service,126,0
+cross-dev,125,customer service,126,0
+cross-dev,126,customer service,128,0
+cross-dev,127,customer service,128,0
+cross-dev,128,customer service,130,0
+cross-dev,129,customer service,130,0
+cross-dev,130,customer service,132,0
+cross-dev,131,customer service,132,0
+cross-dev,132,customer service,134,0
+cross-dev,133,customer service,134,0
+cross-dev,134,customer service,136,0
+cross-dev,135,customer service,136,0
+cross-dev,136,customer service,138,0
+cross-dev,137,customer service,138,0
+cross-dev,138,customer service,120,0
+cross-dev,139,customer service,120,0
+cross-dev,140,textile factory,142,0
+cross-dev,141,textile factory,142,0
+cross-dev,142,textile factory,144,0
+cross-dev,143,textile factory,144,0
+cross-dev,144,textile factory,146,0
+cross-dev,145,textile factory,146,0
+cross-dev,146,textile factory,148,0
+cross-dev,147,textile factory,148,0
+cross-dev,148,textile factory,150,0
+cross-dev,149,textile factory,150,0
+cross-dev,150,textile factory,152,0
+cross-dev,151,textile factory,152,0
+cross-dev,152,textile factory,154,0
+cross-dev,153,textile factory,154,0
+cross-dev,154,textile factory,156,0
+cross-dev,155,textile factory,156,0
+cross-dev,156,textile factory,158,0
+cross-dev,157,textile factory,158,0
+cross-dev,158,textile factory,140,0
+cross-dev,159,textile factory,140,0
+cross-dev,160,podcast production,162,0
+cross-dev,161,podcast production,162,0
+cross-dev,162,podcast production,164,0
+cross-dev,163,podcast production,164,0
+cross-dev,164,podcast production,166,0
+cross-dev,165,podcast production,166,0
+cross-dev,166,podcast production,168,0
+cross-dev,167,podcast production,168,0
+cross-dev,168,podcast production,170,0
+cross-dev,169,podcast production,170,0
+cross-dev,170,podcast production,172,0
+cross-dev,171,podcast production,172,0
+cross-dev,172,podcast production,174,0
+cross-dev,173,podcast production,174,0
+cross-dev,174,podcast production,176,0
+cross-dev,175,podcast production,176,0
+cross-dev,176,podcast production,178,0
+cross-dev,177,podcast production,178,0
+cross-dev,178,podcast production,160,0
+cross-dev,179,podcast production,160,0
+cross-dev,180,civic government,182,0
+cross-dev,181,civic government,182,0
+cross-dev,182,civic government,184,0
+cross-dev,183,civic government,184,0
+cross-dev,184,civic government,186,0
+cross-dev,185,civic government,186,0
+cross-dev,186,civic government,188,0
+cross-dev,187,civic government,188,0
+cross-dev,188,civic government,190,0
+cross-dev,189,civic government,190,0
+cross-dev,190,civic government,192,0
+cross-dev,191,civic government,192,0
+cross-dev,192,civic government,194,0
+cross-dev,193,civic government,194,0
+cross-dev,194,civic government,196,0
+cross-dev,195,civic government,196,0
+cross-dev,196,civic government,198,0
+cross-dev,197,civic government,198,0
+cross-dev,198,civic government,180,0
+cross-dev,199,civic government,180,0

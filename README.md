@@ -44,13 +44,23 @@ A team that can already complete a task should still be able to do so with an op
 
 The optional rule accepts a three-skill team if any two-skill subset passes. It fixes contradictions but propagates some mistakes and can require four calls. It is disabled by default. [Deletion tests](agentdecision/frontier/results/deletion.csv) · [Matched controls](agentdecision/frontier/results/closure.csv)
 
+### The same extra skill can change both decisions
+
+We gave both teams the same optional skill from their industry on 598 requests. Trio withdrew **59 correct approvals** and gained three. None of the 1,196 expanded descriptions was truncated by the encoder.
+
+![CrossAction score pairs before and after inserting one skill. All pairs are ranked correctly, but both teams are rejected for 31 requests after insertion.](paper/ranking.png)
+
+On CrossAction, subset checks bring accuracy from 92.23% to 96.01%. On NearAction they add 24 correct approvals and 22 false approvals. This small net benefit disappears when a false approval costs twice as much as a false rejection. [Paired comparisons](agentdecision/frontier/results/insertion.csv) · [Changes by label](agentdecision/frontier/results/skill_changes.csv)
+
 ## How this relates to other work
 
 [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) evaluates recommendation. Our matched tests ask whether each proposed team clears an acceptance threshold. [AgentSearchBench](https://arxiv.org/abs/2604.22436) supplies execution-derived judgments. The difference matters because satisfying a listed capability and successfully executing a task can disagree.
 
 The original benchmark contains **21,762 decisions** from AgentSelect, AgentSearchBench, LiveMCPBench, BFCL, ToolRet, SGD and CrossAction. The newer comparison covers **2,136 decisions**, including CrossAction and filtered subsets of the six public sources. The counts overlap. We report the [full encoder evaluation](agentdecision/results/metrics.csv) separately.
 
-Across the six public subsets, Trio averages 73.98% accuracy and 66.62% F1. Jev averages 72.51% and 70.28%. On the AgentSearchBench subset Trio reaches just **45.31% accuracy and 14.63% F1**. Use these models for screening. Verify permissions, execution and consequential actions separately.
+Across the six public subsets, Trio averages 73.98% accuracy and 66.62% F1. Jev averages 72.51% and 70.28%. On the AgentSearchBench subset Trio reaches just **45.31% accuracy and 14.63% F1**. We tested whether platform and description length explain the execution result. Across 2,168 requests, [rematching the agents](agentdecision/frontier/results/transfer_match.csv) changes Trio accuracy from 49.84% to 49.58%. Even the best common threshold chosen using the rematched test labels reaches just 50.42%. This is a diagnostic upper bound. The deployed threshold stays fixed.
+
+Use these models for screening. Verify permissions, execution and consequential actions separately.
 
 ## Run the judge
 

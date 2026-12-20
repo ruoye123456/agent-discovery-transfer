@@ -1,0 +1,9 @@
+split,method,tasks,rank,correct,reversed,accept_both,reject_both
+AgentSearchBench,trio,64,0.484375,3,9,3,49
+AgentSearchBench,jev,64,0.5078125,8,16,13,27
+blind,trio,120,0.9833333333333333,86,0,18,16
+blind,jev,120,1.0,105,0,2,13
+near,trio,240,0.9833333333333333,210,0,21,9
+near,jev,240,0.8979166666666667,140,0,79,21
+cross,trio,238,1.0,223,0,5,10
+cross,jev,238,0.9915966386554622,212,0,10,16

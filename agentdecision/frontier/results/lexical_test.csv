@@ -1,0 +1,7 @@
+split,group,tasks,rank,accuracy
+blind,aligned,56,1.0,0.8928571428571429
+blind,other,64,0.96875,0.828125
+near,aligned,140,1.0,0.9392857142857143
+near,other,100,0.96,0.935
+cross,aligned,190,1.0,0.9736842105263158
+cross,other,48,1.0,0.9479166666666666

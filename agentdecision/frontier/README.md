@@ -58,3 +58,39 @@ The commands overwrite prediction files. Work in a separate checkout for new exp
 The raw BCE and weaker-margin experiments use 943 new blocks. The curated branch uses 823 originals and 423 paraphrases. The 4B run samples 550 intact blocks from the resulting mixture including replay. See [training](run.py), [architecture](model.py), [input integrity](evaluation/check.py) and [the earlier Jev-tagged replay experiment](../curriculum/). Jev supplied operation categories in that separate experiment. The released fusion uses reference task labels.
 
 The filenames `blind`, `near`, `cross`, `external` and `challenges` denote Dock, NearAction, CrossAction, earlier sectors and earlier close actions. Dock was inspected during development. Its internal filename does not imply a prospective blind evaluation.
+
+## Controlled changes to the candidate sets
+
+The experiments below use frozen models. Their input panels overlap the original tests and do not count toward the size of AgentDecision. Each step can be rerun from the repository root.
+
+**Within-sector insertion.** [Input construction](evaluation/insertion.py) takes one skill from another block in the same sector. It appends this skill to both candidates for both tasks, preserving the contract labels. [Outcomes](results/insertion.csv) include an additive offset estimated only from the score change on 800 development panels. [Transitions](results/skill_changes.csv) distinguish gained and lost approvals. The separate [routing audit](results/routing_changes.csv) reads executed retrieval masks for every toolkit and deletion. Its changes are expressed in the direction of adding the removed module back.
+
+**Execution rematching.** [Candidate selection](evaluation/rematch.py) reuses the underlying execution judgments. It picks another eligible pair when the original agents differ in platform or by more than 20% in description length relative to the shorter text. [The v3 analysis](results/rematch.csv) includes both single-factor comparisons. [The Trio analysis](results/transfer_match.csv) uses the intersection of tasks that fit both decoder contexts. It includes a separate subset where no encoder truncation occurs. The column `threshold_ceiling` is the maximum empirical accuracy over all common cutoffs, computed only to bound the effect of changing a threshold. No deployment threshold is chosen using those labels.
+
+Regenerate the diagnostic tables and plots offline from the included predictions and routing traces with the root uv environment.
+
+```bash
+for step in diagnostics transitions; do
+  uv run --locked python -m agentdecision.frontier.evaluation.$step
+done
+for step in rematch transfer; do
+  uv run --locked python -m agentdecision.frontier.evaluation.$step report
+done
+```
+
+For fresh local inference, first build AgentDecision, download all three bases and export the curated encoder as above. The additional commands below replace the corresponding saved predictions. The archived Jev calls contain input hashes, scores and latencies. They do not require a new paid API call.
+
+```bash
+py=decision/generalist/.venv/bin/python
+"$py" -m agentdecision.training.export
+uv run --locked python -m agentdecision.frontier.evaluation.rematch prepare
+"$py" -m agentdecision.frontier.evaluation.rematch infer
+"$py" -m agentdecision.frontier.evaluation.lengths
+export OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false CPU_EMBED=1
+for m in modern-clean small-clean large-clean; do
+  "$py" -m agentdecision.frontier.evaluation.insertion "$m"
+  "$py" -m agentdecision.frontier.evaluation.insertion "$m" --dev
+  "$py" -m agentdecision.frontier.evaluation.transfer "$m"
+done
+uv run --locked python -m agentdecision.frontier.evaluation.insertion trio
+```

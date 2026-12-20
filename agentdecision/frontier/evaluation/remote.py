@@ -29,8 +29,15 @@ def evaluate(state):
 
 
 def run(split):
-    assert split in ("near", "cross", "blind", "full", "control", *PUBLIC)
-    rows = diagnostic("blind" if split in ("full", "control") else split)
+    if split.endswith("-insert"):
+        from agentdecision.frontier.evaluation.insertion import SETS, expanded
+
+        name = split.removesuffix("-insert")
+        assert name in SETS
+        rows = list(expanded(name))
+    else:
+        assert split in ("near", "cross", "blind", "full", "control", *PUBLIC)
+        rows = diagnostic("blind" if split in ("full", "control") else split)
     todo = [
         (i, y, {"task": q, "skills": sorted(s)})
         for i, (q, n, p) in enumerate(rows)

@@ -1,0 +1,13 @@
+corpus,selector,additions,gains,losses,affected_queries,nominal,joint
+Hotpot,All,196000,23032,10718,583,36041,21621
+Hotpot,Worst,2800,41,16,10,671,644
+Hotpot,Shared,2800,17,4,3,660,648
+2Wiki,All,196000,19784,10151,571,30177,18197
+2Wiki,Worst,2800,120,17,16,643,587
+2Wiki,Shared,2800,40,7,7,609,588
+MuSiQue,All,196000,14321,8102,432,12836,4859
+MuSiQue,Worst,2800,156,53,34,314,223
+MuSiQue,Shared,2800,66,18,13,278,239
+Pooled,All,588000,57137,28971,1586,79054,44677
+Pooled,Worst,8400,317,86,60,1628,1454
+Pooled,Shared,8400,123,29,23,1547,1475

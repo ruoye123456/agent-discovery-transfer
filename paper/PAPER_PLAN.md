@@ -17,3 +17,7 @@ Appendix gives reproduction notes and additional results. PDF and README share p
 ## Review decisions
 
 The independent outline review flagged the mismatch between replacing a skill and deleting one. We added the complete team and measured both deletions, then added an incomplete three-skill control to expose false positives. The final draft separates the nominal retrieval cost, the individual panel metrics, the deletion triples and deployment latency. Appendix A contains the model ablations. External benchmark sizes remain disjoint from claims about the sampled Jev comparison.
+
+## Revised analysis
+
+The paper now distinguishes votes that change an executed trajectory from extra skills that can be ignored. The corresponding evidence comes from all 588,000 retrieval comparisons, a symmetric same-sector insertion study, and a rematched execution study. Both new tests reuse requests and do not enlarge the original benchmark. The rank plot and the threshold ceiling separate ordering errors from cutoff errors. The final layout uses eight body pages, one reference page and one appendix page.
