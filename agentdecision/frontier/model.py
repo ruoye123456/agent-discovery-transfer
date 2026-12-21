@@ -104,8 +104,8 @@ class Judge(nn.Module):
             f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n{ending}",
             add_special_tokens=False,
         ).ids
-        if len(ids) > 512:
-            raise ValueError("Input exceeds 512 tokens")
+        if len(ids) > getattr(self, "max_tokens", 512):
+            raise ValueError(f"Input exceeds {getattr(self, 'max_tokens', 512)} tokens")
         return ids
 
     def forward(self, x, embedding=None):

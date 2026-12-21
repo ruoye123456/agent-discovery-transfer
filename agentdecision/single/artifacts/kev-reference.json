@@ -1,0 +1,15 @@
+{
+  "name": "kev-reference",
+  "arch": "kev",
+  "bi": false,
+  "transfer": false,
+  "robust": false,
+  "center": false,
+  "depth": 9,
+  "mode": "train",
+  "blocks": 2745,
+  "epochs": 1,
+  "lr": 0.00035,
+  "threshold": -0.6,
+  "epoch": 0
+}

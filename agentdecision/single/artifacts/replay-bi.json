@@ -1,0 +1,9 @@
+{
+  "name": "replay-bi",
+  "arch": "kev",
+  "depth": 9,
+  "bi": true,
+  "threshold": -0.3,
+  "step": 700,
+  "dev_score": 0.807066847343099
+}

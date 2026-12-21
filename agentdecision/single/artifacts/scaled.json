@@ -1,0 +1,9 @@
+{
+  "name": "scaled",
+  "arch": "kev",
+  "depth": 9,
+  "bi": true,
+  "threshold": -0.3,
+  "step": 1875,
+  "dev_score": 0.8264379528278529
+}

@@ -1,0 +1,9 @@
+{
+  "name": "expanded",
+  "arch": "kev",
+  "depth": 9,
+  "bi": true,
+  "threshold": -0.4,
+  "step": 1500,
+  "dev_score": 0.8125307227754129
+}

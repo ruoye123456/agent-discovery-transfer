@@ -27,7 +27,7 @@ We introduce AgentDecision to study this gap between ranking and acceptance. A j
 
 \begin{enumerate}
 \item \textbf{Benchmark.} We construct 10,881 matched requests across seven tracks. We distinguish coverage of reference capabilities, agreement with a service intent and agreement with observed executions.
-\item \textbf{Training and evaluation.} We train three local judges on contrasting actions and combine their scores in Trio. We compare absolute decisions and pairwise rankings, then vary skills on 598 requests and rematch candidates within execution-labeled requests.
+\item \textbf{Training and evaluation.} We test how training a single 0.8B judge on a broader task mix changes its errors. We also combine three specialized judges in Trio and test whether its decisions survive skill changes on 598 requests.
 \item \textbf{Extension to executed tools.} A fixed retrieval policy may use every available module. We derive a score for retaining the same evidence under any single outage and test it on an independent multi-hop retrieval task.
 \end{enumerate}
 
@@ -133,20 +133,44 @@ Source & Decisions & Acc.& F1 & Acc.& F1& Acc.& F1 & Acc.& F1& Acc.& F1\\\midrul
 \end{table*}
 
 \paragraph{Action diagnostics and public subsets.}
-We compare Jev 1.16 and the local models on 2,136 decisions (1,436 action and 700 public). The five action tests comprise Dock, two archived tests of close actions and unseen sectors, NearAction and CrossAction. We used these diagnostics during model development, including NearAction for replay comparisons and Dock for data design. We froze the resulting systems before the symmetric insertion and rematching experiments. The other six sources are sampled by stable hash after excluding sensitive-looking text and long panels. We take up to 64 pairs per source. The filter excludes texts with over 4\% non-ASCII characters and caps combined request and candidate length at 1,240 characters per side. LiveMCPBench retains 30 pairs. We reuse archived Jev responses for the 48- and 192-decision tests. Other Jev calls use one task and one sorted team per invocation. The typed predicate asks whether all operations are available and uses a 0.5 cutoff. The prompts are specific to each model's interface. All systems score candidates separately.
+We compare Jev 1.16 and the local models on 2,136 decisions (1,436 action and 700 public). The five action tests comprise Dock, two archived tests of close actions and unseen sectors, NearAction and CrossAction. We used these diagnostics during model development, including NearAction for replay comparisons and Dock for data design. We froze the resulting systems before the symmetric insertion and rematching experiments. The other six sources are sampled by stable hash after excluding sensitive-looking text and long panels. We take up to 64 pairs per source. Appendix~\ref{sec:single} gives the filters and prompts.
 
-We compute positive F1 and accuracy per track and give each track equal weight within a family. We bootstrap paired differences 5,000 times with whole sectors for Dock, earlier sectors, NearAction and CrossAction, whole services for SGD and collections for ToolRet. We resample requests elsewhere. NearAction and CrossAction share sector draws. We report pointwise 95\% intervals conditional on the fitted checkpoints.
+For these diagnostics, we compute positive F1 and accuracy per track and give each track equal weight within a family. We bootstrap paired differences 5,000 times with whole sectors for Dock, earlier sectors, NearAction and CrossAction, whole services for SGD and collections for ToolRet. We resample requests elsewhere. NearAction and CrossAction share sector draws. We report pointwise 95\% intervals conditional on the fitted checkpoints.
 
 \paragraph{When does specialization help?}
 Table~\ref{tab:main} and Fig.~\ref{fig:effects} show a strong advantage on NearAction. Trio gains 14.58 accuracy points over Jev, with interval $[10.00,18.54]$, and 12.49 F1 points. On CrossAction its 2.31-point accuracy lead has an interval spanning zero. On Dock, Trio improves over v3 by 14.58 points but trails Jev by 7.92 points, with a difference interval of $[-14.58,-2.50]$. On Dock, Trio accepts both candidates for 18 requests and rejects both for 16. These two errors account for every failed pair.
 
 On the five action tests, Trio minus Jev averages $+0.13$ accuracy points $[-2.40,2.60]$ and $-0.20$ F1 points $[-2.71,2.29]$. The gains on NearAction and losses on Dock largely cancel in the mean. On the six public subsets Trio averages 73.98\% accuracy and 66.62\% F1 against 72.51\% and 70.28\% for Jev. In particular, agreement with execution-derived labels remains below a constant classifier's 50\% accuracy. Section~\ref{sec:execution} examines how this result changes when we resample the candidate agents.
 
-\paragraph{Lexical alignment.}
-On Dock, word overlap strictly favors the correct operation on 56 requests. Trio reaches 89.29\% accuracy on these and 82.81\% on the other 64. On NearAction the corresponding rates are 93.93\% and 93.50\%. On NearAction, the drop when overlap ties or favors the wrong skill is less than half a point.
+\paragraph{Can one small judge cover both workloads?}
+We adapt Kev~\cite{kev} with a frozen binary pointer head. The model scores one team in one pass. Starting from action contrasts, we replay them alongside AgentSelect and SGD requests. Inspired by \href{https://www.liquid.ai/blog/open-d1}{d1} and a \href{https://huggingface.co/jsaurabh/qwen-decision-27b-noncausal-lora}{noncausal Qwen adapter}, we allow full attention to read both directions while keeping the recurrent layers unchanged. Expanded adds a loss emphasizing the worse decision in a matched pair. Scaled continues training on more requests. Appendix~\ref{sec:single} specifies the splits and objective.
 
-\paragraph{Training ablations.}
-The curated encoder gains 6.25 accuracy points over v3 on Dock but loses 1.47 points on CrossAction. The paired penalty has no consistent benefit over binary loss. For the larger decoder the raw training condition slightly exceeds curated development quality. All three ensemble members use the same curated source pool. Appendix~\ref{sec:ablate} provides the complete action ablation.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Seven tracks}&\multicolumn{2}{c}{Five actions}\\
+Judge & Acc. & F1 & Acc. & F1\\\midrule
+ModernBERT v3 &\textbf{76.35}&\textbf{75.71}&82.80&83.59\\
+Curated encoder &74.07&74.07&85.91&86.88\\
+Trio &75.08&72.89&92.16&92.15\\
+LiquidAI d1-2B &66.54&57.41&85.67&83.95\\
+Noncausal 27B &74.77&74.36&\textbf{94.01}&\textbf{94.42}\\\midrule
+0.8B action only &59.82&57.40&88.16&87.94\\
++ causal replay &70.99&73.31&88.32&87.78\\
++ bidirectional replay &72.19&72.99&89.51&89.03\\
+Expanded &74.02&74.21&89.91&89.36\\
+Scaled &74.52&74.13&89.05&88.26\\
+\bottomrule
+\end{tabular}
+\caption{Pooled decisions on all seven tracks versus equal-weight means over five action tests (\%). CrossAction occurs in both. The replay rows start from the same action-only update.}
+\label{tab:scale}
+\end{table}
+
+Table~\ref{tab:scale} separates training coverage from attention. Causal replay gains 11.17 accuracy points over action-only training. Switching to bidirectional attention on the same mixture prevents 754 false approvals but adds 493 false rejections. Accuracy rises 1.20 points while F1 falls 0.32. Each model uses its own development threshold.
+
+The development-selected Scaled model makes 3,198 fewer errors than the action-only model. Relative to Expanded, it gains 0.49 points on the full benchmark but loses 0.86 on actions. Scaled trails Trio by 0.57 accuracy points yet leads by 1.24 F1 points because it misses 656 fewer positive teams. On Dock, Expanded takes 11.16 ms per decision at the median versus 106.93 ms for Trio, but approves 16 incorrect teams and rejects 26 correct ones versus 18 and 16. For these offline Dock counts, Expanded has lower error cost than Trio only if a false approval costs more than five false rejections.
 
 \section{How an optional skill changes a decision}
 \paragraph{Deletion consistency.}
@@ -236,13 +260,13 @@ We also compare training signals for the shared score. We sample eight toolkits 
 
 \section{Discussion}
 \paragraph{Scope of the evidence.}
-The crossed blocks hold each team fixed while changing the requested action. The execution study holds the request fixed while changing which judged agents are compared. These designs answer different questions. A capability description can match a task even when one sampled execution fails. Thus an execution-derived rejection does not establish that the team lacks a required skill. We report sampling intervals for fixed models trained with one continuation seed. The five action sets serve as development diagnostics, and the controlled insertion results concern new combinations of their existing texts.
+The crossed blocks hold each team fixed while changing the requested action. The execution study holds the request fixed while changing which judged agents are compared. These designs answer different questions. A capability description can match a task even when one sampled execution fails. Thus an execution-derived rejection does not establish that the team lacks a required skill. Sampling intervals condition on fitted models and exclude training randomness. The five action sets serve as development diagnostics, and the controlled insertion results concern new combinations of their existing texts.
 
 \paragraph{Choosing the evaluation target.}
 Under an optional-skill contract, withdrawing approval after insertion violates feasibility. A policy that charges for every assigned tool changes that premise. For voting modules, shared evidence preserves the annotated support across more outage scenarios jointly, whereas Mean succeeds more often on a randomly chosen single outage.
 
 \section{Conclusion}
-AgentDecision separates the decision to dispatch one team from the ranking of alternatives. On CrossAction, Trio ranks every pair correctly after insertion but rejects both teams on 31 requests. Checking approved subsets recovers 3.78 accuracy points there and only 0.42 on NearAction, where false approvals offset most of the gain. For rematched execution labels even the best common threshold reaches only 50.42\%. The retrieval extension shows why an execution policy needs its own test. Optimizing support across outages improves joint coverage at a cost in normal operation.
+AgentDecision separates dispatch from ranking. Broader training improves pooled accuracy while the best action mean among our 0.8B judges occurs before the final stage. On CrossAction, Trio ranks every pair correctly after insertion but rejects both teams on 31 requests. Checking approved subsets recovers 3.78 accuracy points there and only 0.42 on NearAction, where false approvals offset most of the gain. For rematched execution labels even the best common threshold reaches only 50.42\%. The retrieval extension shows why an execution policy needs its own test. Optimizing support across outages improves joint coverage at a cost in normal operation.
 
 \clearpage
 {\small
@@ -267,6 +291,13 @@ Model & Dev. quality & Dock & Close actions & Earlier sectors & NearAction & Cro
 \paragraph{Variants.}
 The modern family starts from v3, which uses a low-rank update to the v2 encoder. Small and large refer to the Qwen reranker and instruction model. Base denotes the starting checkpoint. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses curated additions with binary loss. Trap replaces 400 curated-recipe blocks per epoch with contrasts where inspection echoes an execution command. We reuse the clean condition for all ensemble components. The code stores per-candidate scores and thresholds, enabling new metrics without queries to a remote service.
 
+\paragraph{Lexical alignment.}
+On Dock, word overlap strictly favors the correct operation on 56 requests. Trio reaches 89.29\% accuracy on these and 82.81\% on the other 64. On NearAction the corresponding rates are 93.93\% and 93.50\%. On NearAction, the drop when overlap ties or favors the wrong skill is less than half a point.
+
+\paragraph{Training ablations.}
+The curated encoder gains 6.25 accuracy points over v3 on Dock but loses 1.47 points on CrossAction. The paired penalty has no consistent benefit over binary loss. For the larger decoder the raw training condition slightly exceeds curated development quality. All three ensemble members use the same curated source pool. The table above reports each training condition.
+
+\clearpage
 \section{Matched OpenCode Go comparison}
 \begin{table}[!ht]
 \centering\small
@@ -278,6 +309,9 @@ Model & Acc. & F1 & Acc. & F1 & Acc. & F1 & Acc. & F1\\\midrule
 Curated encoder & \textbf{82.83} & \textbf{82.90} & \textbf{81.74} & \textbf{81.74} & 90.62 & 90.62 & 79.17 & 81.48\\
 Duo & 80.15 & 78.95 & 77.88 & 76.17 & 94.27 & 94.24 & 81.25 & 83.02\\
 Trio & 78.71 & 77.92 & 75.74 & 74.72 & 94.79 & 94.74 & 89.58 & 89.36\\
+Expanded & 75.82 & 77.44 & 73.19 & 75.74 & 87.50 & 85.88 & 95.83 & 95.65\\
+Scaled & 77.95 & 78.67 & 75.99 & 77.40 & 85.94 & 83.83 & 95.83 & 95.65\\
+LiquidAI d1-2B & 72.05 & 66.06 & 68.09 & 60.08 & 95.31 & 95.19 & 79.17 & 75.00\\
 Gemini Decision 1 & 77.40 & 75.90 & 73.68 & 71.73 & 95.83 & 95.70 & \textbf{97.92} & \textbf{97.87}\\
 Gemini Decision 2 & 76.51 & 73.61 & 73.03 & 69.29 & 93.75 & 93.41 & 95.83 & 95.65\\
 Jev 1.14 & 74.86 & 71.67 & 70.64 & 66.16 & \textbf{96.35} & \textbf{96.30} & 95.83 & 95.83\\
@@ -295,13 +329,20 @@ We bootstrap whole requests within each of the five samples 5,000 times. The enc
 
 \section{Serving and reproducibility}
 \paragraph{Remote timing.}
-On the 1,456 pooled decisions in Table~\ref{tab:go}, endpoint medians were 384.92 ms for Jev 1.16, 388.53 ms for Jev 1.14, 472.54 ms for GPT-6 Luna Decision, 562.11 ms for Gemini Decision 2 and 613.53 ms for Gemini Decision 1. Network and queue time contribute to these measurements. The local timing experiment uses different inputs and excludes HTTP, so the ratio cannot isolate hardware speedup.
+On the 1,456 pooled decisions in Table~\ref{tab:go}, endpoint medians were 384.92 ms for Jev 1.16, 388.53 ms for Jev 1.14, 472.54 ms for GPT-6 Luna Decision, 562.11 ms for Gemini Decision 2 and 613.53 ms for Gemini Decision 1. Network and queue time contribute to these measurements. The local Dock timing experiment uses different inputs from the Go pool and excludes HTTP, so the ratio cannot isolate hardware speedup.
 
 \paragraph{Serving protocol.}
 We time 240 sequential Dock calls after warm-up on RTX 3090 GPUs, including tokenization and transfers. Median and 95th percentile latencies are 3.58 and 3.69 ms for the encoder, 13.55 and 14.13 ms for Duo, and 106.93 and 123.71 ms for Trio on a shared GPU. The subset rule takes up to four calls. On Dock, Jev 1.16's median end-to-end latency was 1,275.81 ms including network and queue time. All local measurements exclude HTTP.
 \paragraph{Numerical behavior.}
-The comparison tables use length-bucketed offline batches. Serving uses CUDA graphs with batch size one. On Dock, Trio and the curated encoder reproduced all offline decisions. Duo differed on two, the small decoder on three and the large decoder on seven. Reduced-precision scores near the cutoff can change under different batch shapes. We rescore both sides of the correction experiment with a common batch protocol. Consequently its counts can differ slightly from separate forward passes.
+The ensemble comparisons use length-bucketed offline batches. Serving uses CUDA graphs with batch size one. On Dock, Trio and the curated encoder reproduced all offline decisions. Duo differed on two, the small decoder on three and the large decoder on seven. Reduced-precision scores near the cutoff can change under different batch shapes. We rescore both sides of the correction experiment with a common batch protocol. Consequently its counts can differ slightly from separate forward passes.
 
 \paragraph{Data and software.}
 The repository includes manifests, split builders, model updates, reconstruction instructions and original reports on routing and benchmark construction. The raw external sources remain subject to their own terms. Synthetic cases and numeric outputs are distributed for offline analysis. The local API requires no remote judge. We used ARIS for planning, writing and numerical review. Codex assisted with code, text and synthetic data.
+\clearpage
+\section{Single-model experiments and full benchmark}
+\label{sec:single}
+\paragraph{Public subsets and action diagnostics.}
+The filter excludes texts with over 4\% non-ASCII characters and caps combined request and candidate length at 1,240 characters per side. LiveMCPBench retains 30 pairs. We reuse archived Jev responses for the 48- and 192-decision tests. Other Jev calls use one task and one sorted team per invocation. The typed predicate asks whether all operations are available and uses a 0.5 cutoff. The prompts are specific to each model's interface. All systems score candidates separately.
+
+\input{single}
 \end{document}
