@@ -1,5 +1,5 @@
 \subsection{Does an extra skill change the ranking or the threshold decision?}
-The Dock union contains two closely related operations. Its matched negative instead contains an operation from a different sector. To remove this asymmetry, we hold the added skill fixed across both candidates and both requests within a block. This intervention changes the text and can change the sorted position of the original skills.
+In Dock, a complete team gains a skill related to the request, while an incomplete control gains a skill from another sector. The judge could use this difference as a clue. We therefore add the same skill to both teams and keep it fixed for both requests. Inserting the skill can also change the order of the sorted descriptions.
 
 \paragraph{Symmetric insertion.}
 Take the original panels $S_x=\{c,x\}$ and $S_y=\{c,y\}$ and add the same skill $d$ to each. We scan other blocks cyclically within the sector for the first shared skill distinct from $c,x,y$ after normalization. When the sector uses the same shared skill throughout, we take a distinct contrasting skill from another block. This fallback applies to 20 CrossAction requests. The original contract assigns $d$ no role in the task. The 598 requests yield 1,196 three-skill decisions per system. All fit the 224-token encoder budget without truncation. We reuse the original thresholds.
@@ -31,7 +31,7 @@ Trio rank, three skills &97.50&98.75&100.00\\
 \end{figure}
 
 \paragraph{A selective loss of approvals.}
-Table~\ref{tab:insertion} separates the ordering of the scores from their position relative to zero. Trio loses 5.42, 4.58 and 4.62 accuracy points on Dock, NearAction and CrossAction. The ranking changes by less than one point on each. Figure~\ref{fig:rank} shows how CrossAction preserves the sign of the ranking gap with a net loss of 22 correct pairs (24 lost and two gained). Across the three tests, 59 sufficient teams move from acceptance to rejection and three move in the opposite direction. On incomplete teams the corresponding counts are 14 and 15. Thus a net loss of 56 true approvals accounts for almost the entire accuracy drop.
+On CrossAction, Trio ranks the capable team first on all 238 requests before and after insertion (Fig.~\ref{fig:rank}). Yet it rejects both teams on 31 requests after insertion, up from ten. It loses 24 fully correct pairs and gains two. The pattern extends to the other tests. Ranking accuracy changes by less than one point on each, while decision accuracy falls by 5.42 points on Dock, 4.58 on NearAction and 4.62 on CrossAction (Table~\ref{tab:insertion}). Across the three tests, Trio withdraws 59 correct approvals and gains three. On incomplete teams it withdraws 14 approvals and adds 15. Most of the loss comes from rejecting teams that still have every required skill.
 
 \paragraph{Can a scalar correction recover the loss?}
 Let $z(q,S)$ be Trio's logit. On the 800 development panels we estimate
@@ -47,7 +47,7 @@ Let $\lambda$ be the cost of a false approval relative to a false rejection. If 
 
 \section{Candidate sampling and execution labels}
 \label{sec:execution}
-Trio rejects both descriptions on 49 of the 64 AgentSearchBench requests in Table~\ref{tab:main}. Lowering a threshold could increase recall, but the positive description ranks higher on only 31 requests. We test two potential shortcuts in the sampling procedure, the source platform and the length of the description.
+On CrossAction, moving the threshold could recover some approvals because Trio still orders the teams correctly. Does that ordering survive when the labels come from actual executions? In the AgentSearchBench sample (Table~\ref{tab:main}), Trio rejects both agents on 49 of 64 requests and ranks the successful one first on just 31. We examine two features that might influence the comparison, platform and description length.
 
 \paragraph{A description-length shortcut.}
 On the full set of 2,411 requests, a rule that ranks the shorter description first wins 66.11\% of pairs. The rate is 88.96\% on the 897 pairs drawn from different platforms and 52.58\% on the remaining 1,514. The v3 encoder has the opposite pattern. Its ranking accuracy is 38.46\% across platforms and 48.35\% within a platform.
@@ -70,7 +70,7 @@ Both &50.76&49.75&49.93\\
 \paragraph{Rematching the same tasks.}
 Within each label we sort agent IDs by the hash of the request ID and agent ID. For each negative in this order we scan the positives, retaining the first eligible pair. Platform matching requires a common source platform. Length matching caps the ratio of longer to shorter description at 1.2 using character counts after preprocessing. We retain the 2,169 requests with eligible pairs in every condition and rerun the frozen v3 model at its original threshold.
 
-Matching both attributes reduces the shorter-first advantage to 0.76 points above chance (Table~\ref{tab:rematch}). Encoder accuracy increases by 1.59 points, with a paired 95\% interval of $[0.32,2.81]$ from 5,000 request resamples. Rematching changes candidate identities, so this difference measures sensitivity to the sampling policy. Even after rematching, the encoder orders only 49.75\% of pairs correctly. The execution gap persists at the ranking stage, unlike the response to optional skills under a fixed contract.
+After matching on both attributes, the shorter description wins only 50.76\% of pairs (Table~\ref{tab:rematch}). The encoder gains 1.59 accuracy points (paired 95\% interval $[0.32,2.81]$, 5,000 request resamples). Rematching changes which agents we compare, so the gain measures sensitivity to candidate selection. The encoder still ranks the successful agent first on just 49.75\% of pairs.
 
 \begin{table}[t]
 \centering\small
@@ -98,4 +98,4 @@ For $N$ pairs and acceptance rule $z\geq t$, let $F_-(t)$ and $F_+(t)$ be the em
  \max_t \operatorname{Acc}(t)
  =\tfrac12+\tfrac12\max_t\{F_-(t)-F_+(t)\}.
 \end{equation}
-We evaluate every distinct score as a cutoff, keeping ties together. On rematched agents the best possible common threshold scores 50.42\%. Even a threshold chosen with access to every test label recovers less than one point over the frozen classifier. This result distinguishes a weak ordering signal on observed executions from the strong ordering signal in the skill insertion experiment.
+We try each distinct score as a cutoff and keep ties together. Even with access to all the test labels, the best common threshold reaches 50.42\% accuracy on the rematched pairs, less than one point above the frozen judge. With ranking accuracy at 49.12\%, changing the threshold alone cannot close this gap.

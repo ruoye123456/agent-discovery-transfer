@@ -2,185 +2,83 @@
 
 [English](README.md) · **简体中文**
 
-[论文（PDF）](paper/main.pdf) · [基准数据](#what-is-in-agentdecision) · [Go 同题对比](#head-to-head-with-opencode-go) · [本地运行](#run-the-judge) · [已训练的适配器](agentdecision/frontier/artifacts/)
+[论文](paper/main.pdf) · [快速开始](#run-the-judge) · [模型选择](#选哪个模型) · [评测基准](#what-is-in-agentdecision) · [Go 同题对比](#head-to-head-with-opencode-go) · [适配器](agentdecision/frontier/artifacts/)
 
-**AgentDecision** 研究**一个候选智能体团队能否完成请求中的全部操作**：输入任务文本和自由文本形式的团队技能列表，即使没有其他团队可供排序，判决模型也只返回 `true` 或 `false`。
+**AgentDecision** 提供一套评测基准和可本地运行的模型。输入任务描述和团队的技能清单，模型判断这支团队能否完成每一步，只返回 `true` 或 `false`。
 
-**在线调度首选 [ModernBERT 精选版](#run-the-judge)。** 在下表的本地配置中，它的 Dock 延迟最低，中位数为 **3.58 ms**。在以 AgentSelect 为主的 Go 同题对比中，它的准确率和 F1 也最高，分别为 **82.83% 和 82.90%**。支持 CPU 或 CUDA，以上延迟为 GPU 实测。
+## 为什么只看排序不够？
 
-* **面向多种来源的任务**，[ModernBERT v3](agentdecision/#run-the-judge) 在七轨全量评测的 18 种配置中排名第一，准确率 / F1 为 76.35% / 75.71%。
-* **用一个 0.8B 模型辨别相似动作**，推荐 [Expanded](#single-model)。它在早期相似动作集答对 46/48，精选版为 38/48。在 Dock 上，错误放行从 38 次降至 16 次，代价是错误拒绝从 16 次增加到 26 次。
-* **追求五项动作平均分**，非因果 27B 最高，达到 94.01% / 94.42%，本次用三张 GPU 评测。单看 NearAction，[Trio](agentdecision/frontier/#serve-duo-or-trio) 的准确率最高，达 93.75%。
+一批危险品禁止走沿海线。调度员要找到这批货，并在系统里设置禁行。唯一可选的团队会查货、会查路线。它排在第一，就能接下任务吗？
 
-[18 种配置的分轨结果与速度](agentdecision/single/results/full.md) · [五项动作测试](agentdecision/single/results/diagnostics.md) · [论文方法和置信区间](paper/main.pdf#page=12)
-
-### 为什么只看排序不够？
-
-铁路调度员需要禁止本周运输的一批危险品经由沿海线通行。一个“能按类别找货、并显示计划路线”的团队，能接下这个任务吗？
-
-不能。两个团队都能按货物类别查找批次，但只有一个能为指定线路设置禁行限制。
+**不能。** 查路线和设置禁行需要不同的技能。换成一支能设置禁行、却不能查路线的团队，两个任务的答案正好反过来。
 
 | 针对同一批货的请求 | 查找 + 显示路线 | 查找 + 设置线路限制 |
 |---|:---:|:---:|
 | 显示计划运输路线 | **是** | 否 |
 | 禁止这批货经由沿海线通行 | 否 | **是** |
 
-*上表采用 [CrossAction 合成测试样本](agentdecision/data/contrasts.json#L4783-L4789)的**参考标签**（请求为简译，英文原文见[本地运行示例](#run-the-judge)）。判决模型只返回布尔值，无法更改铁路调度安排。*
+表中是简化后的 [CrossAction 合成样本与参考答案](agentdecision/data/contrasts.json#L4783-L4789)。[试跑这个例子](#run-the-judge)。
+
+排序全对也会漏掉合格团队。给两队加上同一项可选技能后，组合模型 Trio [在 238 个请求中都把合格团队排在前面](#the-same-extra-skill-can-change-both-decisions)，却有 31 次把两队都拒绝了。
+
+## 选哪个模型？
+
+**在线服务首选 [ModernBERT 精选版](#run-the-judge)。** 在下表的本地模型中，它在 Dock 上响应最快（GPU 中位耗时 **3.58 毫秒**）。在 OpenCode Go 同题对比中，它的准确率和 F1 也最高，分别为 **82.83% 和 82.90%**。
+
+* **看综合成绩，选 [ModernBERT v3](agentdecision/#run-the-judge)。** 在七个数据集的 21,762 次判决中，它的准确率（76.35%）和 F1（75.71%）均排在 18 种配置之首。
+* **用一个 0.8B 模型区分相似动作，选 [Expanded](#single-model)。** 48 次相似动作判决中，Expanded 和 Scaled 都答对 46 次，精选版答对 38 次。看五项动作测试的平均准确率，Expanded 略高（89.91% 对 89.05%）。
+
+[各数据集的成绩与速度](agentdecision/single/results/full.md) · [五项动作测试](agentdecision/single/results/diagnostics.md) · [论文方法和置信区间](paper/main.pdf#page=12)
 
 ### 速度与质量总览
 
-| 模型 | 本地 · Dock（240）<br>中位 / p95（ms） | 远程计时<br>中位 / p95（ms） | Dock · 240 次判决<br>Acc/F1 · FP/FN · Δ | Go 1,456 汇总<br>准确率 / F1（%） |
+**Dock** 包含 120 个区分相似操作的合成请求，开发期间查看过这些样本。**Go** 是另一组同题对比，83.5% 的判决来自 AgentSelect。成绩均按准确率 / 正类 F1（%）列出。
+
+| 模型 | 本地 Dock<br>中位 / p95（毫秒） | 远程<br>中位 / p95（毫秒） | Dock · 240 次<br>准确率 / F1（%） | Go · 1,456 次<br>准确率 / F1（%） |
 |---|---:|---:|---:|---:|
-| [ModernBERT（精选版）](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 | — | 77.50 / 79.39%<br>FP 38 · FN 16 · 基线 | **82.83 / 82.90** |
-| [Expanded 0.8B](#single-model) | 11.16 / 11.38 | — | 82.50 / 81.74%<br>FP 16 · FN 26 · +5.00 pp | 75.82 / 77.44 |
-| [Scaled 0.8B](#single-model) | 11.47 / 11.58 | — | 81.25 / 80.18%<br>FP 16 · FN 29 · +3.75 pp | 77.95 / 78.67 |
-| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 | — | 82.92 / 83.53%<br>FP 25 · FN 16 · +5.42 pp | 80.15 / 78.95 |
-| [Trio](agentdecision/frontier/#serve-duo-or-trio)¹ | 106.93 / 123.71 | — | 85.83 / 85.95%<br>FP 18 · FN 16 · +8.33 pp | 78.71 / 77.92 |
-| LiquidAI d1-2B | 14.60 / 14.88 | — | 82.08 / 78.82%<br>FP 3 · FN 40 | 72.05 / 66.06 |
-| Jev 1.16（Dock · 240，远程） | — | 1,275.81 / —² | 93.75 / 93.45%³<br>FP 2 · FN 13 | — |
+| [ModernBERT（精选版）](agentdecision/frontier/artifacts/modern-clean.safetensors) | 3.58 / 3.69 | — | 77.50 / 79.39 | **82.83 / 82.90** |
+| [Expanded 0.8B](#single-model) | 11.16 / 11.38 | — | 82.50 / 81.74 | 75.82 / 77.44 |
+| [Scaled 0.8B](#single-model) | 11.47 / 11.58 | — | 81.25 / 80.18 | 77.95 / 78.67 |
+| [Duo](agentdecision/frontier/#serve-duo-or-trio) | 13.55 / 14.13 | — | 82.92 / 83.53 | 80.15 / 78.95 |
+| [Trio](agentdecision/frontier/#serve-duo-or-trio)¹ | 106.93 / 123.71 | — | 85.83 / 85.95 | 78.71 / 77.92 |
+| LiquidAI d1-2B | 14.60 / 14.88 | — | 82.08 / 78.82 | 72.05 / 66.06 |
+| Jev 1.16（Dock · 240，远程） | — | 1,275.81 / —² | 93.75 / 93.45³ | — |
 | Jev 1.16（Go · 1,456） | — | 384.92 / 532.60 | — | 76.72 / 76.11 |
 | Jev 1.14（Go · 1,456） | — | 388.53 / 544.78 | — | 74.86 / 71.67 |
 | GPT-6 Luna Decision（Go · 1,456） | — | 472.54 / 621.72 | — | 72.25 / 69.30 |
 | Gemini Decision 2（Go · 1,456） | — | 562.11 / 1,179.79 | — | 76.51 / 73.61 |
 | Gemini Decision 1（Go · 1,456） | — | 613.53 / 1,178.30 | — | 77.40 / 75.90 |
 
-Dock 分数采用离线批量结果。本地计时使用预热后的 RTX 3090 和 CUDA Graphs，远端包含网络与排队。**请在同一任务集内比较质量。** [七轨常规推理计时，含 v3 和 27B](agentdecision/single/results/full.md)
+在 Dock 上，精选版误放行 38 次，**Duo 为 25 次，Trio 为 18 次**，三者都误拒 16 次。Expanded 只误放行 16 次，但误拒增至 26 次。
+
+成绩来自离线批量评测。本地用预热后的 RTX 3090 和 CUDA Graphs 测速，含分词和数据传输，不含 HTTP。远程用时包含网络和排队，不能据此计算硬件加速比。[七个数据集的测速结果，含 v3 和 27B](agentdecision/single/results/full.md)
 
 <details>
-<summary>测速条件、错误类型与数据来源</summary>
+<summary>测速条件与误差说明</summary>
 
-* **读表提示**　`—` 表示该范围内未测量或未直接报告。FP 为错误放行，FN 为错误拒绝。Δ 是本地模型相对精选版编码器的 Dock 准确率增幅，单位为百分点（pp）。
-* **Dock**　同一批 120 个请求、240 次判决。本地在预热后的 RTX 3090 上用 CUDA Graphs 逐条串行测速，含分词与数据传输，不含 HTTP。¹Trio 与另一项工作负载共用 GPU。²Jev 1.16 的远程计时含网络与排队，未直接报告 Dock p95。³[论文表 2](paper/main.pdf#page=4) 给出离线质量指标。Dock 是开发期间查看过的合成诊断集（[得分记录](agentdecision/frontier/results/scores.csv)中的 `blind`）。离线批量与单条推理相比，Duo 有 2 次判决不同，精选版编码器和 Trio 均一致。见[附录 C](paper/main.pdf#page=11)。
-* **Go 汇总**　另取每个模型 1,456 次判决，计时含成功请求的网络与排队时间，不含此前失败和重试等待。合并[各分项毫秒记录](decision/generalist/results/)后用线性插值计算 p95。两个 Gemini 模型的 `shared` 分项按[对比协议](agentdecision/frontier/evaluation/go_comparison.py#L33-L37)分别跳过[原始日志](decision/results/)前 128 次校准调用。**不同计时范围或任务集的延迟比不能用来推断硬件加速比。**
-* 离线批量与图模式相比，[Expanded 和 Scaled](agentdecision/single/results/timing.csv) 分别有 1 次和 2 次判决变化。[d1](agentdecision/single/results/d1-timing.csv) 有 1 次变化，原生模式中位 / p95 为 38.37 / 49.26 ms。[全部 Dock 分数](agentdecision/single/results/diagnostics.md)
+以下是 Dock 离线评测的错误次数。FP 是误放行，FN 是误拒。Δ 是相对精选版的准确率提升（百分点）。横线表示未测、未报告或不适用。
 
-</details>
+| 模型 | 误放行 FP | 误拒 FN | Δ（百分点） |
+|---|---:|---:|---:|
+| ModernBERT（精选版） | 38 | 16 | 基线 |
+| Expanded 0.8B | 16 | 26 | +5.00 |
+| Scaled 0.8B | 16 | 29 | +3.75 |
+| Duo | 25 | 16 | +5.42 |
+| Trio | 18 | 16 | +8.33 |
+| LiquidAI d1-2B | 3 | 40 | — |
+| Jev 1.16（Dock · 240，远程） | 2 | 13 | — |
 
----
+**Dock** 本地和远程测的是同一批 240 次判决，见 [scores.csv](agentdecision/frontier/results/scores.csv) 的 `blind` 项。¹Trio 运行时与其他任务共用 GPU。²Jev 1.16 未报告 Dock p95。³[论文表 2](paper/main.pdf#page=4) 给出离线成绩。
 
-<a name="主要贡献"></a>
+与离线批量评测相比，逐条推理时，精选版和 Trio 的判决完全一致，Duo 和 Scaled 各有 2 次变化，Expanded 和 d1 各有 1 次。d1 原生模式的中位耗时 / p95 为 38.37 / 49.26 毫秒。
 
-<a name="what-we-built"></a>
+[附录 C](paper/main.pdf#page=11) · [Expanded 和 Scaled](agentdecision/single/results/timing.csv) · [d1](agentdecision/single/results/d1-timing.csv) · [全部 Dock 分数](agentdecision/single/results/diagnostics.md)
 
-<a name="what-is-in-agentdecision"></a>
+**Go** 只统计成功请求的用时，剔除失败尝试和重试等待。合并日志后用线性插值计算 p95。两份 Gemini 日志的 shared 部分各跳过前 128 次校准调用。
 
-## AgentDecision 包含哪些数据？
-
-AgentDecision 覆盖七个分项，共 **10,881 个配对任务、21,762 次判决**。每个请求配有一个**参考正例**团队和一个等规模的**参考负例**团队，模型每次只看到其中一个团队（输入仅限任务文本与纯文本技能列表）。标签遵循**各源数据集自身的目标语义**，不等同于现实中绝对可完成——只有 **AgentSearchBench** 使用基于实际执行结果的判定。
-
-| 数据来源 | 判决次数 | 参考正例的含义 | 原始 v3 准确率 / F1（%） |
-|---|---:|---|---:|
-| [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) | 7,092 | 保留参考方案中的能力 | 83.53 / 83.88 |
-| [SGD](https://github.com/google-research-datasets/dstc8-schema-guided-dialogue) | 6,080 | 匹配请求中的服务意图 | 86.32 / 86.73 |
-| [AgentSearchBench](https://arxiv.org/abs/2604.22436) | 4,822 | 实际执行结果获判为正例 | 47.86 / 33.39 |
-| [BFCL](https://proceedings.mlr.press/v267/patil25a.html) | 2,470 | 覆盖实际调用的函数 | 84.98 / 86.27 |
-| [ToolRet](https://huggingface.co/datasets/mteb/ToolRetrieval) | 690 | 包含列出的相关工具 | 72.75 / 73.30 |
-| [CrossAction（本文）](agentdecision/data/contrasts.json) | 476 | 在留出的合成行业中覆盖确切操作 | 94.75 / 94.78 |
-| [LiveMCPBench](https://github.com/icip-cas/LiveMCPBench) | 132 | 包含标注的 MCP 工具 | 55.30 / 47.79 |
-
-*上表基线为 **ModernBERT v3**（阈值 `-0.2`；正负标签均衡；正类为 `true`）。* [数据集构建](agentdecision/#data-sources) · [配对样本索引](agentdecision/results/index.csv) · [完整基准结果](agentdecision/results/metrics.csv)
-
-上表为论文表 1 的原始 v3 结果。首屏的七轨总分来自统一的 BF16 重测，批量与数值精度会影响少数判决。
-
----
-
-## 核心实验
-
-<a name="head-to-head-with-opencode-go"></a>
-
-<a name="与-opencode-go-同题对比"></a>
-
-### 与 OpenCode Go 同题对比（1,456 次判决）
-
-将冻结的本地预测与 [OpenCode Go 模型目录](https://opencode.ai/zen/go/v1/models)全部五个决策模型的存档响应按同一批 728 个任务对齐（单元格为**准确率 / 正类 F1 %**）：
-
-| 模型 | 全部 · 1,456 | AgentSelect · 1,216 | 早期跨行业 · 192 | 早期相似动作 · 48 |
-|---|---:|---:|---:|---:|
-| **ModernBERT（精选版）** | **82.83 / 82.90** | **81.74 / 81.74** | 90.62 / 90.62 | 79.17 / 81.48 |
-| Duo（本文） | 80.15 / 78.95 | 77.88 / 76.17 | 94.27 / 94.24 | 81.25 / 83.02 |
-| Trio（本文） | 78.71 / 77.92 | 75.74 / 74.72 | 94.79 / 94.74 | 89.58 / 89.36 |
-| [Scaled 0.8B](agentdecision/single/results/scaled-secondary.csv) | 77.95 / 78.67 | 75.99 / 77.40 | 85.94 / 83.83 | 95.83 / 95.65 |
-| [Expanded 0.8B](agentdecision/single/results/expanded-secondary.csv) | 75.82 / 77.44 | 73.19 / 75.74 | 87.50 / 85.88 | 95.83 / 95.65 |
-| [LiquidAI d1-2B](agentdecision/single/results/d1-scores.csv) | 72.05 / 66.06 | 68.09 / 60.08 | 95.31 / 95.19 | 79.17 / 75.00 |
-| Gemini Decision 1 | 77.40 / 75.90 | 73.68 / 71.73 | 95.83 / 95.70 | **97.92 / 97.87** |
-| Gemini Decision 2 | 76.51 / 73.61 | 73.03 / 69.29 | 93.75 / 93.41 | 95.83 / 95.65 |
-| Jev 1.14 | 74.86 / 71.67 | 70.64 / 66.16 | **96.35 / 96.30** | 95.83 / 95.83 |
-| Jev 1.16 | 76.72 / 76.11 | 73.03 / 72.39 | 94.79 / 94.57 | **97.92 / 97.87** |
-| GPT-6 Luna Decision | 72.25 / 69.30 | 68.67 / 65.27 | 90.10 / 89.02 | 91.67 / 91.30 |
-
-* **不要仅凭汇总分数推广：** 精选版编码器相对 Go 中准确率最高的 Gemini Decision 1 领先 **+5.43 pp**（少判错 `79` 次，95% CI `[+3.23, +7.49]`），相对 F1 最高的 Jev 1.16 领先 **+6.79 pp**（`[+4.51, +9.05]`），优势主要来自占 **83.5%** 的 **AgentSelect**。在两组动作测试合并后，它比 Gemini Decision 1 **多判错 19 次**（在 AgentSelect 上少错 98 次）。
-* **Go 模型在两组动作分项均占优：** **Jev 1.14** 领先早期跨行业测试（`96.35%`），**Jev 1.16** 与 **Gemini Decision 1** 在早期相似动作测试并列（各答对 `47/48`）。置信区间通过在五个子样本内按完整请求配对重采样 5,000 次得到（三组互不重叠的 AgentSelect 子集——仅第一组保留显式服务商名称——加上早期跨行业测试与早期相似动作测试）。[分项得分、错误数与耗时](agentdecision/frontier/results/go_comparison.csv) · [配对置信区间](agentdecision/frontier/results/go_intervals.csv) · [复现对比](agentdecision/frontier/#opencode-go-comparison)
-
-### 动作诊断与公开数据子集
-
-Trio 和 Jev 1.16 的五项动作平均准确率只差 **0.13 个百分点**。拆开来看，Trio 在 NearAction 领先 **14.58** 个百分点，在 Dock 落后 **7.92** 个百分点。选择模型时，先看哪项测试最像你的任务。
-
-<details>
-<summary>查看五项动作、六个公开子集和样本复用情况</summary>
-
-* **五组动作测试（1,436 次判决）：** 按 [`macro.csv`](agentdecision/frontier/results/macro.csv) 正式等权宏平均（每组在原始精度下占 20%，再分别四舍五入），**Trio**（准确率 `92.16%` / F1 `92.15%`）与 **Jev 1.16**（`92.03%` / `92.35%`）均值接近，准确率差值为 `+0.13 pp`（`[-2.40, +2.60]`），**不构成等效证明**。优势随测试反转：`Trio` 在 **NearAction**（`93.75%` 对 `79.17%`，`+14.58 pp`）和 **CrossAction**（`96.85%` 对 `94.54%`）领先；`Jev 1.16` 在 **Dock**（`93.75%` 对 `85.83%`，Jev 领先 `7.92 pp`）和**早期相似动作测试**（`97.92%` 对 `89.58%`）领先；两者在**早期跨行业测试**准确率打平（均为 `94.79%`）。*（v3 / 精选版 / Duo 宏平均：`82.80 / 83.59`、`85.91 / 86.88`、`88.93 / 89.45`。）*
-* **六个过滤后的公开数据子集（700 次判决）：** `Trio` 等权平均 `73.98%` / `66.62%`，`Jev 1.16` 为 `72.51%` / `70.28%`。上述动作测试均属开发期间查看过的合成诊断集，未逐例完成人工裁决。
-* **样本重叠提醒（切勿相加）：** **CrossAction**（476 次判决）复用七轨基准；**早期跨行业测试**（192）与**早期相似动作测试**（48）也与上方 Go 对比重叠；六个公开子集（700）抽自七轨基准的其余六个分项（其中 AgentSelect 与 Go 对比有 12 个相同请求 ID）。[完整表格（论文表 2）](paper/main.pdf#page=4) · [得分明细](agentdecision/frontier/results/scores.csv) · [配对置信区间](agentdecision/frontier/results/paired.csv)
+[各分项毫秒记录](decision/generalist/results/) · [对比协议](agentdecision/frontier/evaluation/go_comparison.py#L33-L37) · [原始日志](decision/results/)
 
 </details>
-
-### 0.8B 模型学到了什么？
-
-只用动作对照训练时，七轨准确率为 **59.82%**。加入 AgentSelect 和 SGD 训练请求后升至 **70.99%**，再把全注意力层改为双向后达到 **72.19%**。继续扩充训练数据提高了整体准确率，但部分动作测试出现退步。
-
-[Scaled](agentdecision/single/artifacts/scaled.json) 的开发集得分最高，全部 21,762 条判决的准确率 / F1 为 **74.52% / 74.13%**。[Expanded](agentdecision/single/artifacts/expanded.json) 的全量成绩为 **74.02% / 74.21%**，五项动作平均为 89.91% / 89.36%，在我们的 0.8B 模型中最高。两者的动作均分仍落后于 Trio 和 Jev 1.16。[训练与同题分析](paper/main.pdf#page=5)
-
----
-
-<a name="how-we-train-the-local-judges"></a>
-
-## 本地判决模型如何训练？
-
-**Expanded 和 Scaled** 共用 Kev 0.8B 底座。训练时比较同一请求的正负团队，推理时只需一个团队，一次前向就能返回判决。[训练配方与适配器](agentdecision/single/BENCHMARK.md)
-
-我们用**交叉动作块**训练：固定两个团队并互换请求，使参考正例团队反转（如开头的铁路调度示例）。只看请求或只看团队的确定性规则恰好答对 `2/4`，**但交叉构造并未消除词面捷径**——按词重叠度 Jaccard 比较仍能赢下精选训练对的 `92.52%` 和 Dock 的 `65.00%`。
-
-* **ModernBERT（精选版）：** 在 **ModernBERT v3** 基础上，用筛选后的 GLM-5.3-Flash 对照样本与改写样本（`823` 条原始、`423` 条改写）做 rank-8 LoRA 继续训练。
-* **Duo 与 Trio** 分别拟合逻辑回归，直接组合底层模型对同一团队给出的原始分数。[Duo](agentdecision/frontier/artifacts/duo.json) 使用精选版编码器和 `Qwen3-Reranker-0.6B` 的分数。[Trio](agentdecision/frontier/artifacts/trio.json) 使用这两个分数和 `Qwen3-4B-Instruct-2507` 的分数。两个 Qwen 模型都经过低秩适配，学习二元判决。
-
-在 400 对 NearAction + CrossAction 开发样本上（按 10 个行业做 5 折交叉验证），**同一请求两次判决均正确**的比例由 `79.25%` 升至 `85.25%` 再到 `87.25%`（准确率 `89.50% → 92.25% → 93.38%`）。这里仅对最终线性分类器做了交叉验证；底层模型在选检查点时已使用开发集标签，且继续训练仅使用单一随机种子（`291`）。[训练与公式](paper/main.pdf#page=3) · [复现](agentdecision/frontier/#retrain-and-validate) · [分折结果](agentdecision/frontier/results/folds.csv)
-
----
-
-<a name="what-changes-a-dispatch-decision"></a>
-
-## 什么会改变调度判决？
-
-### 增加可选技能会破坏放行，即使排序完全正确
-
-<a name="增加同一项技能可能同时改变两个团队的判决结果"></a>
-
-<a name="the-same-extra-skill-can-change-both-decisions"></a>
-
-在 **598 个请求**上（Dock、NearAction、CrossAction，编码器零截断），给正负两个团队同时加上同一项可选技能后，`Trio` 的配对排序准确率仍保持 **≥97.5%**，却撤回了 **59 次原本正确的放行**（仅新增 3 次），准确率下降 **4.58–5.42 pp**。在 **CrossAction** 上，所有样本仍位于对角线上方（排序 100% 正确），却有 **31 个请求两个团队均被拒绝**（插入前为 10 个）。
-
-![CrossAction 中插入一项技能前后的成对得分。所有团队对的排序都正确，但插入技能后，有 31 个请求的两个团队均被拒绝。](paper/ranking.png)
-
-* 在 800 个开发面板上拟合的全局偏移量（`δ = 0.622`）无法修复这种非对称偏移（CrossAction 上正类平均 logit 下降 `2.17`，负类上升 `0.25`）。
-* **可选子集检查**（拥有三项技能时，任意两项子集通过即放行；**默认关闭**，最多调用四次）可将 `Trio` 在 Dock 移除技能测试中的全对三元组从 **51/120 提至 86/120**（`Jev 1.16` 为 **105/120**，零反转），并恢复 CrossAction 插入后准确率（`92.23% → 96.01%`），**但会放大错误放行**：Dock 阴性对照由 `14` 升至 `21/120`；NearAction 仅净增 `+0.42 pp`（`+24` 正确 / `+22` 错误，若误放行代价为误拒的两倍则净收益消失）；单独使用 4B 模型时准确率反而下降（`82.08% → 75.00%`）。[论文第 6 节](paper/main.pdf#page=5) · [移除测试](agentdecision/frontier/results/deletion.csv) · [插入测试](agentdecision/frontier/results/insertion.csv) · [配对对照](agentdecision/frontier/results/closure.csv) · [按标签变化](agentdecision/frontier/results/skill_changes.csv) · [说明](agentdecision/frontier/#controlled-changes-to-the-candidate-sets)
-
-### 执行结果预测在重匹配后仍接近随机
-
-在 **AgentSearchBench** 上，“较短描述优先”规则能赢下 2,411 对样本中的 `66.11%`（跨平台 `88.96%`，同平台 `52.58%`）。按**同平台且长度比 ≤ 1.2** 重新匹配候选团队后，配对**排序**接近随机：**ModernBERT v3** 为 **`49.75%`**（2,169 个请求；独立二元准确率 `49.93%`），**Trio** 为 **`49.12%`**（2,168 个请求；独立二元准确率 `49.58%`，且在 **1,533 个请求**上拒绝了双方）。即便使用测试标签挑选最优统一阈值，重匹配后的准确率上限也仅 **`50.42%`**——文本匹配无法替代实际执行验证。[论文第 7 节](paper/main.pdf#page=6) · [重匹配 CSV](agentdecision/frontier/results/transfer_match.csv)
-
----
-
-<a name="扩展研究工具失效时如何选择工具组合"></a>
-
-<a name="extension-to-tool-selection-under-outages"></a>
-
-## 扩展研究：工具失效时如何选择检索工具？
-
-*[`discovery/`](discovery/) 中的独立研究，衡量的是**检索联合覆盖率**，而非 AgentDecision 判决准确率。*
-
-参与投票的检索模块可能挤掉必要证据：在 **28,971 / 588,000** 次比较中（涉及 `1,586 / 2,100` 个问题），三模块子集成功而四模块超集失败，因此单调性子集检查不适用于此。在 **2,100 个独立多跳问题**（HotpotQA、2WikiMultiHopQA、MuSiQue 各 700 个）上，从八个模块中按**共有证据**选出四个，相对 maximin 路由将“正常 + 任意单模块失效”五次联合成功率由 **`69.24%` 提至 `70.24%`**（净增 **21 题**，其中 **16 题来自 MuSiQue**；95% CI `[+0.48, +1.57]`），代价是正常运行覆盖率下降 **3.86 pp**（`77.52% → 73.67%`），平均单次移除覆盖率也有所降低（该项由 **Mean** 以 `76.01%` 领先）。[论文第 8 节](paper/main.pdf#page=7) · [快速开始](discovery/#quick-start) · [检索结果](discovery/results/scores.csv)
-
----
 
 <a name="run-the-judge"></a>
 
@@ -189,9 +87,7 @@ Trio 和 Jev 1.16 的五项动作平均准确率只差 **0.13 个百分点**。�
 <a name="如何选择本地模型"></a>
 <a name="which-local-model-should-i-use"></a>
 
-API 接收任务文本（`task`）和技能列表（`skills`）。下面的命令启动精选版编码器服务。[Duo 和 Trio](agentdecision/frontier/#serve-duo-or-trio) 还需要额外的 Qwen 权重和支持 BF16 的 CUDA。
-
-请在仓库根目录执行（若已解压 v2 基础模型，可跳过下载步骤）：
+在仓库根目录启动精选版服务，支持 CPU 和 CUDA。若已解压 v2 底座，可跳过下载。
 
 ```bash
 bash decision/generalist/download.sh modern
@@ -201,6 +97,8 @@ py=decision/generalist/.venv/bin/python
 SKILL_MODEL=dist/generalist/modern-clean "$py" -m uvicorn decision.generalist.service:app --host 127.0.0.1 --port 8894
 ```
 
+另开一个终端，发送任务和团队技能。
+
 ```bash
 curl -sS http://127.0.0.1:8894/decide -H 'Content-Type: application/json' \
   --data-binary @- <<'JSON'
@@ -208,7 +106,7 @@ curl -sS http://127.0.0.1:8894/decide -H 'Content-Type: application/json' \
 JSON
 ```
 
-[基准标签](agentdecision/data/squares.py#L5-L10)为 `true`。将第一项技能替换为 `Display a load's planned route.`，标签变为 `false`；将任务改为 `Find the hazardous cargo load moving this week and show its route plan.`，两个团队的标签随之互换。*（此处列出参考标签，未实测本次 API 调用。）*
+[参考答案](agentdecision/data/squares.py#L5-L10)是 `true`。把第一项技能换成 `Display a load's planned route.`，参考答案就变成 `false`。如果把任务改成 `Find the hazardous cargo load moving this week and show its route plan.`，两个团队的答案就会互换。
 
 <a name="single-model"></a>
 
@@ -225,6 +123,193 @@ echo '{"task":"Find the hazardous cargo load moving this week and block it from 
 
 在这条 CrossAction 样本上，Expanded 实测返回 `true`，Scaled 误判为 `false`。[模型代码与检查点](agentdecision/single/)
 
-**主要局限：** 参考标签不等同于实际执行保证 · 合成动作诊断与检查点选择曾使用开发集（组合模型继续训练种子 `291`，混合回放种子 `702`，词面捷径仍存在） · 子集检查默认关闭；本地与远程及不同工作负载耗时不可直接相除比较。
+部署 [Duo 或 Trio](agentdecision/frontier/#serve-duo-or-trio) 也需要支持 BF16 的 CUDA 和额外的 Qwen 权重。
+
+---
+
+<a name="主要贡献"></a>
+
+<a name="what-we-built"></a>
+
+<a name="what-is-in-agentdecision"></a>
+
+## AgentDecision 包含哪些数据？
+
+基准包含 **10,881 个请求**。每个请求配两个规模相同的团队，按数据源的标准，一个合格，一个不合格。模型每次只看一个团队，共做 **21,762 次判决**。只有 AgentSearchBench 的标签来自实际执行记录。其他数据集的正例不保证实际执行成功。
+
+| 数据来源 | 判决次数 | 怎样算合格 | 原始 v3 准确率 / F1（%） |
+|---|---:|---|---:|
+| [AgentSelect](https://proceedings.mlr.press/v306/shi26ac.html) | 7,092 | 保留参考方案中的能力 | 83.53 / 83.88 |
+| [SGD](https://github.com/google-research-datasets/dstc8-schema-guided-dialogue) | 6,080 | 匹配请求中的服务意图 | 86.32 / 86.73 |
+| [AgentSearchBench](https://arxiv.org/abs/2604.22436) | 4,822 | 实际执行结果获判为正例 | 47.86 / 33.39 |
+| [BFCL](https://proceedings.mlr.press/v267/patil25a.html) | 2,470 | 覆盖实际调用的函数 | 84.98 / 86.27 |
+| [ToolRet](https://huggingface.co/datasets/mteb/ToolRetrieval) | 690 | 包含列出的相关工具 | 72.75 / 73.30 |
+| [CrossAction（本文）](agentdecision/data/contrasts.json) | 476 | 在留出的合成行业中覆盖确切操作 | 94.75 / 94.78 |
+| [LiveMCPBench](https://github.com/icip-cas/LiveMCPBench) | 132 | 包含标注的 MCP 工具 | 55.30 / 47.79 |
+
+上表沿用论文表 1 的原始 v3 成绩（阈值 `-0.2`，正类为 `true`）。18 种配置的对比用 BF16 重测了 v3，精度和批量大小会影响个别判决。
+
+[数据集构建](agentdecision/#data-sources) · [配对样本索引](agentdecision/results/index.csv) · [完整基准结果](agentdecision/results/metrics.csv)
+
+## 核心实验
+
+<a name="head-to-head-with-opencode-go"></a>
+
+<a name="与-opencode-go-同题对比"></a>
+
+### 与 OpenCode Go 同题对比（1,456 次判决）
+
+在相同的 728 个请求上，精选版比 Gemini Decision 1 **少错 79 次**。分开看，它在 AgentSelect 上少错 98 次，在两组动作题上合计多错 19 次。
+
+我们将本地模型固定版本的预测与 [OpenCode Go 目录](https://opencode.ai/zen/go/v1/models)中五个判决模型的历史回答逐题对齐。表中为准确率 / 正类 F1（%）。
+
+| 模型 | 全部 · 1,456 | AgentSelect · 1,216 | 早期跨行业 · 192 | 早期相似动作 · 48 |
+|---|---:|---:|---:|---:|
+| **ModernBERT（精选版）** | **82.83 / 82.90** | **81.74 / 81.74** | 90.62 / 90.62 | 79.17 / 81.48 |
+| Duo（本文） | 80.15 / 78.95 | 77.88 / 76.17 | 94.27 / 94.24 | 81.25 / 83.02 |
+| Trio（本文） | 78.71 / 77.92 | 75.74 / 74.72 | 94.79 / 94.74 | 89.58 / 89.36 |
+| [Scaled 0.8B](agentdecision/single/results/scaled-secondary.csv) | 77.95 / 78.67 | 75.99 / 77.40 | 85.94 / 83.83 | 95.83 / 95.65 |
+| [Expanded 0.8B](agentdecision/single/results/expanded-secondary.csv) | 75.82 / 77.44 | 73.19 / 75.74 | 87.50 / 85.88 | 95.83 / 95.65 |
+| [LiquidAI d1-2B](agentdecision/single/results/d1-scores.csv) | 72.05 / 66.06 | 68.09 / 60.08 | 95.31 / 95.19 | 79.17 / 75.00 |
+| Gemini Decision 1 | 77.40 / 75.90 | 73.68 / 71.73 | 95.83 / 95.70 | **97.92 / 97.87** |
+| Gemini Decision 2 | 76.51 / 73.61 | 73.03 / 69.29 | 93.75 / 93.41 | 95.83 / 95.65 |
+| Jev 1.14 | 74.86 / 71.67 | 70.64 / 66.16 | **96.35 / 96.30** | 95.83 / 95.83 |
+| Jev 1.16 | 76.72 / 76.11 | 73.03 / 72.39 | 94.79 / 94.57 | **97.92 / 97.87** |
+| GPT-6 Luna Decision | 72.25 / 69.30 | 68.67 / 65.27 | 90.10 / 89.02 | 91.67 / 91.30 |
+
+早期跨行业测试中，Jev 1.14 的准确率最高（96.35%）。相似动作测试中，Jev 1.16 和 Gemini Decision 1 并列第一（47/48）。
+
+<details>
+<summary>相对 Go 的优势有多大？</summary>
+
+Go 模型中，Gemini Decision 1 的准确率最高，Jev 1.16 的 F1 最高。精选版分别领先 5.43 个百分点（95% 置信区间 +3.23 至 +7.49）和 6.79 个百分点（+4.51 至 +9.05）。
+
+在五组样本内按请求配对重采样 5,000 次。三组 AgentSelect 样本互不重叠，只有第一组保留服务商名称。另两组是动作测试。
+
+[分项得分、错误数与耗时](agentdecision/frontier/results/go_comparison.csv) · [配对置信区间](agentdecision/frontier/results/go_intervals.csv) · [复现对比](agentdecision/frontier/#opencode-go-comparison)
+
+</details>
+
+### 动作诊断与公开数据子集
+
+非因果 27B 的五项平均成绩最高（准确率 94.01%，F1 94.42%），本次评测用了三张 GPU。单看 NearAction，[Trio](agentdecision/frontier/#serve-duo-or-trio) 以 93.75% 的准确率领先。
+
+Trio 和 Jev 1.16 的平均准确率只差 **0.13 个百分点**。拆开看，Trio 在 NearAction 上领先 14.58 个百分点，在 Dock 上却落后 7.92 个百分点。
+
+<details>
+<summary>平均分怎么算？哪些样本重复使用？</summary>
+
+五项合成测试共 1,436 次判决，每项权重 20%。这些样本在开发期间查看过。Trio 的平均准确率 / F1 为 92.16% / 92.15%，Jev 1.16 为 92.03% / 92.35%。准确率差的配对 95% 置信区间为 −2.40 至 +2.60 个百分点。
+
+另取六个公开数据子集，共 700 次判决。六组等权平均后，Trio 为 73.98% / 66.62%，Jev 1.16 为 72.51% / 70.28%。
+
+这些样本量不能相加。七个数据集与动作测试共用 CrossAction 的 476 次判决。Go 对比复用了早期跨行业（192 次）和相似动作（48 次）测试。六个公开子集取自其余六个数据集，其中 12 个 AgentSelect 请求也用于 Go 对比。
+
+[`macro.csv`](agentdecision/frontier/results/macro.csv) · [完整表格（论文表 2）](paper/main.pdf#page=4) · [得分明细](agentdecision/frontier/results/scores.csv) · [配对置信区间](agentdecision/frontier/results/paired.csv)
+
+</details>
+
+<a name="how-we-train-the-local-judges"></a>
+
+## 本地判决模型如何训练？
+
+训练样本和铁路示例一样，用两项任务搭配两支团队。只看任务或只看团队，四次判决只能答对两次。
+
+### 0.8B 模型学到了什么？
+
+我们在 Kev 0.8B 上微调，模型只需一次前向计算就能判断一个团队。只用相似动作样本训练时，七个数据集合计准确率为 59.82%。加入 AgentSelect 和 SGD 的训练请求后，准确率升至 70.99%。再让全注意力层双向读取上下文，准确率达到 72.19%。
+
+| 模型 | 全部 21,762 次 · 准确率 / F1（%） | 五项动作平均 · 准确率 / F1（%） |
+|---|---:|---:|
+| [Expanded](agentdecision/single/artifacts/expanded.json) | 74.02 / 74.21 | **89.91 / 89.36** |
+| [Scaled](agentdecision/single/artifacts/scaled.json) | 74.52 / 74.13 | 89.05 / 88.26 |
+
+Scaled 的开发集平均分最高。五项动作测试中，Expanded 在我们的 0.8B 模型里排名第一，仍落后于 Trio 和 Jev 1.16。
+
+[训练方法与适配器](agentdecision/single/BENCHMARK.md) · [训练与同题分析](paper/main.pdf#page=5)
+
+<details>
+<summary>精选版、Duo 和 Trio 如何训练？</summary>
+
+只比较任务和技能的用词重合度，算上平局各得半分，精选训练样本的排序准确率为 92.52%，Dock 上为 65.00%。
+
+我们用 GLM-5.3-Flash 生成样本，筛选后保留 823 组原始样本和 423 组改写样本，用秩为 8 的 LoRA 继续训练 ModernBERT v3，得到精选版。
+
+[Duo](agentdecision/frontier/artifacts/duo.json) 组合精选版与 Qwen3-Reranker-0.6B 的分数。[Trio](agentdecision/frontier/artifacts/trio.json) 直接使用这两个原始分数和 Qwen3-4B-Instruct-2507 的分数。两个 Qwen 模型均经过低秩微调。Duo 和 Trio 各自拟合一个逻辑回归模型。
+
+在 400 个开发请求上按行业做五折验证。精选版、Duo 和 Trio 对两队都判对的请求占比分别为 79.25%、85.25% 和 87.25%。交叉验证只覆盖最后的分类器，底层模型已用开发集标签选过检查点。
+
+[训练与公式](paper/main.pdf#page=3) · [复现](agentdecision/frontier/#retrain-and-validate) · [分折结果](agentdecision/frontier/results/folds.csv)
+
+</details>
+
+---
+
+<a name="what-changes-a-dispatch-decision"></a>
+
+## 什么会改变调度判决？
+
+<a name="增加可选技能会破坏放行即使排序完全正确"></a>
+
+### 多了一项技能，团队为什么反而被拒绝？
+
+<a name="增加同一项技能可能同时改变两个团队的判决结果"></a>
+
+<a name="the-same-extra-skill-can-change-both-decisions"></a>
+
+下图每个点代表一个 CrossAction 请求。238 个点都在对角线上方，说明 Trio 每次都把合格团队排在前面。但只有左上角的点代表两队都判对。加了一项可选技能后，Trio 同时拒绝两队的情况从 **10 次增至 31 次**。
+
+![CrossAction 中插入一项技能前后的成对得分。所有团队对的排序都正确，但插入技能后，有 31 个请求的两个团队均被拒绝。](paper/ranking.png)
+
+合并 Dock、NearAction 和 CrossAction 的 598 个请求来看，Trio 撤回了 59 次正确放行，只新增 3 次。各组排序准确率均不低于 97.5%，判决准确率却下降 4.58 至 5.42 个百分点。编码器没有截断任何输入。
+
+<details>
+<summary>把技能拆开检查有用吗？</summary>
+
+三项技能中只要有两项足够，就放行整个团队。这项检查默认关闭，最多调用四次。Dock 上，Trio 对完整团队及两种删减结果都判对的请求从 51/120 增至 86/120。对照组中，误放行也从 14/120 增至 21/120。
+
+CrossAction 准确率从 92.23% 升至 96.01%。NearAction 新增 24 次正确放行和 22 次误放行。如果误放行的代价是误拒的两倍，总成本反而上升。
+
+[论文第 6 节](paper/main.pdf#page=5) · [移除测试](agentdecision/frontier/results/deletion.csv) · [插入测试](agentdecision/frontier/results/insertion.csv) · [配对对照](agentdecision/frontier/results/closure.csv) · [按标签变化](agentdecision/frontier/results/skill_changes.csv) · [说明](agentdecision/frontier/#controlled-changes-to-the-candidate-sets)
+
+</details>
+
+<a name="执行结果预测在重匹配后仍接近随机"></a>
+
+### 看技能描述，能预测实际执行结果吗？
+
+AgentSearchBench 有 2,411 对候选智能体。每次都选描述较短的一方，竟能选对 66.11%。跨平台配对时为 88.96%，同平台时只有 52.58%。
+
+我们把同一平台的智能体重新配对，较长描述最多是较短描述的 1.2 倍。Trio 的排序准确率只有 49.12%，接近随机猜测。即使用测试答案挑选最佳统一阈值，判决准确率也只有 **50.42%**。
+
+| 模型 | 请求数 | 排序准确率 | 判决准确率 |
+|---|---:|---:|---:|
+| ModernBERT v3 | 2,169 | 49.75% | 49.93% |
+| Trio | 2,168 | 49.12% | 49.58% |
+
+有 1 个请求超出重排模型的输入上限。Trio 在 1,533 个请求中拒绝了两个候选智能体。 [论文第 7 节](paper/main.pdf#page=6) · [重匹配 CSV](agentdecision/frontier/results/transfer_match.csv)
+
+---
+
+<a name="扩展研究工具失效时如何选择工具组合"></a>
+
+<a name="extension-to-tool-selection-under-outages"></a>
+
+## 扩展研究：工具失效时如何选择检索工具？
+
+一个检索模块投下的一票，就可能把关键证据挤出结果。在[独立检索实验](discovery/)中，我们逐题尝试不同的模块组合。2,100 道题里有 1,586 道出现过这种情况，移除一个模块反而找齐了证据。
+
+我们从八个模块中选四个，先全部运行，再依次停用一个。与 Maximin 相比，按共同证据选择组合后，五次都找齐证据的比例从 69.24% 升至 70.24%（**净增 21 题**）。四个模块都可用时，覆盖率则从 77.52% 降至 73.67%。
+
+<details>
+<summary>检索数据与取舍</summary>
+
+588,000 次比较中有 28,971 次出现上述反转。HotpotQA、2WikiMultiHopQA 和 MuSiQue 各贡献 700 题。净增的 21 题中，16 题来自 MuSiQue。提升的配对 95% 置信区间为 +0.48 至 +1.57 个百分点。若随机停用一个模块，Mean 的平均覆盖率最高（76.01%）。
+
+[论文第 8 节](paper/main.pdf#page=7) · [快速开始](discovery/#quick-start) · [检索结果](discovery/results/scores.csv)
+
+</details>
+
+---
 
 [复现训练与评测](agentdecision/frontier/) · [工具路由模型](discovery/#quick-start) · [早期基于标签的训练](agentdecision/curriculum/) · [论文与资料来源](paper/) · [智能体复用研究](agentselect/)

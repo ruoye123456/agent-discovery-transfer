@@ -1,19 +1,35 @@
 \paragraph{Training and model selection.}
-The 0.8B judge computes a scaled inner product between the final query vector and the difference between the yes and no option keys. We merge the Kev weights, freeze the pointer head and train 565,248 rank-eight adapter parameters in the last nine layers. The first stage uses 5,490 action requests. Both replay runs start from this checkpoint with 2,400 action requests, 2,200 AgentSelect requests split evenly across two description styles and 1,000 SGD requests. Expanded starts from bidirectional replay and uses 3,000, 8,000 and 1,000 requests respectively. Scaled starts from Expanded and uses 5,000, 24,000 and 1,000. Action and SGD requests recur across stages. New AgentSelect requests have distinct normalized texts. We exclude exact normalized overlaps with development and test requests. This check cannot detect paraphrases or contamination in upstream training.
+We merge the Kev weights, freeze the binary pointer head and train 565,248 parameters in rank-eight adapters on the last nine layers. The score is the scaled inner product of the final query vector and the difference between the yes and no option keys.
+
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+Training stage & Starting point & Action & AgentSelect & SGD\\\midrule
+Action only & Kev 0.8B & 5,490 & 0 & 0\\
+Causal or bidirectional replay & Action only & 2,400 & 2,200 & 1,000\\
+Expanded & Bidirectional replay & 3,000 & 8,000 & 1,000\\
+Scaled & Expanded & 5,000 & 24,000 & 1,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each count is a request paired with two teams. Both replay variants start from the same checkpoint. Action and SGD requests recur across stages. AgentSelect contributes fresh requests split evenly between two description styles. We exclude normalized text matches with development and test requests. This check cannot detect paraphrases or overlap with pretraining data.
 
 For negative and positive logits $z_-,z_+$, let $b$ be the mean binary cross-entropy of the two decisions. Replay minimizes $b$. For Expanded and Scaled we minimize
 \[
 \tfrac12 b + \tfrac12\log(1+\exp(z_-)+\exp(-z_+)).
 \]
-The second term increases the relative gradient on the larger signed error. Pairing is needed only for training. Expanded changes both data and objective, so their effects cannot be disentangled. All continuation runs use AdamW, seed 702, gradient clipping at one, eight requests per update and one pass. The peak rate is $1.5\cdot10^{-4}$, reduced to $9\cdot10^{-5}$ for Scaled. We evaluate halfway through and at the end. We search thresholds from $-4$ to 4 at intervals of 0.1. We average accuracy, positive F1 and both-correct rate within each development set, then average across action, AgentSelect and SGD sets of 400, 400 and 240 requests. Expanded selects step 1,500 at $-0.4$. Scaled selects step 1,875 of 3,750 at $-0.3$.
+The second term gives the larger signed error more weight. At inference we need only one team. Expanded changes both the data and the loss, so the comparison cannot isolate their effects.
+
+\paragraph{Optimization.}
+For each continuation we make one pass with AdamW, seed 702, eight requests per update and gradient clipping at one. The peak learning rate is $1.5\cdot10^{-4}$ for replay and Expanded and $9\cdot10^{-5}$ for Scaled. We evaluate at the midpoint and end, searching thresholds from $-4$ to 4 in steps of 0.1. Within each development set we average accuracy, positive F1 and the fraction of requests with both decisions correct. We then weight the three sets equally (400 action, 400 AgentSelect and 240 SGD requests). We select step 1,500 at $-0.4$ for Expanded and step 1,875 of 3,750 at $-0.3$ for Scaled.
 
 \paragraph{Uncertainty and operating points.}
 For the seven-track comparison we resample whole requests within each track 5,000 times, retaining both teams and paired predictions. Scaled minus Trio gives accuracy and F1 differences in points of $-0.57$ $[-1.08,-0.06]$ and $+1.24$ $[0.67,1.80]$. Against noncausal 27B the differences are $-0.26$ $[-0.82,0.30]$ and $-0.23$ $[-0.82,0.35]$. The latter intervals do not establish equivalence. On five actions, Expanded minus bidirectional replay gives $+0.40$ accuracy points $[-0.56,1.54]$ under the grouped bootstrap. These intervals condition on the models and the sampled domains.
 
-\paragraph{Implementation and latency.}
+\paragraph{Implementations and seven-track timing.}
 We use the released \href{https://huggingface.co/LiquidAI/d1-2B}{d1-2B} text path with a single binary field and threshold 0.5. The \href{https://huggingface.co/mlx-community/Qwen3.5-0.8B-decision}{MLX weights} use a local PyTorch port of the OptiQ 0.9 joint head without native parity verification. Chinese Decision uses its Chinese wrapper with English evidence. The 27B text model merges rank-16 updates on Qwen3.8-27B and compares the final two option logits. Its embeddings reside on CPU and the layers span three GPUs (28, 28, 8). Offline Qwen inputs allow 2,048 tokens, versus 512 for our single-model service. ModernBERT retains its 224-token packing. Base reranker and 4B thresholds are 4.0 and $-7.4$. We rerun v3 in BF16 at $-0.2$, so rounding and batching can change predictions relative to Table~\ref{tab:original}.
 
-For the full benchmark we use warmed eager execution on RTX 3090 GPUs. We time both panels of the same 32 sampled requests per track (seed 291). The pooled latency distribution weights tracks equally, whereas pooled accuracy weights decisions equally. Timings include tokenization, transfers and synchronous readout, excluding HTTP. Throughput uses separate batch passes. We use PyTorch recurrent kernels and BF16 except for the FP16 curated encoder. Device sharing and cross-device transfers affect wall time. In the separate 240-call Dock graph experiment, Expanded and Scaled have median/p95 times of 11.16/11.38 and 11.47/11.58 ms with one and two decisions differing from offline evaluation. Graph execution for d1 gives 14.60/14.88 ms versus 38.37/49.26 ms in native mode, with one changed decision.
+For the full benchmark we use warmed eager execution on RTX 3090 GPUs. We time both panels of the same 32 sampled requests per track (seed 291). The pooled latency distribution weights tracks equally, whereas pooled accuracy weights decisions equally. Timings include tokenization, transfers and synchronous readout, excluding HTTP. Throughput uses separate batch passes. We use PyTorch recurrent kernels and BF16 except for the FP16 curated encoder. Device sharing and cross-device transfers affect wall time.
 \clearpage
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{lrrrrrrrrr}\toprule
