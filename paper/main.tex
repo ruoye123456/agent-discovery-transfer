@@ -30,8 +30,8 @@ AgentDecision tests that decision directly. A judge sees a request $q$ and the s
 This gives us a way to test a judge without running the team. We can add an irrelevant skill and count how often the judge withdraws approval. On 598 requests our ensemble withdraws 59 correct approvals and gains just three, even though its ranking accuracy stays at or above 97.5\% on each test.
 
 \begin{enumerate}
-\item \textbf{Benchmark.} We pair two teams with each of 10,881 requests and evaluate each team separately. Seven tracks distinguish skill coverage, service intent, exact actions and observed execution.
-\item \textbf{Local judges.} We compare a 0.8B model trained on increasingly diverse requests with an ensemble of three judges. We trace errors to the acceptance threshold when rankings hold and test the rankings themselves when labels come from executions.
+\item \textbf{Benchmark.} We vary one skill entry at a time across 10,881 matched requests. On the 4,001 requests with multiple entries per team, our v3 encoder ranks 3,716 pairs correctly but makes both decisions correctly on only 2,668.
+\item \textbf{Local judges.} We test whether combining judges reduces false approvals and whether a single 0.8B model can distinguish similar operations without losing accuracy on other tasks.
 \item \textbf{Tool selection.} When tools vote, an extra tool can change what a system retrieves. We select tools by the evidence they retain across outages and test the rule on 2,100 independent questions.
 \end{enumerate}
 
@@ -50,9 +50,9 @@ ToolRobustBench studies perturbations in tool calling~\cite{robust}. ToolChoiceC
 A judge receives a task and a list of skills in plain text. Agents may share intermediate results and have the permissions they need. Every external operation must appear in the list. The judge returns a Boolean without seeing another team, the data source, past outcomes or a reference solution. The meaning of a positive label depends on the source.
 
 \paragraph{Matched construction.}
-Every retained request has a positive and a negative candidate of equal size. For AgentSelect we use a panel-disjoint Part II test and replace a reference capability. For LiveMCPBench we resolve numbered tools uniquely and prefer substitutions on the same server. For BFCL we replace a called function with an offered distractor on multiple or parallel-multiple requests. For ToolRet we substitute within the same collection. For Schema-Guided Dialogue (SGD)~\cite{sgd} we contrast explicit first-turn intents within the service. For AgentSearchBench we sample an explicitly positive and negative description by hash from the single-agent validation ranking, excluding partially relevant teams.
+Each pair differs in exactly one entry after normalization (Appendix~\ref{sec:ablate}). For AgentSelect we use a panel-disjoint Part II test and replace a reference capability. For LiveMCPBench we resolve numbered tools uniquely and prefer substitutions on the same server. For BFCL we replace a called function with an offered distractor on multiple or parallel-multiple requests. For ToolRet we substitute within the same collection. For Schema-Guided Dialogue (SGD)~\cite{sgd} we contrast explicit first-turn intents within the service. For AgentSearchBench we sample an explicitly positive and negative description by hash from the single-agent validation ranking, excluding partially relevant teams.
 
-A negative label in the four capability and tool tracks means that a component of the recorded solution is missing. Another plan might still work. SGD asks whether the service matches the user's intent. AgentSearchBench asks whether the prediction agrees with an observed run. A capable agent can fail a run, so these labels answer different questions.
+For LiveMCPBench, BFCL, ToolRet and SGD we choose the eligible replacement with the highest word-set Jaccard similarity to the removed entry, breaking ties by hash. A missing reference capability need not rule out every possible plan. Likewise, a capable agent can fail an observed run. We report each source separately.
 
 \begin{table}[t]
 \centering\small
@@ -82,7 +82,7 @@ Dock tests the same distinction by removing skills. For either request the full 
 The v2 encoder is ModernBERT-base adapted to AgentSelect and synthetic operations. For v3, we update its attention layers with rank-eight adapters on crossed blocks, AgentSelect replay, recomposed operations and SGD training pairs. The objective combines binary cross-entropy, squared probability error and a term favoring the correct assignment of both requests in a block. We retain the original v3 threshold of $-0.2$.
 
 \paragraph{Error diagnosis.}
-On CrossAction, v3 gets all four decisions right in 97 of 119 blocks, up from 68 for v2. To target harder cases, we asked Jev 1.16 to label 500 training contrasts by scope, state change and opposite effects. We used these tags to sample examples and kept the original answers. On NearAction (480 synthetic decisions), uniform replay and tag-based replay both reach 87.29\% accuracy, up from 85.00\% for v3. Adaptive replay reaches 88.75\%. Its 1.46-point gain over uniform replay has a paired 95\% interval of $[-0.63,3.54]$.
+On CrossAction, v3 solves all four decisions in 97 of 119 blocks, up from 68 for v2. Accuracy rises 10.29 points (paired 95\% interval $[6.30,14.92]$ over 12 sectors). We asked Jev 1.16 to tag 500 training contrasts by scope, state change and opposite effects for sampling, keeping the original labels. On NearAction (480 synthetic decisions), uniform and tag-based replay both reach 87.29\%, up from 85.00\% for v3. Adaptive replay reaches 88.75\%. Its 1.46-point gain over uniform replay has a paired 95\% interval of $[-0.63,3.54]$.
 
 \paragraph{Constructing harder contrasts.}
 Only 77 of 1,000 hard training requests combine a connective (and, after or then) with a token Jaccard overlap of at least 0.25 between the contrasting skills. The corresponding count on Dock is 90 of 120. This observation motivated a new pool of training contrasts. GLM-5.3-Flash generated 943 crossed blocks varying the target, direction, effect or format of an operation, followed by 734 paraphrases. The same generator checked the four assignments in each block. We excluded seven batches flagged during inspection, filtered paraphrase batches with frequent character-level alignment errors and deduplicated normalized requests. The curated pool retains 823 originals and 423 rewrites.
@@ -176,8 +176,8 @@ Training on similar actions alone yields 88.16\% mean action accuracy but only 5
 
 Scaled has the highest average score across the three development sets. Compared with Expanded it gains 0.49 accuracy points overall and loses 0.86 on actions. Compared with Trio it rejects 656 fewer positives but accepts 779 more negatives. Its positive F1 rises by 1.24 points while accuracy falls by 0.57.
 
-\paragraph{When is the smaller model preferable?}
-On 240 Dock decisions, median serving latency was 11.16 ms for Expanded and 106.93 ms for Trio. Offline, Expanded made two fewer false approvals (16 versus 18) and ten more false rejections (26 versus 16). Ignoring compute costs, Expanded has lower total error cost on Dock only when a false approval costs more than five false rejections.
+\paragraph{Which judge should a dispatcher use?}
+We recommend the curated encoder for low-latency screening (3.58 ms median on 240 short Dock inputs) and v3 for the seven-track mix. For similar actions, Expanded takes 11.16 ms versus Trio's 106.93 ms. Offline on Dock, Expanded makes two fewer false approvals (16 versus 18) and ten more false rejections (26 versus 16). Ignoring compute, Expanded beats Trio on cost only if a false approval costs more than five false rejections.
 
 \section{How an optional skill changes a decision}
 \paragraph{Deletion consistency.}
@@ -285,6 +285,12 @@ The right response to a dispatch error depends on where the judge fails. On Cros
 \appendix
 \section{Training contrasts and data preparation}
 \label{sec:ablate}
+\paragraph{What does a matched pair control?}
+We verified all 10,881 pair hashes against the manifest. After case folding and splitting on non-word characters, every request is unique. Both lists have the same size and differ by one substitution. A rule using only the request or the list size must give the same answer twice and gets exactly 50\% accuracy. Neither normalized requests nor complete lists match the training and development examples enumerated in \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/test_benchmark.py}{the original integrity test}. Individual skills and paraphrases can recur. A list entry may describe an entire agent.
+
+\paragraph{Where ranking misses errors.}
+We group the original logits in Table~\ref{tab:original} by entries per candidate. For 6,880 single-entry requests, v3 strictly ranks the positive higher on 5,217 and gets both decisions right on 3,682. For 4,001 requests with two to eight entries, the counts are 3,716 and 2,668. Both decisions require $s_- < t \le s_+$, which implies correct ranking. Thus 1,048 correctly ordered multi-entry pairs receive two approvals or two rejections. AgentSelect supplies 3,466 of these 4,001 requests, so differences between size groups also reflect source mix. We release \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/by_skill_count.csv}{counts by source and list size}.
+
 \begin{table}[!ht]
 \centering\small
 \begin{tabular}{lrrrrrr}
@@ -296,19 +302,16 @@ Model & Dev. quality & Dock & Close actions & Earlier sectors & NearAction & Cro
 \caption{Training ablations. Development quality averages accuracy and both-correct rate. Other columns are accuracies in percent. For Duo and Trio development values use out-of-fold readouts.}\label{tab:train}
 \end{table}
 \paragraph{Variants.}
-The modern family starts from v3, which uses a low-rank update to the v2 encoder. Small and large refer to the Qwen reranker and instruction model. Base denotes the starting checkpoint. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses curated additions with binary loss. Trap replaces 400 curated-recipe blocks per epoch with contrasts where inspection echoes an execution command. We reuse the clean condition for all ensemble components. The code stores per-candidate scores and thresholds, enabling new metrics without queries to a remote service.
+In Table~\ref{tab:train}, modern, small and large start from v3, the Qwen reranker and the instruction model. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses binary loss with curated additions. Trap replaces 400 blocks per epoch with examples where inspection echoes an execution command.
 
-\paragraph{Lexical alignment.}
-On Dock, word overlap strictly favors the correct operation on 56 requests. Trio reaches 89.29\% accuracy on these and 82.81\% on the other 64. On NearAction the corresponding rates are 93.93\% and 93.50\%. On NearAction, the drop when overlap ties or favors the wrong skill is less than half a point.
+\paragraph{Training and word overlap.}
+The curated encoder gains 6.25 points over v3 on Dock and loses 1.47 on CrossAction. The paired penalty has no consistent advantage. We use curated data for all three judges, though raw data scores slightly higher on development for the large decoder. Word overlap favors the correct operation on 56 Dock requests. Trio scores 89.29\% there and 82.81\% on the other 64. On NearAction the rates are 93.93\% and 93.50\%.
 
-\paragraph{Training ablations.}
-The curated encoder gains 6.25 accuracy points over v3 on Dock but loses 1.47 points on CrossAction. The paired penalty has no consistent benefit over binary loss. For the larger decoder the raw training condition slightly exceeds curated development quality. All three ensemble members use the same curated source pool. Table~\ref{tab:train} reports each condition.
+\paragraph{Public subsets and action tests.}
+We cap non-ASCII characters at 4\% and each request plus candidate at 1,240 characters, leaving 30 LiveMCPBench pairs. We reuse archived Jev responses for the 48- and 192-decision tests. Other Jev calls ask whether one sorted team covers all operations, with a 0.5 cutoff. Prompts follow each model's interface.
 
-\paragraph{Public subsets and action diagnostics.}
-The filter excludes texts with over 4\% non-ASCII characters and caps combined request and candidate length at 1,240 characters per side. LiveMCPBench retains 30 pairs. We reuse archived Jev responses for the 48- and 192-decision tests. Other Jev calls use one task and one sorted team per invocation. The typed predicate asks whether all operations are available and uses a 0.5 cutoff. The prompts are specific to each model's interface. All systems score candidates separately.
-
-\paragraph{Data and software.}
-The repository includes manifests, split builders, model updates, reconstruction instructions and original reports on routing and benchmark construction. The raw external sources remain subject to their own terms. Synthetic cases and numeric outputs are distributed for offline analysis. The local API requires no remote judge. We used ARIS for planning, writing and numerical review. Codex assisted with code, text and synthetic data.
+\paragraph{Reproduction.}
+We release manifests, builders, model updates and scores. Upstream terms apply to external data. We used ARIS for planning, writing and numerical review. Codex assisted with code, text and synthetic data.
 
 \clearpage
 \section{Matched OpenCode Go comparison}

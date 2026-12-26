@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3faf8">
+<title>AgentDecision · 这支智能体团队能完成任务吗？</title>
+<meta name="description" content="从 10,881 个配对请求出发，探索智能体的技能是否覆盖任务，比较本地判决模型与 OpenCode Go，并按延迟和误判成本选型。">
+<style>
+:root{--ink:#102d37;--sub:#49616b;--muted:#587079;--green:#007a68;--mint:#e3f6f0;--line:#dbe7e5;--pale:#f4f8f8;--orange:#bc4c20;--nav:72px}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--nav);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:white;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}
+button{border:none;background:none;padding:0}
+a,button,summary,select{touch-action:manipulation}
+:focus-visible{outline:3px solid #e58346;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+p{color:var(--sub)}
+b,strong{color:var(--ink)}
+h2{font-size:clamp(27px,3vw,37px);letter-spacing:-.035em;margin:12px 0 16px}
+h3{font-size:20px;letter-spacing:-.015em;margin:0 0 10px}
+.wrap{width:min(1160px,89%);margin:auto}
+.row,.nav,.nav nav,.brand,.actions,.btn,.switch,.key,.footer{display:flex;align-items:center;gap:14px}
+.row,.nav,.footer{justify-content:space-between}
+header{position:sticky;top:0;background:#fffffff5;z-index:9;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.nav{height:var(--nav)}
+.brand{font:bold 22px/1 Arial,sans-serif;letter-spacing:-.85px;color:var(--ink);gap:9px}
+.brand:hover,.nav a:hover,.btn:hover{text-decoration:none}
+.nav nav{height:100%;gap:clamp(16px,2.5vw,36px)}
+.nav nav a{display:grid;align-items:center;height:100%;font-size:15px;color:var(--sub);border-bottom:3px solid transparent;padding-top:3px;font-weight:550}
+.nav nav a:hover,.nav nav a.on{color:var(--green);border-color:var(--green)}
+.btn{justify-content:center;gap:9px;white-space:nowrap;padding:0 21px;height:48px;background:var(--green);color:white;font-weight:600;border-radius:10px;font-size:15px;border:1px solid transparent;transition:background .2s,transform .2s}
+.btn:hover{background:#005e52;transform:translateY(-1px)}
+.btn.light{background:white;border-color:#cdddda;color:var(--ink)}
+.btn.light:hover{background:#eff9f6}
+.nav .btn{padding:0 14px;font-size:14px;height:38px;border-radius:8px}
+.nav .actions{gap:10px}
+.icon{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gh{width:17px;height:17px;fill:currentColor}
+.menu{display:none}
+.hero{background:linear-gradient(108deg,#f7fbfa 15%,#e7f6f4 100%);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8fc3bb70 .85px,transparent .95px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent 28%,black 80%);-webkit-mask-image:linear-gradient(90deg,transparent 28%,black 80%);pointer-events:none}
+.intro{position:relative;display:grid;grid-template-columns:46% 54%;align-items:center;padding:48px 0 50px;min-height:490px}
+.eyebrow{color:var(--green);font:600 13px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.09em;display:flex;gap:12px;align-items:center}
+.eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
+h1{font-size:clamp(40px,4vw,57px);letter-spacing:-.05em;line-height:1.23;margin:22px 0 21px;font-weight:800}
+h1 span{color:var(--green)}
+.intro p{font-size:17px;max-width:27em;margin-bottom:26px;line-height:1.85}
+.art{position:relative;min-width:0}
+.scene{display:block;width:106%;margin:-4% -3% -.5%;overflow:visible}
+.test{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:15px;padding:13px 16px;background:#ffffffef;border:1px solid #d5e7e4;box-shadow:0 9px 30px #104f4912;margin:0 auto;max-width:536px;font-size:14px;position:relative}
+.test b{font-size:15px}
+.test small{font-size:12px;display:block;color:var(--muted)}
+.test output{font-weight:700;color:var(--orange);white-space:nowrap}
+.art.good output{color:var(--green)}
+.art.good .no,.art:not(.good) .yes{display:none}
+.switch{background:#eaf1f0;border-radius:10px;gap:3px;padding:4px;width:fit-content}
+.switch button{font-weight:600;padding:8px 15px;line-height:1.4;border-radius:7px;font-size:14px;color:var(--sub);white-space:nowrap}
+.switch button:hover{background:#ffffff80}
+.switch button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 2px 6px #0c3c3821}
+.test .switch button{padding:7px 11px}
+.numbers{border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0}
+.stats div{display:grid;justify-content:center;position:relative}
+.stats div+div:before{content:"";position:absolute;top:7px;bottom:7px;border-left:1px solid var(--line)}
+.stats strong{font:bold 38px/1.15 Arial,sans-serif;letter-spacing:-1.4px}
+.stats span{font-size:14px;color:var(--sub);margin-top:6px}
+.stats em{font-size:.57em;font-style:normal;letter-spacing:0}
+section{padding:78px 0}
+.intro,section{scroll-margin-top:4px}
+.tinted{background:var(--pale)}
+.lead{max-width:840px;font-size:17px;line-height:1.85}
+.panel{background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin-top:30px}
+.pad{padding:30px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.small,figcaption,.refs,.help,details{font-size:14px;color:var(--muted)}
+.refs{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:17px}
+.refs a{font-weight:550}
+.refs a:after{content:" ↗";font-size:.9em}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;line-height:1.6}
+th,td{padding:13px 21px;border-bottom:1px solid #e7eeed;vertical-align:middle}
+thead th{background:#f1f7f6;color:var(--sub);font-weight:600;font-size:14px}
+tr:last-child td,tr:last-child th{border-bottom:none}
+tbody tr:hover{background:#f8fbfa}
+.num{text-align:right;white-space:nowrap}
+.sources th:first-child{width:20%}
+.sources td:nth-child(2){width:22%}
+.sources td:last-child{color:var(--sub)}
+.share{display:grid;grid-template-columns:1fr 54px;align-items:center;gap:10px;text-align:right}
+.share i,.meter{height:7px;border-radius:4px;background:#e7f1ef;overflow:hidden;display:block}
+.share i:before,.meter:before{content:"";display:block;height:100%;width:var(--value);background:#27a58d;border-radius:inherit}
+.callout{margin-top:26px;background:#eaf7f3;border-left:3px solid #169780;padding:16px 22px;border-radius:0 10px 10px 0;color:#28564f}
+details{border-top:1px solid var(--line);padding:16px 0 0;margin-top:20px}
+summary{font-weight:600;cursor:pointer;color:var(--ink);font-size:15px}
+details p{margin-top:10px}
+.evidence{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.evidence article{border-top:2px solid var(--green);padding-top:22px}
+.kicker{font:bold 30px/1.25 Arial,sans-serif;color:var(--green);margin-bottom:11px;letter-spacing:-.8px}
+.evidence p,.step p,.aside p{font-size:15px}
+.matrix{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin:17px 0 20px;max-width:396px}
+.matrix i{width:100%;aspect-ratio:1;border-radius:50%;background:#138571}
+.matrix .reject,.key .reject{background:#dc6133}
+.matrix .accept,.key .accept{background:#8599af}
+.key{font-size:13px;gap:8px 14px;flex-wrap:wrap}
+.key i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;background:#138571}
+.dots{padding:27px;display:grid;justify-items:center}
+.dots>div{width:100%;max-width:396px}
+.big{font:bold 48px/1.3 Arial,sans-serif;letter-spacing:-2px;color:var(--orange)}
+.readout p{margin:14px 0}
+.readout .switch{margin-top:22px}
+.wide{gap:6%}
+.story{align-items:start;margin-top:32px;gap:20px}
+.step{padding:25px 26px}
+.step+.step{border-top:1px solid var(--line)}
+.step h3{font-size:18px}
+.step span{font:600 12px/1.6 monospace;letter-spacing:.08em;display:block;color:var(--green);margin-bottom:5px}
+.path{align-self:stretch;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.path h3:first-child{background:var(--ink);color:white;margin:0;padding:20px 26px}
+.path:last-child h3:first-child{background:#086e63}
+.train{font-size:14px;margin:14px 0 0}
+.train th,.train td{padding:7px 6px}
+.train td:not(:first-child),.train th:not(:first-child){text-align:right}
+.train tbody tr:last-child{font-weight:bold}
+.toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin:30px 0 10px}
+.filters{display:flex;gap:10px;align-items:center}
+select{font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid #cbdcd9;background:#fff;min-width:115px}
+.results{margin-top:14px}
+.scroll{overflow:auto;max-width:100%}
+#scores{white-space:nowrap;text-align:right;font-size:14px}
+#scores td,#scores th{padding:12px 16px}
+#scores td:first-child,#scores th:first-child{text-align:left}
+#scores td:first-child{font-weight:600}
+#scores thead th{background:#163d46;color:white}
+#scores small{display:inline-block;min-width:23px;color:#66838b;font:12px monospace}
+#scores tr:first-child{background:#e6f7f1;color:#006c5d}
+#scores .meter{width:96px;margin-left:auto;height:6px}
+#scores .cell{display:flex;gap:12px;align-items:center;justify-content:end}
+#scores .cell b{min-width:49px}
+.more{display:block;padding:13px;width:100%;font-weight:600;color:var(--green);font-size:14px;border-top:1px solid var(--line)}
+.more:hover{background:var(--pale)}
+[hidden]{display:none!important}
+.help{margin:12px 0}.help strong{color:var(--green)}
+.plan{display:grid;grid-template-columns:32% 1fr;margin-top:28px}
+.choices{background:#f4f8f7;padding:14px;display:grid;gap:6px}
+.choices button{text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;padding:13px 18px;border-radius:10px}
+.choices button:after{content:"→"}
+.choices button:hover{color:var(--green)}
+.choices button[aria-pressed=true]{background:var(--green);color:white}
+#pick{display:flex;flex-direction:column;justify-content:center;padding:28px 38px}
+#pick h3{font-size:25px;color:var(--green)}
+#pick p{margin:4px 0 15px}
+#pick a{font-weight:bold;align-self:start}
+.cost{margin-top:50px}
+.cost fieldset{margin:22px 0 0;padding:0;border:0}
+.cost input{width:100%;margin:18px 0}
+.cost label{font-weight:bold}
+.cost output{color:var(--green);font:bold 22px Arial,sans-serif}
+.cost .row{gap:6px}
+.cost table,.cost th,.cost td{text-align:right}
+.cost table th,.cost table td{padding:10px;font-size:14px}
+.cost table :first-child{text-align:left}
+.winner{background:#e5f7ef;color:#006458;font-weight:700}
+.dim{color:#77898b}
+#best{font-size:15px;min-height:50px}
+.aside{border-top:1px solid var(--line);padding:45px 0 54px}
+.aside h2{font-size:26px}
+footer{padding:32px 0;background:#102e37;color:#d1e8e4}
+footer .brand,footer a{color:white}
+footer .refs{margin:0}
+@media(max-width:1050px){
+ .wrap{width:92%}.intro{grid-template-columns:45% 55%}.test{gap:6px;padding:12px}.test .switch button{padding:8px 7px}
+ .nav nav{gap:16px}.split{gap:22px}.evidence{gap:22px}.intro p{font-size:16px}
+ .nav .btn{padding:0 11px}.brand{font-size:20px}.test b{font-size:14px}
+}
+@media(max-width:880px){
+ :root{--nav:62px}
+ .menu{display:flex}.menu svg{width:23px;height:23px}
+ .nav nav{display:none}.nav.open nav{display:grid;grid-template-columns:1fr 1fr;position:absolute;left:0;right:0;top:100%;background:white;height:auto;padding:20px 5%;box-shadow:0 14px 22px #133f3b17}
+ .nav nav a{padding:7px 0}
+ .intro{display:flex;flex-direction:column;padding:40px 0 32px;align-items:stretch}
+ .intro p{max-width:560px}.art{width:min(100%,560px);margin:16px auto 0}.scene{margin-top:-5%}
+ h1{font-size:clamp(34px,7vw,52px);margin:16px 0}
+ .wrap{width:89%}.split{grid-template-columns:1fr;gap:22px}.evidence{grid-template-columns:1fr;gap:24px;margin-top:32px}
+ .stats strong{font-size:31px}.stats span{font-size:13px}
+ section{padding:50px 0}.lead{font-size:16px}.readout{order:-1}.dots{margin-top:0}.pad{padding:22px}
+ .plan{grid-template-columns:1fr}.choices{grid-template-columns:1fr 1fr}.choices button{font-size:14px;padding:10px 12px}
+ .cost{margin-top:36px}.cost .panel{margin:0}.footer{flex-wrap:wrap}
+ .sources th,.sources td{padding:12px}
+ .hero:before{mask-image:linear-gradient(transparent 30%,black);-webkit-mask-image:linear-gradient(transparent 30%,black)}
+}
+@media(max-width:600px){
+ .nav .light span,.nav .btn .icon{display:none}.nav .btn{font-size:13px;padding:0 10px;height:34px}.brand{font-size:18px;gap:6px}.brand svg{width:26px}
+ .nav .actions{gap:8px}.intro .actions{gap:10px}.intro .btn{font-size:14px;height:44px;padding:0 15px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:22px 12px;padding:22px 0}
+ .stats div{justify-content:start;padding-left:10px}.stats div:nth-child(3):before{display:none}
+ .art{margin-top:22px}.test{display:grid;grid-template-columns:1fr auto;gap:9px;padding:12px 14px}
+ .test .switch{grid-area:2/1/3/3;width:100%}.test .switch button{flex:1}.test small{display:block;font-size:11px}
+ .test b{font-size:13px}.eyebrow{font-size:12px}.intro p{margin-bottom:19px}
+ .sources,.sources tbody{display:block}.sources thead{display:none}.sources tr{display:grid;grid-template-columns:1fr 40%;padding:15px;border-bottom:1px solid var(--line)}
+ .sources td,.sources th{border:none;padding:0;font-size:14px}
+ .sources th:first-child,.sources td:nth-child(2){width:auto}.sources td:last-child{grid-column:1/-1;margin-top:5px}
+ .step,.path h3:first-child{padding:19px}.path h3:first-child{font-size:18px}
+ .toolbar .switch{width:100%}.toolbar .switch button{flex:1;padding:9px 5px;font-size:13px}
+ .filters{width:100%}.filters select{min-width:0;max-width:54%;flex:1;padding:9px 6px}
+ #scores .meter,#scores small{display:none}
+ #scores th,#scores td{font-size:13px;padding:10px 8px}
+ #scores td:first-child,#scores th:first-child{white-space:normal;min-width:116px;max-width:140px;overflow-wrap:anywhere}
+ .cost table td,.cost table th{padding:10px 5px;font-size:13px}
+ .choices button:after{display:none}.choices{padding:9px}.choices button{padding:9px;justify-content:center}
+ #pick{padding:21px}.footer .refs{gap:8px 12px}.key{font-size:12px;gap:7px}.dots{padding:16px}
+ .matrix{gap:4px}.big{font-size:40px}
+}
+@media(max-width:370px){
+ .brand{font-size:16px}.nav .btn{padding:0 6px;height:30px;font-size:12px}.nav .actions{gap:5px}
+ .intro .btn{padding:0 9px;font-size:13px}.test{padding:10px}.test output{font-size:12px}
+ .toolbar .switch button{font-size:12px}.choices button{font-size:13px;padding:9px 3px}
+ h1{font-size:31px}.stats strong{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+ <symbol id="logo" viewBox="0 0 36 36"><path d="M3 25 14 5q4-7 8 0l5 9-5 5-4-8L8 30Z" fill="#0a8c78"/><path d="m9 21 9 9L34 12" fill="none" stroke="#1bb59a" stroke-width="6" stroke-linejoin="round"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.8 11.8 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<header>
+<div class="wrap nav">
+<a href="#top" class="brand"><svg width="33" height="33"><use href="#logo"/></svg>AgentDecision</a>
+<nav aria-label="站内导航" id="nav">
+<a href="#overview" class="on">研究概览</a><a href="#benchmark">基准构建</a><a href="#training">模型训练</a><a href="#results">实验结果</a><a href="#deploy">工程选型</a>
+</nav>
+<div class="actions">
+<a class="btn light" aria-label="GitHub 仓库" href="https://github.com/ruoye123456/agent-discovery-transfer"><svg class="gh"><use href="#github"/></svg><span>GitHub</span></a>
+<a class="btn" href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf"><svg class="icon"><use href="#paper"/></svg>论文 PDF</a>
+<button class="menu" aria-label="切换导航" aria-expanded="false" aria-controls="nav"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main>
+<div id="overview" class="hero">
+<div class="wrap intro">
+<div>
+<div class="eyebrow">AGENT DISCOVERY &nbsp;/&nbsp; 智能体调度研究</div>
+<h1>这支智能体团队，<br><span>能完成整项任务吗？</span></h1>
+<p>调度员要找到一批危险品，并禁止它走沿海线。只会查货和查看路线的团队能接单吗？<br><b>AgentDecision</b> 逐队检查技能能否覆盖每一步，只回答能或不能。</p>
+<div class="actions"><a href="#results" class="btn">查看实验结果 <svg class="icon" style="transform:rotate(90deg)"><use href="#arr"/></svg></a><a href="#deploy" class="btn light">选择部署模型 <svg class="icon"><use href="#arr"/></svg></a></div>
+</div>
+<figure class="art">
+<svg class="scene" viewBox="0 0 640 364" role="img" aria-label="沿海铁路示意图，货运列车正驶过跨海桥梁。切换团队技能查看合成任务的参考答案。">
+<defs>
+ <linearGradient id="water" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d2f2ed"/><stop offset="1" stop-color="#87d7d5"/></linearGradient>
+ <linearGradient id="land" x2="1" y2=".5"><stop stop-color="#c9eadd"/><stop offset="1" stop-color="#86cfb4"/></linearGradient>
+ <linearGradient id="teal" x2=".5" y2="1"><stop stop-color="#20b49d"/><stop offset="1" stop-color="#017d78"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fb8b7"/><stop offset="1" stop-color="#58959c"/></linearGradient>
+ <pattern id="sleeper" width="14" height="47" patternUnits="userSpaceOnUse" patternTransform="skewX(45)"><path d="M4 0v47" stroke="#5a7b7d" stroke-width="6"/></pattern>
+ <pattern id="rib" width="8" height="45" patternUnits="userSpaceOnUse"><path d="M3 0v45" stroke="#000" stroke-opacity=".13" stroke-width="3"/><path d="M1 0v45" stroke="#fff" stroke-opacity=".27" stroke-width="1.5"/></pattern>
+ <g id="tree"><ellipse cy="0" rx="15" ry="5" fill="#306e64" opacity=".16"/><path d="M0 0v-23" stroke="#426c63" stroke-width="4"/><path d="M0-60-16-13Q0-3 16-13Z" fill="#36ae89"/><path d="M0-60V-8Q10-8 16-13Z" fill="#087c70"/><path d="M0-60-12-27Q0-20 12-27Z" fill="#65c497"/><path d="M0-60V-24Q6-24 12-27Z" fill="#199281"/></g>
+ <g id="rock"><path d="M-20 0-11-12 4-16 16-9 22 1 6 9-8 7Z" fill="#aacec6"/><path d="m4-16 12 7 6 10L6 9Z" fill="#729d9f"/><path d="M-20 0-11-12 4-16-5-3Z" fill="#e1f1e9"/></g>
+ <g id="pier"><path d="M-9 73h27l41 39H27Z" fill="#48969e" opacity=".4"/><path d="M0 0h25v74H0Z" fill="#799ba4"/><path d="M0 0 37 37v74L0 74" fill="#ceded9"/><path d="m37 37 25 0v74H37" fill="url(#side)"/><path d="M0 15 37 52h25v11H37L0 26Z" fill="#163e51" opacity=".2"/></g>
+ <g id="wheels"><path d="M0-9H106V0H0Z" fill="#132e3b"/><g fill="#587580" stroke="#102b3b" stroke-width="4"><circle cx="10" cy="-4" r="7"/><circle cx="27" cy="-4" r="7"/><circle cx="79" cy="-4" r="7"/><circle cx="96" cy="-4" r="7"/></g></g>
+ <g id="boxcar">
+ <use href="#wheels" x="44" y="43"/>
+ <path d="m0-15 44 44h113v6H44L0-9Z" fill="#19394b"/>
+ <path d="M0-15v-43l44 44v43Z" fill="currentColor"/><path d="M0-15v-43l44 44v43Z" fill="#fff" opacity=".23"/>
+ <path d="M0-58h105l44 44H44Z" fill="currentColor"/><path d="M0-58h105l44 44H44Z" fill="white" opacity=".48"/>
+ <path d="M44-14h105v43H44Z" fill="currentColor"/>
+ <path d="M48-10h97v35H48Z" fill="url(#rib)"/>
+ <path d="M5-50 39-16v37L5-13Zm17 17V4" fill="none" stroke="#234757" stroke-width="2" opacity=".5"/>
+ <path d="m16-58 44 44m20-44 44 44" fill="none" stroke="#fff" opacity=".3" stroke-width="2"/>
+ </g>
+</defs>
+<!-- Coastal terrain and bathymetric contours -->
+<g fill="none" stroke="#89c6bc" opacity=".42">
+ <path d="M65 254 18 226q-21-11 1-26l235-123q36-20 67-7l39 14q20 7 42-5l81-41q28-14 47-3l77 40"/>
+ <path d="M51 235 32 224q-23-10 5-25l218-112q40-21 72-4l27 12q22 9 44-3l90-46q17-9 39 1l75 39M264 344q28 18 59 5l251-120q34-16 42-47"/>
+</g>
+<path d="M24 238 255 117Q285 98 332 114L482 49Q498 41 519 53L616 107Q631 118 605 134L572 160 589 170Q603 183 575 196L308 334Q283 346 261 336L166 292 97 314Q78 320 57 309L19 282Z" fill="url(#water)" />
+<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75">
+ <path d="M76 220l23-12m8-4 6-3m54-28 27-14m6-3 12-7m64-14 14-7m0 187 32-16m11-6 11-6m69-26 26-13m10-5 6-3m44-5 26-14m-7-16 14-7m-67 31 13-6M230 309l11-6m56 20 6-3"/>
+</g>
+<path d="m343 133 56 14 29 23 15 24 30 12 25-1 34-19 5-14 72-34 8-20-116-54Z" fill="#78ae9d"/>
+<path d="m343 116 56 14 29 23 15 24 30 12 25-1 34-19 5-14 72-34 8-8-116-68Z" fill="url(#land)"/>
+<use href="#rock" x="476" y="207"/><use href="#rock" transform="translate(513 200) scale(.7)"/>
+<use href="#tree" transform="translate(425 83) scale(.86)"/><use href="#tree" transform="translate(450 77) scale(.8)"/><use href="#tree" transform="translate(404 90) scale(.59)"/>
+<path d="M19 258 98 216 149 230 182 267 229 293 224 323 158 353 121 331 95 333 19 294Z" fill="#6ca599"/>
+<path d="M19 244 98 202 149 216 182 253 229 279 224 309 158 339 121 317 95 319 19 280Z" fill="url(#land)"/>
+<path d="M113 276 481 94 541 132 178 315Z" fill="#226d7e" opacity=".18"/>
+<use href="#tree" transform="translate(83 236) scale(1.16)"/><use href="#tree" transform="translate(48 246) scale(.72)"/>
+<!-- The skewed coordinate system follows the track. -->
+<g transform="translate(40 266) skewY(-25)">
+ <use href="#pier" x="138" y="16"/><use href="#pier" x="234" y="16"/><use href="#pier" x="330" y="16"/>
+ <path d="M-14-8h480l70 70H56Z" fill="#d4e3dd"/>
+ <path d="M56 62h480v16H56Z" fill="#4f7380"/><path d="M-14-8 56 62v16L-14 8Z" fill="#91b6b4"/>
+ <path d="M56 62h480" stroke="#fff" stroke-width="4"/>
+ <path d="M0 0h459l47 47H47Z" fill="url(#sleeper)"/>
+ <path d="M6 6h461M40 40h462" stroke="#1c4153" stroke-width="5"/>
+ <path d="M4 4h461M38 38h462" stroke="#eff9f5" stroke-width="2"/>
+ <use href="#boxcar" x="311" y="2" color="#318d93"/>
+ <use href="#boxcar" x="196" y="2" color="#ee773c"/>
+ <use href="#wheels" x="115" y="45"/>
+ <path d="M57-16h130l45 45v8H102L57-8Z" fill="#173446"/>
+ <path d="M100-8h132v37H100Z" fill="url(#teal)"/>
+ <path d="M60-48h127l45 40H105Z" fill="#87d6c7"/>
+ <path d="M103-27h45v48h-45Z" fill="#0e7d78"/>
+ <path d="M57-16v-31l9-16 39 35-3 57Z" fill="#e8f6ef"/>
+ <path d="M66-63h44l38 36h-43Z" fill="#fcfffa"/>
+ <path d="M108-22h35V0h-35Zm48 21h65v16h-65Z" fill="#163a4b"/>
+ <path d="M126-23V0m34 3h57m-57 5h57m-57 4h57" stroke="#527b85" stroke-width="2"/>
+ <path d="M62-47 68-57 101-27l-3 14Z" fill="#214a5c"/>
+ <path d="m84-43-4 14" stroke="#e3f5f2" stroke-width="2"/>
+ <path d="M57-40 102 5v24L57-16Z" fill="#36b6a2"/>
+ <path d="M57-24 102 21h130v5H102L57-19Z" fill="#ffe5a2"/>
+ <path d="M58-11 103 34v9L58-2Z" fill="#2f5260"/>
+ <g fill="#fffac6"><circle cx="66" cy="-23" r="4"/><circle cx="93" cy="4" r="4"/></g>
+ <path d="M84-58h24l13 12H97Z" fill="#84aaa9"/>
+ <path d="M140-42h31l19 18h-31Z" fill="#4a8b8d"/>
+ <path d="M62 50h452m-451 8h450" fill="none" stroke="#6b8f9b" stroke-width="2"/>
+ <path d="M63 50v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13m40-13v13" stroke="#537d83" stroke-width="2"/>
+</g>
+<use href="#tree" transform="translate(175 312) scale(.92)"/><use href="#tree" transform="translate(198 308) scale(.64)"/>
+<use href="#rock" transform="translate(202 330) scale(.67)"/>
+<use href="#tree" transform="translate(543 144) scale(.88)"/><use href="#tree" transform="translate(570 136) scale(.58)"/>
+<!-- Lighthouse -->
+<g transform="translate(474 165)">
+<ellipse rx="34" ry="13" fill="#578f8d" opacity=".32"/><ellipse rx="24" ry="10" fill="#e6f7ee"/>
+<path d="M-17 0-10-65h20L17 0Q0 12-17 0" fill="white"/>
+<path d="M-15-18q15 10 30 0l-2-15q-13 10-26 0Zm3-27q12 8 24 0l-2-15q-10 7-20 0Z" fill="#f37d4f"/>
+<path d="M5-62 7 5l10-5-7-65Z" fill="#15596d" opacity=".2"/>
+<path d="M-3 5V-7q3-4 6 0V5" fill="#294c5a"/>
+<ellipse cy="-65" rx="17" ry="6" fill="#224753"/><path d="M-10-65v-16h20v16q-10 6-20 0" stroke="#163d4c" stroke-width="3" fill="#ffd982"/>
+<path d="m-16-80 16-13 16 13q-16 6-32 0" fill="#f47444"/><path d="M0-92v-9" stroke="#193b4a" stroke-width="2"/>
+</g>
+<g transform="translate(137 107)">
+ <path d="M0 17v58" stroke="#286965" stroke-dasharray="4 5" stroke-width="2"/><circle cy="73" r="5" fill="#fff" stroke="#227369" stroke-width="2"/>
+ <circle r="32" cy="2" fill="#25505f" opacity=".12"/><circle r="31" fill="white"/>
+ <g class="no"><circle r="23" fill="#e76639"/><path d="M-10 0h20" stroke="white" stroke-width="6" stroke-linecap="round"/></g>
+ <g class="yes"><circle r="23" fill="#06876d"/><path d="m-10 0 7 7L11-8" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+</g>
+<g stroke="#51797e" fill="none" stroke-width="2" stroke-linecap="round">
+ <path d="M220 62q9-3 14 4 2-10 11-11M255 43q6-1 9 4 3-7 9-7M560 50q8-2 12 4 2-7 9-8"/>
+</g>
+</svg>
+<figcaption class="test">
+<div><b>共同技能 · 查找货物</b><small><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/data/contrasts.json#L4783-L4789">CrossAction 合成示例</a></small></div>
+<div class="switch" aria-label="选择团队的第二项技能">
+<button aria-pressed="true">查看路线</button><button aria-pressed="false">设置禁行</button>
+</div>
+<output aria-live="polite">参考答案 · 不能</output>
+</figcaption></figure></div></div>
+<div class="numbers"><div class="wrap stats">
+<div><strong>10,881</strong><span>配对请求 · 7 个数据来源</span></div>
+<div><strong>21,762</strong><span>单团队判决 · 正负各半</span></div>
+<div><strong>18 <em>种</em></strong><span>全量评测的模型配置</span></div>
+<div><strong>3.58 <em>ms</em></strong><span>精选版 · Dock 本地中位耗时</span></div>
+</div></div>
+
+<section id="benchmark">
+<div class="wrap">
+<div class="eyebrow">01 / BENCHMARK</div>
+<h2>只换一项技能，团队还合格吗？</h2>
+<p class="lead">先从六个公开来源提取有明确判据的请求，再加入我们构造的 CrossAction。每个请求配两份等长的技能清单，一份符合来源标准，另一份恰好替换一个条目。打乱后，判决模型每次只看到任务和一份清单。<b>只看任务或条目数，都只能答对一半。</b></p>
+<div class="panel">
+<table class="sources" aria-label="七个来源的请求数和配对规则">
+<thead><tr><th>数据来源</th><th class="num">请求数</th><th>如何配对</th></tr></thead>
+<tbody>
+<tr><th>AgentSelect</th><td><div class="share"><i style="--value:100%"></i>3,546</div></td><td>取 Part II 测试请求，把参考方案与替换一项能力后的方案配对。完整团队与训练集分开。</td></tr>
+<tr><th>SGD</th><td><div class="share"><i style="--value:85.73%"></i>3,040</div></td><td>从首轮对话提取明确意图，与同一服务的另一种意图配对。</td></tr>
+<tr><th>AgentSearchBench</th><td><div class="share"><i style="--value:68%"></i>2,411</div></td><td>在单体智能体的验证集里，按哈希选一条执行评价为正和一条为负的描述。</td></tr>
+<tr><th>BFCL</th><td><div class="share"><i style="--value:34.83%"></i>1,235</div></td><td>从多函数或并行调用题中取参考函数，用题目提供的干扰函数替换其中一个。</td></tr>
+<tr><th>ToolRet</th><td><div class="share"><i style="--value:9.73%"></i>345</div></td><td>从七个测试集合取相关工具，在同一集合内替换一个。</td></tr>
+<tr><th>CrossAction</th><td><div class="share"><i style="--value:6.71%"></i>238</div></td><td>固定两个团队，交换任务要求，使正确答案反转。测试覆盖 12 个留出的合成行业。</td></tr>
+<tr><th>LiveMCPBench</th><td><div class="share"><i style="--value:1.86%"></i>66</div></td><td>只保留工具名可唯一解析的请求，优先用同一 MCP 服务器的另一工具替换。</td></tr>
+</tbody></table>
+</div>
+<p class="help">条形长度相对于最大来源。每个请求对应两次判决。只有 AgentSearchBench 使用实际执行评价；其他来源衡量参考能力、工具、意图或指定动作。缺少参考项的团队仍可能找到替代方案。</p>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/data/build.py">构建规则</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/index.csv">配对清单</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/test_benchmark.py">完整性检查</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/README.md#evaluate-another-model">评测自己的模型</a></div>
+<div class="evidence">
+<article><div class="kicker">10,881 / 10,881</div><h3>配对能复原吗？</h3><p>逐条核对哈希，全部与清单一致。规范化后没有重复请求，所有配对都只换一项。6,880 对只有一个条目，另有 4,001 对含 2 到 8 项。一条描述也可能代表整个智能体。</p></article>
+<article><div class="kicker">68 → 97 <small>/ 119</small></div><h3>能区分模型的能力吗？</h3><p>CrossAction 每组有两项请求、两支团队。由 ModernBERT v2 换到 v3，四次全对的组数从 68 增至 97。逐条准确率提升 10.29 个百分点，按行业配对重采样的 95% 区间为 +6.30 至 +14.92。</p></article>
+<article><div class="kicker">1,048 <small>对</small></div><h3>单看排序会漏掉什么？</h3><p>4,001 个多条目请求中，原版 v3 有 3,716 次把合格团队排在前面，却只有 2,668 次既放行合格团队、又拒绝另一队。差出的 1,048 次，两个团队得到了相同的判决。</p></article>
+</div>
+<details><summary>这三项检查各能说明什么？</summary>
+<p>在 BFCL、ToolRet、LiveMCPBench 和 SGD 中，从可选项里挑与原条目用词最相似的替代项，按词集 Jaccard 相似度计算，平局按哈希打破。与原始完整性测试列出的训练和开发数据相比，规范化任务、完整技能清单的精确重合均为零。单项技能、近义改写和预训练文本仍可能重复。CrossAction 以行业分组，训练、开发、测试分别为 50、10、12 个行业。生成样本经过结构检查与抽查，未逐条人工裁定。</p>
+<p>交叉配对能排除只读一侧的规则，但词语重合仍能提供线索。只按请求与差异技能的词集 Jaccard 相似度排序，平局计半分，在 CrossAction 上可得 83.82%，Dock 上为 65.00%。模型间的差距只反映这些任务上的区分度。</p>
+<p>多条目组中 3,466 对来自 AgentSelect。两组来源构成不同，无法把成绩差归因于清单长度。以原始 v3 的固定阈值 −0.2 计算，两边都判对必然满足“正例分数严格高于负例”。反向推论不成立。</p>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/by_skill_count.csv">分组计数</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/README.md#reproduce-the-ranking-gap-in-appendix-a">复算方法</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/metrics.csv">原始分数汇总</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/intervals.csv">分组区间</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/lexical.csv">词语重合基线</a></div>
+</details>
+</div></section>
+<section class="tinted" id="diagnosis">
+<div class="wrap">
+<div class="eyebrow">02 / DIAGNOSTICS</div>
+<h2>多一项可选技能，为什么反而派不出团队？</h2>
+<p class="lead">如果团队可以忽略一项技能，原来能执行的计划仍然可行。我们给两队加上同一项可选技能，保持 Trio 的放行阈值不变。下图每个点代表一个 CrossAction 请求，按结果分组。</p>
+<div class="split wide">
+<figure class="panel dots"><div>
+<div class="row"><b>Trio · CrossAction</b><span class="small">238 个请求</span></div>
+<div class="matrix" aria-hidden="true"></div>
+<figcaption class="key"><span><i></i>两队都判对 <b id="both"></b></span><span><i class="reject"></i>都拒绝 <b id="reject"></b></span><span><i class="accept"></i>都放行 <b id="accept"></b></span></figcaption>
+</div></figure>
+<div class="readout">
+<div class="big" aria-live="polite" id="change">31 / 238</div>
+<h3>两队都被拒绝的请求</h3>
+<p id="shift"></p>
+<p>两种情况下，Trio 的排序都对了 238 次。加入技能后，合格团队的平均原始分数下降 2.17，另一队上升 0.25。统一调低阈值也会增加误放行。</p>
+<div id="toggle" class="switch" aria-label="比较可选技能插入前后"><button aria-pressed="false">原始两项技能</button><button aria-pressed="true">加入可选技能</button></div>
+</div>
+</div>
+<p class="callout"><b>什么时候连排序也不可靠？</b> 在 AgentSearchBench 的同一批 2,169 个请求中，直接选描述较短者能排对 63.99%。限定同平台且描述长度比不超过 1.2 后，这个比例降至 50.76%，v3 也只有 49.75%。另有一题超过输入上限，Trio 在其余 2,168 个请求上排对 49.12%。涉及真实执行时，应当另做权限检查和试运行。</p>
+<details><summary>三个动作集的插入、删除和子集检查</summary>
+<p>Dock、NearAction 和 CrossAction 合计 598 个请求。插入后没有输入被编码器截断。Trio 撤回 59 次正确放行，只新增 3 次，三组判决准确率分别下降 5.42、4.58 和 4.62 个百分点，各组排序仍至少为 97.5%（平局计半）。</p>
+<p>如果三项技能中任意两项已足够，能否直接放行？在 Dock 上，Trio 对完整团队和两种删减结果全部判对的请求从 51/120 增至 86/120。但在缺一项必要技能的对照组中，误放行从 14 增至 21。NearAction 插入实验新增 24 次正确放行，也新增 22 次误放行。子集检查默认关闭，最多需要四次推理。</p>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/deletion.csv">移除必要技能</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/closure.csv">误放行对照</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/skill_changes.csv">逐类变化</a></div>
+</details>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/insertion.csv">插入实验</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/ranking.png">原始分数散点图</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/rematch.csv">同平台重配</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/transfer_match.csv">Trio 重配</a></div>
+</div></section>
+<section id="training"><div class="wrap">
+<div class="eyebrow">03 / TRAINING</div>
+<h2>为什么要训练多个模型？</h2>
+<p class="lead">在线调度要快，区分相似操作要减少误放行，部署到单张卡又希望只跑一次模型。我们用两条训练路线分别检验，<b>多个模型的判断能否互补，以及一个小模型能保留多少能力。</b></p>
+<div class="split story">
+<div class="path">
+<h3>路线 A　从快速筛查到联合判决</h3>
+<div class="step"><span>01　ModernBERT v3</span><h3>让模型同时读懂任务与技能</h3><p>在 v2 上用秩 8 的 LoRA 训练。把交叉动作、重组操作、AgentSelect 和 SGD 放在一起，除逐条分类外，还约束预测概率和两支团队的相对分数。v3 在七项合并评测的 18 种配置中准确率最高，达到 76.35%。</p></div>
+<div class="step"><span>02　ModernBERT · 精选版</span><h3>补上“查询”和“执行”之间的差别</h3><p>Jev 1.16 给 500 组训练对比标注操作范围、状态变化等类型，用于抽样，保留原答案。在 NearAction 上，标签抽样与均匀抽样同为 87.29%。我们转向补充难例，从 GLM 生成内容中保留 823 组原例和 423 组改写，继续微调 v3。Dock 准确率从 71.25% 升至 77.50%，CrossAction 则从 94.75% 降至 93.28%。</p></div>
+<div class="step"><span>03　Duo / Trio</span><h3>把不同模型的原始分数放在一起</h3><p>Duo 使用精选版与微调后的 Qwen3-Reranker-0.6B。Trio 同时读取这两个分数和微调后的 Qwen3-4B-Instruct-2507 分数。两者各拟合一个逻辑回归。Dock 上，精选版、Duo、Trio 依次误放行 38、25、18 次，都误拒 16 次。</p></div>
+</div>
+<div class="path">
+<h3>路线 B　一次推理的 0.8B 单体模型</h3>
+<div class="step"><span>01　Kev 0.8B</span><h3>只学动作，换个任务就吃力</h3><p>冻结 Kev 的二元读出头，只训练最后九层的秩 8 适配器，共 565,248 个参数。用 5,490 个动作请求训练后，五项动作平均准确率有 88.16%，七项合并却只有 59.82%。</p></div>
+<div class="step"><span>02　混合训练与双向注意力</span><h3>用相同训练数据检验注意力的作用</h3><p>从同一检查点分别训练两个版本，各混合 2,400 个动作、2,200 个 AgentSelect 和 1,000 个 SGD 请求。因果版已提高到 70.99%。仅将全注意力层改为双向、各自选阈值后，准确率再高 1.20 个百分点，F1 低 0.32 个百分点。</p></div>
+<div class="step"><span>03　Expanded / Scaled</span><h3>增加数据，给更难判的一侧更大权重</h3><p>双向版继续训练，损失同时考虑两侧平均误差与较大误差。Expanded 和 Scaled 两轮分别使用 12,000 和 30,000 个请求，包含重复回放。下表比较准确率（%）。</p>
+<table class="train"><thead><tr><th>检查点</th><th>七项合并</th><th>五项动作均值</th></tr></thead>
+<tbody><tr><td>双向版</td><td>72.19</td><td>89.51</td></tr><tr><td>Expanded</td><td>74.02</td><td>89.91</td></tr><tr><td>Scaled</td><td>74.52</td><td>89.05</td></tr></tbody></table></div>
+</div></div>
+<details><summary>检查点如何选择？哪些提升能归因于训练方法？</summary>
+<p>在 400 个开发请求上按 10 个行业做五折验证，精选版、Duo、Trio 把同一请求的两队都判对的比例依次为 79.25%、85.25%、87.25%。只有最后的读出层做交叉验证，底层模型已经用开发集挑过检查点。精选版训练使用种子 291。原始样本上的配对惩罚未稳定优于二元交叉熵，精选版采用后者。</p>
+<p>0.8B 的三轮继续训练固定种子 702。按动作、AgentSelect、SGD 三组开发数据等权，组内平均准确率、正类 F1 和两队均判对率，选出 Scaled。Expanded 同时更换损失并扩充数据，不能单独归功于损失函数。其五项动作准确率比双向版高 0.40 个百分点，配对 95% 区间为 −0.56 至 +1.54，仍包含零。</p>
+</details>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/README.md#training">训练 v3</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/curriculum/README.md">标签采样</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/README.md">组合模型与消融</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/BENCHMARK.md">0.8B 训练细节</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/folds.csv">五折结果</a></div>
+</div></section>
+
+<section class="tinted" id="results"><div class="wrap">
+<div class="eyebrow">04 / RESULTS</div>
+<h2>换一组题，领先的模型也会变</h2>
+<p class="lead">七项全量评测看多来源综合表现，动作诊断检验细微差别，OpenCode Go 对比只看双方都回答过的题。先选一组题，再按你关心的指标排序。</p>
+<div class="toolbar">
+<div class="switch" id="sets" aria-label="选择评测范围">
+<button aria-pressed="true">七项基准</button><button aria-pressed="false">动作诊断</button><button aria-pressed="false">OpenCode Go</button>
+</div>
+<div class="filters"><select id="subset" aria-label="选择数据子集"></select><select id="sort" aria-label="排序指标"></select></div>
+</div>
+<div class="help" id="scope" aria-live="polite"></div>
+<div class="panel results">
+<div class="scroll" role="region" aria-label="可左右滚动查看完整指标" tabindex="0"><table id="scores" aria-label="实验结果"><thead></thead><tbody></tbody></table></div>
+<button class="more" aria-expanded="false"></button>
+</div>
+<p id="caption" class="help"></p>
+<p class="callout" id="interpret"></p>
+<details><summary>各测试集如何复用？为什么不能把样本数相加？</summary>
+<p><b>七项基准</b>有 10,881 个请求。<b>五项动作诊断</b>合计 1,436 次判决，每项各占 20%，复用基准中全部 476 次 CrossAction 判决。合成动作集在开发期间查看过，Dock 的历史名称为 blind，开发时用于构造难例。</p>
+<p><b>Go 同题对比</b>的 1,456 次判决包含 608 个 AgentSelect 请求（1,216 次判决，三组不重叠，仅一组保留服务商名）以及动作诊断中的早期跨行业 192 次和相似动作 48 次。五个远程模型使用归档回答。相对 Go 中准确率最高的 Gemini Decision 1，精选版领先 5.43 个百分点（按请求配对重采样 5,000 次，95% 区间 +3.23 至 +7.49）。相对 F1 最高的 Jev 1.16，F1 领先 6.79 个百分点（+4.51 至 +9.05）。</p>
+<p><b>另六个公开子集</b>从七项基准中除 CrossAction 外的来源筛出 700 次判决，其中 12 个 AgentSelect 请求也在 Go 对比中。六组等权，Trio 和 Jev 1.16 的准确率 / F1 分别为 73.98% / 66.62% 和 72.51% / 70.28%。Jev 没有七项全量成绩。</p>
+</details>
+<details><summary>单请求时延如何测量？</summary>
+<p>全量表的时延采用 RTX 3090 预热后的即时执行模式（eager），每个来源取同一批 32 个请求、64 次调用，合并计时共 448 次。主要为 BF16，精选版为 FP16。非因果 27B 使用三张 GPU，包含跨卡开销。MLX 行来自 PyTorch 移植，未验证原生等价。部分输入上限和模型提示不同。</p>
+<p>下方成本计算使用另一批固定的 Dock 短输入测时。两套本地时延都包含分词和传输，不含 HTTP。Go 远程时延含网络和排队，只统计成功尝试，剔除失败与重试等待。合并逐次耗时后用线性插值计算 p95。两份 Gemini 日志的 shared 分组各排除前 128 次校准。所有时延单位均为毫秒，不能跨环境推算硬件加速比。</p>
+</details>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/full.csv">七项原始表</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/diagnostics.md">动作诊断</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf#page=11">Go 同题与测速</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/go_intervals.csv">配对区间</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/macro.csv">公开子集</a></div>
+</div></section>
+<section id="deploy"><div class="wrap">
+<div class="eyebrow">05 / DEPLOYMENT</div>
+<h2>工程上，先用哪个模型？</h2>
+<p class="lead">普通在线服务，建议先用 <b>ModernBERT 精选版</b> 做技能初筛。上线前，用自己的流量复测误放行、误拒和端到端时延。训练与评测以英文为主，长任务要检查关键约束有没有被截断。</p>
+<div class="panel plan">
+<div class="choices" aria-label="按使用场景选模型">
+<button aria-pressed="true">低延迟在线服务</button><button aria-pressed="false">多来源综合评测</button>
+<button aria-pressed="false">单模型辨别相似动作</button><button aria-pressed="false">重点复核复杂动作</button>
+</div>
+<div id="pick" aria-live="polite"><h3></h3><p></p><a></a></div>
+</div>
+<div class="split wide cost">
+<div>
+<h3>误放行一次，相当于误拒几次？</h3>
+<p>在 240 次 Dock 离线判决上，把一次误拒记为 1 分，误放行按你设定的倍数计分。先筛去本地 p95 超出预算的配置，再比较总成本，越低越好。</p>
+<fieldset>
+<div class="row"><label for="ratio">误放行相对成本</label><output id="factor" for="ratio"></output></div>
+<input type="range" min="1" max="10" step=".5" value="2" id="ratio">
+<div class="row"><label for="limit">本地 p95 预算</label>
+<select id="limit"><option value="5">5 ms</option><option value="12">12 ms</option><option value="15" selected>15 ms</option><option value="125">125 ms</option><option value="0">不限</option></select></div>
+</fieldset>
+<p class="callout" id="best" aria-live="polite"></p>
+</div>
+<div class="panel">
+<table aria-label="Dock 错误成本"><thead><tr><th>模型</th><th>误放行</th><th>误拒</th><th>p95</th><th>成本</th></tr></thead><tbody id="costs"></tbody></table>
+<div class="small" style="padding:16px">浅绿色为预算内最低成本，灰色超时。仅比较这六种配置。误判成本未计入推理开销。d1 在这里仅误放行 3 次，却误拒 40 次。</div>
+</div>
+</div>
+<p class="help">Dock 包含 120 个合成请求，正负各半。采用预热的 RTX 3090、CUDA Graphs、batch 1，Trio 共用 GPU。成本基于离线批量成绩，逐条测速时精选版与 Trio 的判决不变，Expanded 与 d1 各变化 1 次，Duo 与 Scaled 各变化 2 次。这是选型示例，实际业务的正例比例和代价可能不同。</p>
+<details><summary>查看 Dock 和 Go 的完整速度、质量对比</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="速度与质量表">
+<table id="latency" style="white-space:nowrap">
+<thead><tr><th>模型 / 远程批次</th><th>本地 Dock 中位 / p95</th><th>远程中位 / p95</th><th>Dock 准确率 / F1</th><th>Go 准确率 / F1</th></tr></thead>
+<tbody></tbody></table></div>
+<p>本地与远程 Dock 使用相同的 240 个判决输入，计时边界不同。Jev 1.16 在 Dock 误放行 2 次、误拒 13 次，该批次未报告 p95。Go 为另一批 1,456 次判决。横线代表未报告或不适用。时延单位为毫秒，成绩单位为百分比。</p>
+</details>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.zh-CN.md#run-the-judge">启动本地服务</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/single/artifacts/">0.8B 适配器</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/frontier/artifacts/">精选版和组合权重</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/timing.csv">单体计时</a></div>
+</div></section>
+<section class="aside tinted"><div class="wrap">
+<div class="eyebrow">06 / EXTENSION</div><h2>扩展研究 · 如果工具必须参与投票呢？</h2>
+<div class="split">
+<p>前面的技能检查假定团队可以忽略多余能力。检索系统中，每个模块都投票，额外一票可能挤掉关键证据。我们在 HotpotQA、2WikiMultiHopQA 和 MuSiQue 各取 700 题。有 1,586 题出现过三模块成功、加到四个反而失败的情况。</p>
+<p>从八个模块选四个，先全部运行，再依次停用一个。与 Maximin 相比，按共同证据选组合，五次都找齐证据的比例从 <b>69.24% 升至 70.24%</b>，净增 21 题；正常覆盖却从 77.52% 降至 73.67%。这项独立实验衡量检索覆盖，单独计分。</p>
+</div>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf#page=7">论文第 8 节</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/discovery/README.md">检索实验</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/discovery/results/scores.csv">原始成绩</a></div>
+</div></section>
+</main>
+<footer><div class="wrap footer">
+<a class="brand" href="#top"><svg width="30" height="30"><use href="#logo"/></svg>AgentDecision</a>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf">英文论文</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.md">English README</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.zh-CN.md">中文说明</a><a href="#top">返回顶部</a></div>
+</div></footer>
+<noscript>请启用 JavaScript 使用交互表和成本计算器，或查看上方论文和中文说明中的静态结果。</noscript>
+<script>
+"use strict";
+// Frozen tables from agentdecision/single/results/full.md. Percentages, counts and eager milliseconds.
+const tracks = [
+  ["pooled", 21762],
+  ["AgentSelect", 7092],
+  ["AgentSearchBench", 4822],
+  ["LiveMCPBench", 132],
+  ["BFCL", 2470],
+  ["ToolRet", 690],
+  ["SGD", 6080],
+  ["CrossAction", 476],
+];
+const benchmark = [
+ [
+  ["ModernBERT v3 (BF16)", 76.35, 75.71, 2287.0, 2860.0, 58.44, 81.92, 26.77, 35.26],
+  ["Trio", 75.08, 72.89, 1832.0, 3591.0, 54.21, 83.42, 110.03, 157.36],
+  ["Noncausal 27B (3 GPUs)", 74.77, 74.36, 2570.0, 2920.0, 55.03, 80.86, 285.95, 466.53],
+  ["Duo", 74.58, 72.5, 1940.0, 3591.0, 53.97, 83.23, 71.83, 83.66],
+  ["Scaled 0.8B", 74.52, 74.13, 2611.0, 2935.0, 54.93, 81.93, 88.21, 121.52],
+  ["ModernBERT 精选版", 74.07, 74.07, 2822.0, 2821.0, 53.93, 81.53, 20.58, 26.91],
+  ["Expanded 0.8B", 74.02, 74.21, 2906.0, 2747.0, 53.81, 81.54, 82.23, 113.66],
+  ["Replay bidirectional", 72.19, 72.99, 3352.0, 2701.0, 50.35, 80.67, 87.59, 121.93],
+  ["Replay causal", 70.99, 73.31, 4106.0, 2208.0, 47.93, 80.71, 74.26, 98.34],
+  ["4B curated", 69.92, 69.15, 2998.0, 3547.0, 44.94, 79.01, 53.06, 76.64],
+  ["Qwen3 4B Instruct", 68.33, 68.76, 3592.0, 3299.0, 42.74, 77.1, 45.24, 69.61],
+  ["Reranker curated", 67.04, 64.83, 2901.0, 4271.0, 40.51, 77.04, 44.74, 50.76],
+  ["LiquidAI d1-2B", 66.54, 57.41, 1309.0, 5973.0, 38.85, 78.73, 37.39, 44.92],
+  ["Chinese Decision 0.8B", 64.02, 61.25, 3140.0, 4691.0, 32.95, 76.73, 88.24, 113.47],
+  ["Qwen3-Reranker 0.6B", 61.99, 54.59, 2364.0, 5908.0, 27.35, 79.34, 35.02, 44.31],
+  ["Kev + action labels", 59.82, 57.4, 3754.0, 4990.0, 30.38, 67.45, 86.87, 113.84],
+  ["Kev 0.8B", 54.85, 67.35, 9079.0, 747.0, 11.25, 71.06, 84.09, 110.71],
+  ["MLX Decision 0.8B (port)", 50.74, 12.66, 616.0, 10104.0, 2.7, 61.9, 98.05, 126.08],
+ ],
+ [
+  ["ModernBERT v3 (BF16)", 83.46, 83.75, 649.0, 524.0, 67.96, 93.34, 27.32, 36.19],
+  ["ModernBERT 精选版", 82.71, 82.75, 621.0, 605.0, 66.84, 93.09, 21.52, 23.64],
+  ["Duo", 78.88, 77.45, 525.0, 973.0, 58.54, 92.7, 74.04, 85.82],
+  ["Trio", 77.68, 76.63, 632.0, 951.0, 56.09, 92.75, 118.95, 156.59],
+  ["Scaled 0.8B", 76.86, 78.31, 1058.0, 583.0, 54.82, 92.1, 100.88, 118.72],
+  ["Noncausal 27B (3 GPUs)", 76.35, 77.21, 971.0, 706.0, 53.78, 86.44, 314.49, 427.3],
+  ["Expanded 0.8B", 73.9, 76.67, 1347.0, 504.0, 48.79, 91.65, 82.86, 104.54],
+  ["Replay bidirectional", 70.7, 73.21, 1371.0, 707.0, 42.3, 88.44, 94.1, 104.98],
+  ["Replay causal", 69.59, 73.29, 1571.0, 586.0, 40.36, 89.03, 80.99, 91.96],
+  ["LiquidAI d1-2B", 68.22, 61.04, 474.0, 1780.0, 38.04, 83.56, 38.86, 44.73],
+  ["Qwen3-Reranker 0.6B", 65.91, 70.02, 1696.0, 722.0, 32.74, 87.54, 35.75, 38.8],
+  ["Reranker curated", 64.69, 63.87, 1171.0, 1333.0, 32.74, 79.13, 45.02, 52.39],
+  ["Kev + action labels", 64.45, 61.16, 960.0, 1561.0, 31.08, 80.32, 95.32, 106.69],
+  ["4B curated", 63.85, 66.4, 1551.0, 1013.0, 30.06, 80.4, 52.2, 68.24],
+  ["Chinese Decision 0.8B", 63.28, 57.66, 831.0, 1773.0, 27.78, 83.81, 94.84, 110.8],
+  ["Qwen3 4B Instruct", 61.66, 66.12, 1826.0, 893.0, 25.86, 76.34, 59.56, 69.53],
+  ["Kev 0.8B", 55.7, 66.33, 2691.0, 451.0, 13.2, 76.48, 87.48, 102.76],
+  ["MLX Decision 0.8B (port)", 50.21, 13.6, 263.0, 3268.0, 1.89, 55.3, 105.84, 125.51],
+ ],
+ [
+  ["Noncausal 27B (3 GPUs)", 51.22, 36.88, 628.0, 1724.0, 18.5, 52.68, 302.04, 423.94],
+  ["LiquidAI d1-2B", 51.08, 31.12, 481.0, 1878.0, 16.09, 52.09, 37.15, 40.14],
+  ["Kev 0.8B", 50.77, 66.23, 2291.0, 83.0, 3.69, 48.11, 86.41, 108.9],
+  ["Reranker curated", 50.39, 32.39, 554.0, 1838.0, 16.3, 54.21, 46.47, 50.98],
+  ["Qwen3-Reranker 0.6B", 50.29, 16.28, 219.0, 2178.0, 8.0, 55.04, 34.92, 43.87],
+  ["Chinese Decision 0.8B", 50.23, 37.73, 716.0, 1684.0, 13.36, 51.39, 90.48, 107.74],
+  ["4B curated", 50.06, 32.44, 575.0, 1833.0, 15.01, 51.72, 52.38, 55.48],
+  ["Trio", 49.83, 24.81, 407.0, 2012.0, 12.03, 51.68, 111.05, 128.7],
+  ["MLX Decision 0.8B (port)", 49.83, 4.58, 66.0, 2353.0, 1.45, 44.46, 100.07, 111.54],
+  ["Duo", 49.75, 26.64, 452.0, 1971.0, 13.4, 51.72, 71.9, 80.54],
+  ["Qwen3 4B Instruct", 49.48, 38.36, 783.0, 1653.0, 17.17, 51.14, 45.57, 63.03],
+  ["ModernBERT 精选版", 48.32, 35.44, 765.0, 1727.0, 13.69, 46.08, 22.87, 30.08],
+  ["Replay bidirectional", 48.3, 43.84, 1055.0, 1438.0, 17.5, 46.58, 93.0, 114.55],
+  ["Expanded 0.8B", 48.2, 35.32, 769.0, 1729.0, 15.43, 45.67, 79.45, 89.91],
+  ["Scaled 0.8B", 48.2, 36.57, 807.0, 1691.0, 16.42, 45.25, 92.72, 111.01],
+  ["Replay causal", 47.99, 50.18, 1360.0, 1148.0, 16.67, 45.91, 80.94, 96.27],
+  ["Kev + action labels", 47.93, 38.65, 891.0, 1620.0, 12.98, 46.95, 89.97, 101.39],
+  ["ModernBERT v3 (BF16)", 47.91, 33.08, 722.0, 1790.0, 13.11, 44.13, 25.84, 27.03],
+ ],
+ [
+  ["Replay causal", 64.39, 68.87, 33.0, 14.0, 28.79, 78.79, 81.23, 182.85],
+  ["Noncausal 27B (3 GPUs)", 64.39, 70.81, 38.0, 9.0, 28.79, 81.82, 302.65, 1196.81],
+  ["Expanded 0.8B", 63.64, 65.71, 28.0, 20.0, 27.27, 69.7, 81.18, 184.75],
+  ["Qwen3 4B Instruct", 62.88, 64.23, 27.0, 22.0, 27.27, 75.76, 45.79, 161.14],
+  ["Replay bidirectional", 62.88, 66.67, 32.0, 17.0, 25.76, 80.3, 91.95, 201.69],
+  ["4B curated", 61.36, 58.54, 21.0, 30.0, 24.24, 81.82, 55.84, 161.36],
+  ["Trio", 60.61, 48.0, 10.0, 42.0, 21.21, 78.79, 110.12, 244.37],
+  ["Scaled 0.8B", 60.61, 60.0, 25.0, 27.0, 24.24, 75.76, 94.87, 202.68],
+  ["Chinese Decision 0.8B", 59.85, 54.7, 19.0, 34.0, 21.21, 78.79, 92.72, 202.66],
+  ["Kev + action labels", 59.85, 60.15, 27.0, 26.0, 22.73, 78.79, 92.17, 207.28],
+  ["Reranker curated", 59.09, 48.08, 13.0, 41.0, 21.21, 71.21, 46.59, 52.5],
+  ["LiquidAI d1-2B", 58.33, 35.29, 4.0, 51.0, 18.18, 80.3, 39.68, 82.07],
+  ["Qwen3-Reranker 0.6B", 57.58, 34.88, 5.0, 51.0, 15.15, 71.21, 35.11, 39.0],
+  ["ModernBERT 精选版", 56.82, 51.28, 21.0, 36.0, 13.64, 69.7, 20.88, 25.63],
+  ["Duo", 56.82, 42.42, 12.0, 45.0, 16.67, 78.79, 73.22, 88.79],
+  ["ModernBERT v3 (BF16)", 56.06, 48.21, 19.0, 39.0, 13.64, 74.24, 31.57, 46.93],
+  ["Kev 0.8B", 56.06, 69.15, 57.0, 1.0, 12.12, 80.3, 90.74, 201.52],
+  ["MLX Decision 0.8B (port)", 50.0, 0.0, 0.0, 66.0, 0.0, 63.64, 104.29, 204.0],
+ ],
+ [
+  ["Noncausal 27B (3 GPUs)", 92.71, 92.92, 127.0, 53.0, 86.23, 97.25, 298.9, 380.49],
+  ["4B curated", 91.86, 92.01, 123.0, 78.0, 84.13, 97.17, 54.95, 60.36],
+  ["Trio", 91.74, 91.99, 141.0, 63.0, 83.97, 97.41, 107.52, 120.73],
+  ["Qwen3 4B Instruct", 91.46, 91.72, 144.0, 67.0, 83.4, 96.84, 44.89, 46.22],
+  ["Expanded 0.8B", 90.81, 91.31, 185.0, 42.0, 82.19, 96.36, 76.23, 82.89],
+  ["Scaled 0.8B", 89.8, 90.39, 202.0, 50.0, 80.49, 96.36, 86.63, 90.44],
+  ["Duo", 88.42, 88.72, 176.0, 110.0, 77.89, 96.11, 70.38, 79.53],
+  ["Replay bidirectional", 88.38, 89.12, 228.0, 59.0, 77.81, 95.87, 85.56, 100.45],
+  ["Replay causal", 87.49, 88.56, 270.0, 39.0, 76.03, 95.87, 73.48, 76.22],
+  ["LiquidAI d1-2B", 86.96, 85.59, 43.0, 279.0, 74.66, 97.41, 36.89, 38.58],
+  ["ModernBERT v3 (BF16)", 85.3, 86.52, 293.0, 70.0, 72.06, 94.66, 24.1, 26.44],
+  ["Reranker curated", 85.22, 84.57, 130.0, 235.0, 71.74, 94.82, 44.67, 48.4],
+  ["Chinese Decision 0.8B", 82.63, 83.06, 246.0, 183.0, 65.99, 94.49, 87.1, 94.69],
+  ["Kev + action labels", 81.42, 81.62, 243.0, 216.0, 65.83, 88.66, 84.92, 92.04],
+  ["ModernBERT 精选版", 81.01, 83.28, 402.0, 67.0, 63.48, 93.36, 18.67, 21.84],
+  ["Qwen3-Reranker 0.6B", 78.54, 74.4, 65.0, 465.0, 57.73, 96.19, 34.82, 37.57],
+  ["Kev 0.8B", 65.71, 73.99, 817.0, 30.0, 31.74, 94.74, 84.39, 92.32],
+  ["MLX Decision 0.8B (port)", 52.19, 16.18, 60.0, 1121.0, 4.86, 87.53, 95.26, 111.12],
+ ],
+ [
+  ["Noncausal 27B (3 GPUs)", 81.88, 83.4, 94.0, 31.0, 64.06, 89.86, 315.77, 467.71],
+  ["4B curated", 74.35, 74.01, 84.0, 93.0, 50.72, 86.38, 55.41, 69.65],
+  ["Qwen3 4B Instruct", 73.33, 73.94, 100.0, 84.0, 48.99, 84.64, 44.84, 67.94],
+  ["ModernBERT v3 (BF16)", 73.19, 73.53, 97.0, 88.0, 47.83, 86.96, 25.55, 27.74],
+  ["Scaled 0.8B", 73.04, 73.5, 99.0, 87.0, 46.96, 90.14, 92.46, 120.52],
+  ["Trio", 72.75, 69.48, 57.0, 131.0, 46.67, 91.59, 110.07, 141.37],
+  ["ModernBERT 精选版", 72.03, 72.39, 101.0, 92.0, 45.8, 87.83, 19.96, 23.08],
+  ["Expanded 0.8B", 71.59, 71.84, 101.0, 95.0, 44.64, 88.99, 80.58, 114.31],
+  ["Replay bidirectional", 71.01, 71.01, 100.0, 100.0, 42.61, 88.12, 92.41, 121.43],
+  ["Replay causal", 70.29, 71.57, 118.0, 87.0, 41.16, 88.41, 80.04, 98.41],
+  ["Duo", 69.57, 65.8, 67.0, 143.0, 40.29, 90.14, 72.07, 79.34],
+  ["LiquidAI d1-2B", 68.84, 59.2, 26.0, 189.0, 40.87, 84.93, 37.29, 40.3],
+  ["Reranker curated", 68.7, 65.16, 73.0, 143.0, 38.55, 86.38, 43.51, 45.11],
+  ["Chinese Decision 0.8B", 68.26, 64.85, 76.0, 143.0, 38.26, 86.67, 90.3, 111.73],
+  ["Kev + action labels", 65.8, 64.02, 101.0, 135.0, 33.62, 83.48, 92.28, 115.57],
+  ["Qwen3-Reranker 0.6B", 60.58, 50.9, 68.0, 204.0, 22.03, 85.22, 34.51, 35.92],
+  ["Kev 0.8B", 60.43, 67.54, 212.0, 61.0, 22.61, 83.19, 86.71, 107.8],
+  ["MLX Decision 0.8B (port)", 49.86, 9.9, 20.0, 326.0, 1.16, 75.07, 104.4, 125.71],
+ ],
+ [
+  ["Expanded 0.8B", 86.79, 87.07, 467.0, 336.0, 77.5, 90.36, 95.71, 98.54],
+  ["ModernBERT v3 (BF16)", 86.35, 86.69, 493.0, 337.0, 77.5, 91.78, 29.66, 35.06],
+  ["Scaled 0.8B", 85.51, 85.37, 412.0, 469.0, 74.38, 91.35, 84.03, 93.32],
+  ["Replay bidirectional", 84.97, 85.44, 555.0, 359.0, 73.16, 90.36, 82.79, 99.23],
+  ["Trio", 84.18, 84.68, 580.0, 382.0, 71.88, 89.9, 106.8, 135.71],
+  ["Duo", 83.03, 83.98, 696.0, 336.0, 70.66, 90.03, 70.99, 85.19],
+  ["Replay causal", 82.63, 83.79, 745.0, 311.0, 68.26, 90.33, 73.03, 75.32],
+  ["4B curated", 82.19, 82.59, 611.0, 472.0, 67.6, 89.21, 51.86, 55.04],
+  ["Noncausal 27B (3 GPUs)", 82.07, 82.94, 700.0, 390.0, 69.44, 87.5, 249.93, 292.89],
+  ["ModernBERT 精选版", 80.69, 82.46, 893.0, 281.0, 66.12, 89.61, 20.95, 23.96],
+  ["Qwen3 4B Instruct", 79.93, 80.42, 685.0, 535.0, 63.65, 88.09, 45.17, 48.88],
+  ["Reranker curated", 73.77, 74.92, 937.0, 658.0, 53.45, 82.93, 44.88, 51.39],
+  ["Chinese Decision 0.8B", 66.88, 69.17, 1233.0, 781.0, 39.11, 78.82, 81.06, 84.65],
+  ["LiquidAI d1-2B", 66.83, 56.35, 279.0, 1738.0, 40.69, 84.31, 36.46, 37.86],
+  ["Qwen3-Reranker 0.6B", 59.01, 39.34, 260.0, 2232.0, 22.66, 80.43, 34.81, 36.68],
+  ["Kev 0.8B", 52.17, 66.76, 2788.0, 120.0, 5.72, 70.1, 77.47, 82.59],
+  ["Kev + action labels", 51.76, 52.58, 1519.0, 1414.0, 24.24, 55.69, 84.83, 91.9],
+  ["MLX Decision 0.8B (port)", 51.51, 16.58, 201.0, 2747.0, 3.91, 69.47, 91.86, 100.91],
+ ],
+ [
+  ["Trio", 96.85, 96.82, 5.0, 10.0, 93.7, 100.0, 107.28, 121.8],
+  ["Noncausal 27B (3 GPUs)", 96.01, 96.05, 12.0, 7.0, 92.02, 100.0, 238.25, 278.85],
+  ["Duo", 94.75, 94.74, 12.0, 13.0, 89.5, 98.74, 68.48, 79.07],
+  ["ModernBERT v3 (BF16)", 94.54, 94.56, 14.0, 12.0, 89.5, 97.48, 28.96, 31.63],
+  ["Expanded 0.8B", 93.7, 93.53, 9.0, 21.0, 88.24, 97.06, 96.94, 106.62],
+  ["Kev + action labels", 93.49, 93.42, 13.0, 18.0, 88.24, 97.06, 84.83, 88.5],
+  ["ModernBERT 精选版", 93.28, 93.36, 19.0, 13.0, 86.97, 97.9, 18.27, 27.91],
+  ["Replay causal", 93.28, 93.07, 9.0, 23.0, 86.97, 97.06, 73.65, 75.51],
+  ["Replay bidirectional", 93.28, 93.13, 11.0, 21.0, 87.39, 97.06, 83.79, 91.46],
+  ["Scaled 0.8B", 92.44, 92.11, 8.0, 28.0, 85.71, 96.64, 84.75, 87.64],
+  ["Reranker curated", 90.34, 90.34, 23.0, 23.0, 82.35, 97.9, 39.46, 42.81],
+  ["LiquidAI d1-2B", 87.39, 85.71, 2.0, 58.0, 74.79, 99.16, 37.66, 43.87],
+  ["4B curated", 87.18, 87.32, 33.0, 28.0, 74.37, 98.74, 52.21, 56.0],
+  ["Qwen3 4B Instruct", 84.87, 84.28, 27.0, 45.0, 70.17, 97.9, 44.97, 47.57],
+  ["Qwen3-Reranker 0.6B", 77.52, 77.28, 51.0, 56.0, 56.3, 95.8, 36.04, 45.77],
+  ["Chinese Decision 0.8B", 76.47, 72.14, 19.0, 93.0, 53.78, 94.12, 80.07, 89.47],
+  ["Kev 0.8B", 52.94, 67.91, 223.0, 1.0, 6.3, 92.02, 82.52, 84.79],
+  ["MLX Decision 0.8B (port)", 51.89, 11.58, 6.0, 223.0, 3.78, 87.39, 94.05, 105.05],
+ ],
+];
+// One accuracy/F1 pair per split from diagnostics.md and the matched Go table in README.md.
+const actions = [
+  ["Noncausal 27B (3 GPUs)", [94.01, 94.42], [96.25, 96.23], [82.5, 84.56], [96.01, 96.05], [97.4, 97.41], [97.92, 97.87]],
+  ["Trio", [92.16, 92.15], [85.83, 85.95], [93.75, 93.9], [96.85, 96.82], [94.79, 94.74], [89.58, 89.36]],
+  ["Jev 1.16", [92.03, 92.35], [93.75, 93.45], [79.17, 81.41], [94.54, 94.47], [94.79, 94.57], [97.92, 97.87]],
+  ["Expanded 0.8B", [89.91, 89.36], [82.5, 81.74], [90.0, 90.0], [93.7, 93.53], [87.5, 85.88], [95.83, 95.65]],
+  ["Replay bidirectional", [89.51, 89.03], [82.5, 82.05], [91.04, 91.13], [93.28, 93.13], [86.98, 85.21], [93.75, 93.62]],
+  ["Scaled 0.8B", [89.05, 88.26], [81.25, 80.18], [89.79, 89.55], [92.44, 92.11], [85.94, 83.83], [95.83, 95.65]],
+  ["Duo", [88.93, 89.45], [82.92, 83.53], [91.25, 91.5], [94.96, 94.96], [94.27, 94.24], [81.25, 83.02]],
+  ["Replay causal", [88.32, 87.78], [81.25, 80.85], [90.0, 90.16], [93.28, 93.07], [85.42, 83.53], [91.67, 91.3]],
+  ["Kev + action labels", [88.16, 87.94], [81.67, 81.82], [89.58, 90.04], [93.49, 93.42], [86.46, 85.06], [89.58, 89.36]],
+  ["ModernBERT 精选版", [85.91, 86.88], [77.5, 79.39], [88.96, 89.55], [93.28, 93.36], [90.62, 90.62], [79.17, 81.48]],
+  ["LiquidAI d1-2B", [85.67, 83.95], [82.08, 78.82], [84.38, 85.03], [87.39, 85.71], [95.31, 95.19], [79.17, 75.0]],
+  ["Reranker curated", [84.34, 84.23], [73.75, 72.73], [86.04, 86.35], [90.55, 90.53], [88.02, 88.21], [83.33, 83.33]],
+  ["4B curated", [84.23, 85.13], [78.33, 79.2], [85.0, 86.1], [86.97, 87.19], [81.25, 83.78], [89.58, 89.36]],
+  ["ModernBERT v3 (BF16)", [82.8, 83.59], [71.25, 71.84], [85.0, 84.81], [94.75, 94.78], [90.1, 90.16], [72.92, 76.36]],
+  ["Qwen3 4B Instruct", [81.39, 82.32], [75.0, 76.19], [83.96, 84.87], [84.45, 83.77], [76.04, 79.82], [87.5, 86.96]],
+  ["Chinese Decision 0.8B", [72.27, 70.18], [72.5, 69.72], [70.21, 68.71], [76.47, 72.14], [71.35, 73.68], [70.83, 66.67]],
+  ["Qwen3-Reranker 0.6B", [71.67, 73.26], [64.17, 67.67], [73.54, 74.55], [77.94, 77.8], [76.04, 78.3], [66.67, 68.0]],
+  ["Kev 0.8B", [52.9, 67.58], [52.08, 66.86], [51.67, 67.14], [52.94, 67.91], [53.65, 68.33], [54.17, 67.65]],
+  ["MLX Decision 0.8B (port)", [51.23, 12.04], [51.25, 7.87], [50.42, 1.65], [51.89, 11.58], [52.6, 24.79], [50.0, 14.29]],
+];
+// Go results
+const go = [
+  ["ModernBERT 精选版", [82.83, 82.9], [81.74, 81.74], [90.62, 90.62], [79.17, 81.48]],
+  ["Duo", [80.15, 78.95], [77.88, 76.17], [94.27, 94.24], [81.25, 83.02]],
+  ["Trio", [78.71, 77.92], [75.74, 74.72], [94.79, 94.74], [89.58, 89.36]],
+  ["Scaled 0.8B", [77.95, 78.67], [75.99, 77.4], [85.94, 83.83], [95.83, 95.65]],
+  ["Expanded 0.8B", [75.82, 77.44], [73.19, 75.74], [87.5, 85.88], [95.83, 95.65]],
+  ["LiquidAI d1-2B", [72.05, 66.06], [68.09, 60.08], [95.31, 95.19], [79.17, 75.0]],
+  ["Gemini Decision 1", [77.4, 75.9], [73.68, 71.73], [95.83, 95.7], [97.92, 97.87]],
+  ["Gemini Decision 2", [76.51, 73.61], [73.03, 69.29], [93.75, 93.41], [95.83, 95.65]],
+  ["Jev 1.14", [74.86, 71.67], [70.64, 66.16], [96.35, 96.3], [95.83, 95.83]],
+  ["Jev 1.16", [76.72, 76.11], [73.03, 72.39], [94.79, 94.57], [97.92, 97.87]],
+  ["GPT-6 Luna Decision", [72.25, 69.3], [68.67, 65.27], [90.1, 89.02], [91.67, 91.3]],
+];
+const speed = [
+  ["ModernBERT 精选版", "3.58 / 3.69", "—", "77.50 / 79.39", "82.83 / 82.90"],
+  ["Expanded 0.8B", "11.16 / 11.38", "—", "82.50 / 81.74", "75.82 / 77.44"],
+  ["Scaled 0.8B", "11.47 / 11.58", "—", "81.25 / 80.18", "77.95 / 78.67"],
+  ["Duo", "13.55 / 14.13", "—", "82.92 / 83.53", "80.15 / 78.95"],
+  ["Trio", "106.93 / 123.71", "—", "85.83 / 85.95", "78.71 / 77.92"],
+  ["LiquidAI d1-2B", "14.60 / 14.88", "—", "82.08 / 78.82", "72.05 / 66.06"],
+  ["Jev 1.16 (Dock · 240, remote)", "—", "1,275.81 / —", "93.75 / 93.45", "—"],
+  ["Jev 1.16 (Go · 1,456)", "—", "384.92 / 532.60", "—", "76.72 / 76.11"],
+  ["Jev 1.14 (Go · 1,456)", "—", "388.53 / 544.78", "—", "74.86 / 71.67"],
+  ["GPT-6 Luna Decision (Go · 1,456)", "—", "472.54 / 621.72", "—", "72.25 / 69.30"],
+  ["Gemini Decision 2 (Go · 1,456)", "—", "562.11 / 1,179.79", "—", "76.51 / 73.61"],
+  ["Gemini Decision 1 (Go · 1,456)", "—", "613.53 / 1,178.30", "—", "77.40 / 75.90"],
+];
+// Dock false positives / false negatives for the six local rows above.
+const errors = [
+  [38, 16],
+  [16, 26],
+  [16, 29],
+  [25, 16],
+  [18, 16],
+  [3, 40],
+];
+const $ = selector => document.querySelector(selector);
+function controls(selector, initial, render) {
+  const buttons = [...document.querySelectorAll(selector + ' button')];
+  function activate(index) {
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(index === j)));
+    render(index);
+  }
+  buttons.forEach((b,i) => b.onclick = () => activate(i));
+  activate(initial);
+}
+controls('.test', 0, i => {
+  $('.art').classList.toggle('good', i === 1);
+  $('.test output').textContent = '参考答案 · ' + (i ? '能' : '不能');
+});
+controls('#toggle', 1, i => {
+  // With every pair strictly ordered, both correct = TP - FP.
+  const [tp,fp] = [[228,5],[207,6]][i];
+  const counts = [tp - fp,238 - tp,fp];
+  $('#change').textContent = counts[1] + ' / 238';
+  $('.matrix').replaceChildren();
+  ['both','reject','accept'].forEach((name,index) => {
+    $('#' + name).textContent = counts[index];
+    for (let k=0; k<counts[index]; k++) {
+      const dot = document.createElement('i');
+      dot.className = name;
+      $('.matrix').append(dot);
+    }
+  });
+  $('#shift').textContent = i ? '加入可选技能后，同时拒绝两队的次数从 10 增至 31。判决准确率降至 92.23%。' : '每队只有两项技能时，Trio 同时拒绝两队 10 次。判决准确率为 96.85%。';
+});
+
+const groups = [
+  [['全部来源',21762], ...tracks.slice(1)],
+  [['五项等权均值',1436],['Dock',240],['NearAction',480],['CrossAction',476],['早期跨行业',192],['早期相似动作',48]],
+  [['全部同题',1456],['AgentSelect',1216],['早期跨行业',192],['早期相似动作',48]]
+];
+const metricNames = ['模型','准确率','正类 F1','误放行','误拒','两队均对','严格排序','中位 ms','p95 ms'];
+const lower = [3,4,7,8];
+const messages = [
+  'ModernBERT v3 在七项合并的准确率和 F1 上领先。AgentSelect 和 SGD 占 60.5%，合并成绩很大程度上取决于这两项。Scaled 比 Trio 少误拒 656 次，多误放行 779 次。',
+  '三卡非因果 27B 的五项平均准确率最高。Trio 在 NearAction 比 Jev 1.16 高 14.58 个百分点，在 Dock 却低 7.92 个百分点。平均差为 +0.13 个百分点，95% 区间为 −2.40 至 +2.60，不能据此判定等效。',
+  '精选版在合并结果上领先。相比 Gemini Decision 1，它在 AgentSelect 少错 98 次，在两组动作题上合计多错 19 次。早期跨行业由 Jev 1.14 领先，48 次相似动作判决中，Jev 1.16 与 Gemini Decision 1 均答对 47 次。'
+];
+const notes = [
+ '准确率与正类 F1 按判决计算；两队均对、正例分数严格更高按请求计算，单位均为 %。误放行和误拒为次数。v3 采用 BF16 重测。时延为单请求 eager 模式，和下方 Dock 图模式分开看。',
+ '数值为百分比。五项均值按各项未舍入分数分别取平均。动作诊断沿用各模型原有评测设置，精度和批量大小会影响个别判决。Dock 在开发期间查看过。',
+ '数值为百分比。所有系统逐题对齐，按判决汇总。AgentSelect 占全部判决的 83.5%。'
+];
+let family = 0, expanded = false;
+function scores() {
+  const j = $('#subset').selectedIndex;
+  const k = Number($('#sort').value);
+  const all = family === 0;
+  const [name, n] = groups[family][j];
+  const rows = all ? [...benchmark[j]] : (family === 1 ? actions : go).map(row => [row[0],...row[j+1]]);
+  rows.sort((a,b) => (lower.includes(k) ? 1 : -1) * (a[k]-b[k]));
+  const cols = metricNames.slice(0,rows[0].length).map((_,i)=>i);
+  if (k > 1) cols.splice(1,0,...cols.splice(k,1));
+  const header = cols.map(i=>'<th scope="col">'+metricNames[i]+(i===k ? (lower.includes(k)?' ↑':' ↓'):'')+'</th>');
+  $('#scores thead').innerHTML = '<tr>'+header.join('')+'</tr>';
+  $('#scores tbody').innerHTML = rows.slice(0,expanded ? rows.length : 7).map((r,i) => {
+    const cells = cols.map(c=>{
+      if (!c) return '<td><small>'+String(i+1).padStart(2,'0')+'</small>'+r[c]+'</td>';
+      const value = c===3 || c===4 ? r[c].toLocaleString('en-US') : r[c].toFixed(2);
+      if (c!==k || lower.includes(c)) return '<td>'+value+'</td>';
+      return '<td><div class="cell"><i class="meter" style="--value:'+r[c]+'%"></i><b>'+value+'</b></div></td>';
+    });
+    return '<tr class="'+(r[k]===rows[0][k]?'winner':'')+'">'+cells.join('')+'</tr>';
+  }).join('');
+  $('.results .scroll').scrollLeft=0;
+  $('#scope').textContent = name+'　·　'+n.toLocaleString('en-US')+' 次判决　·　'+rows.length+' 种配置　·　'+metricNames[k]+(lower.includes(k)?'从低到高':'从高到低');
+  $('.more').textContent = expanded ? '收起表格 ↑' : '展开全部 '+rows.length+' 种配置 ↓';
+  $('.more').setAttribute('aria-expanded',String(expanded));
+  $('#caption').textContent=notes[family];
+  $('#interpret').textContent='整组结论　'+messages[family];
+}
+controls('#sets',0,i=>{
+  family=i;
+  expanded=false;
+  $('#subset').replaceChildren(...groups[i].map(([name],j)=>new Option(name,j)));
+  $('#sort').replaceChildren(...metricNames.slice(1,i?3:9).map((name,j)=>new Option('按'+name+'排序',j+1)));
+  scores();
+});
+$('#subset').onchange=scores;
+$('#sort').onchange=scores;
+$('.more').onclick=()=>{
+  expanded=!expanded;
+  scores();
+  if (!expanded && $('.more').getBoundingClientRect().top < 70) $('#results').scrollIntoView();
+};
+const plans = [
+  ['ModernBERT 精选版','Dock 短输入本地中位 3.58 ms，p95 为 3.69 ms。Go 同题准确率 82.83%，正类 F1 为 82.90%。支持 CPU 或 CUDA，上述时延仅来自 GPU。编码器最多处理 224 个 token。','README.zh-CN.md#run-the-judge','启动精选版 API'],
+  ['ModernBERT v3','七项合并准确率 76.35%，F1 为 75.71%。适合做多来源任务的第一条基线。如果请求需要区分相似操作，先单独评测该类错误。','agentdecision/README.md#run-the-judge','运行 v3'],
+  ['Expanded 0.8B','一次前向计算。五项动作平均准确率 89.91%，早期相似动作答对 46/48。早期跨行业仅 87.50%，低于 Trio 和 Jev 1.16 的 94.79%。这是事后分场景建议，预设开发目标选出的是 Scaled。需支持 BF16 的 CUDA，输入上限 512 个 token。','README.zh-CN.md#single-model','运行 0.8B'],
+  ['Trio','NearAction 准确率 93.75%，Dock 比精选版少误放行 20 次。代价是三次模型计算、额外权重和 106.93 ms 的 Dock 本地中位耗时。需要 BF16 CUDA。若预算有限，Duo 的中位耗时为 13.55 ms，少误放行 13 次。','agentdecision/frontier/README.md#serve-duo-or-trio','部署 Duo 或 Trio']
+];
+controls('.choices',0,i=>{
+  const [name,desc,path,label]=plans[i];
+  $('#pick h3').textContent=name;
+  $('#pick p').textContent=desc;
+  $('#pick a').href='https://github.com/ruoye123456/agent-discovery-transfer/blob/main/'+path;
+  $('#pick a').textContent=label+' ↗';
+});
+$('#latency tbody').innerHTML=speed.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('');
+function cost(){
+  const ratio=Number($('#ratio').value), limit=Number($('#limit').value) || Infinity;
+  $('#factor').textContent=ratio+' ×';
+  const rows=errors.map(([fp,fn],i)=>{
+    const name=['精选版','Expanded','Scaled','Duo','Trio','d1-2B'][i];
+    const p95=Number(speed[i][1].split(' / ')[1]);
+    return {name,fp,fn,p95,total:fp*ratio+fn};
+  });
+  const valid=rows.filter(r=>r.p95<=limit);
+  const low=Math.min(...valid.map(r=>r.total));
+  const best=valid.filter(r=>r.total===low).map(r=>r.name).join('、');
+  $('#best').textContent='符合预算的有 '+valid.length+' 种。'+best+' 的错误成本最低，为 '+low+' 分。';
+  $('#costs').innerHTML=rows.map(r=>{
+    const style=r.p95>limit?'dim':r.total===low?'winner':'';
+    return '<tr class="'+style+'"><td>'+[r.name,r.fp,r.fn,r.p95.toFixed(2),r.total].join('</td><td>')+'</td></tr>';
+  }).join('');
+}
+$('#ratio').oninput=cost;
+$('#limit').onchange=cost;
+cost();
+const menu=$('.menu');
+function toggleMenu(open) {
+  $('.nav').classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+}
+menu.onclick=()=>toggleMenu(!$('.nav').classList.contains('open'));
+$('.nav').addEventListener('click',e=>{if(e.target.closest('a')) toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') toggleMenu(false)});
+const links=[...document.querySelectorAll('#nav a')];
+function mark(){
+  const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<=120).pop()||links[0];
+  links.forEach(a=>a.classList.toggle('on',active===a));
+}
+window.addEventListener('scroll',mark,{passive:true});
+mark();
+</script>
+</body>
+</html>
