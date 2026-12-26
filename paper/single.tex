@@ -24,10 +24,10 @@ The second term gives the larger signed error more weight. At inference we need 
 For each continuation we make one pass with AdamW, seed 702, eight requests per update and gradient clipping at one. The peak learning rate is $1.5\cdot10^{-4}$ for replay and Expanded and $9\cdot10^{-5}$ for Scaled. We evaluate at the midpoint and end, searching thresholds from $-4$ to 4 in steps of 0.1. Within each development set we average accuracy, positive F1 and the fraction of requests with both decisions correct. We then weight the three sets equally (400 action, 400 AgentSelect and 240 SGD requests). We select step 1,500 at $-0.4$ for Expanded and step 1,875 of 3,750 at $-0.3$ for Scaled.
 
 \paragraph{Uncertainty and operating points.}
-For the seven-track comparison we resample whole requests within each track 5,000 times, retaining both teams and paired predictions. Scaled minus Trio gives accuracy and F1 differences in points of $-0.57$ $[-1.08,-0.06]$ and $+1.24$ $[0.67,1.80]$. Against noncausal 27B the differences are $-0.26$ $[-0.82,0.30]$ and $-0.23$ $[-0.82,0.35]$. The latter intervals do not establish equivalence. On five actions, Expanded minus bidirectional replay gives $+0.40$ accuracy points $[-0.56,1.54]$ under the grouped bootstrap. These intervals condition on the models and the sampled domains.
+For the seven-track comparison we resample whole requests within each track 5,000 times, retaining both teams and paired predictions. Scaled minus Trio gives accuracy and F1 differences in points of $-0.57$ $[-1.08,-0.06]$ and $+1.24$ $[0.67,1.80]$. Against noncausal 27B the differences are $-0.26$ $[-0.82,0.30]$ and $-0.23$ $[-0.82,0.35]$. These intervals do not establish equivalence. On five actions, Expanded minus bidirectional replay gives $+0.40$ accuracy points $[-0.56,1.54]$ under the grouped bootstrap. These intervals condition on the models and the sampled domains.
 
 \paragraph{Implementations and seven-track timing.}
-We use the released \href{https://huggingface.co/LiquidAI/d1-2B}{d1-2B} text path with a single binary field and threshold 0.5. The \href{https://huggingface.co/mlx-community/Qwen3.5-0.8B-decision}{MLX weights} use a local PyTorch port of the OptiQ 0.9 joint head without native parity verification. Chinese Decision uses its Chinese wrapper with English evidence. The 27B text model merges rank-16 updates on Qwen3.8-27B and compares the final two option logits. Its embeddings reside on CPU and the layers span three GPUs (28, 28, 8). Offline Qwen inputs allow 2,048 tokens, versus 512 for our single-model service. ModernBERT retains its 224-token packing. Base reranker and 4B thresholds are 4.0 and $-7.4$. We rerun v3 in BF16 at $-0.2$, so rounding and batching can change predictions relative to Table~\ref{tab:original}.
+We use the released \href{https://huggingface.co/LiquidAI/d1-2B}{d1-2B} text path with a single binary field and threshold 0.5. Chinese Decision uses its Chinese wrapper with English evidence. The 27B text model merges rank-16 updates on Qwen3.8-27B and compares the final two option logits. Its embeddings reside on CPU and the layers span three GPUs (28, 28, 8). Offline Qwen inputs allow 2,048 tokens, versus 512 for our single-model service. ModernBERT retains its 224-token packing. Base reranker and 4B thresholds are 4.0 and $-7.4$. We rerun v3 in BF16 at $-0.2$, so rounding and batching can change predictions relative to Table~\ref{tab:original}.
 
 For the full benchmark we use warmed eager execution on RTX 3090 GPUs. We time both panels of the same 32 sampled requests per track (seed 291). The pooled latency distribution weights tracks equally, whereas pooled accuracy weights decisions equally. Timings include tokenization, transfers and synchronous readout, excluding HTTP. Throughput uses separate batch passes. We use PyTorch recurrent kernels and BF16 except for the FP16 curated encoder. Device sharing and cross-device transfers affect wall time.
 \clearpage
@@ -44,7 +44,6 @@ Duo & 74.58 & 72.50 & 1940 & 3591 & 53.97 & 83.23 & 71.83 & 83.66 & 129.71\\
 Trio & 75.08 & 72.89 & 1832 & 3591 & 54.21 & 83.42 & 110.03 & 157.36 & 29.22\\
 Kev & 54.85 & 67.35 & 9079 & 747 & 11.25 & 71.06 & 84.09 & 110.71 & 106.58\\
 Chinese Decision & 64.02 & 61.25 & 3140 & 4691 & 32.95 & 76.73 & 88.24 & 113.47 & 84.12\\
-MLX port & 50.74 & 12.66 & 616 & 10104 & 2.70 & 61.90 & 98.05 & 126.08 & 54.49\\
 d1-2B & 66.54 & 57.41 & 1309 & 5973 & 38.85 & 78.73 & 37.39 & 44.92 & 80.59\\
 Action only & 59.82 & 57.40 & 3754 & 4990 & 30.38 & 67.45 & 86.87 & 113.84 & 105.70\\
 Causal replay & 70.99 & 73.31 & 4106 & 2208 & 47.93 & 80.71 & 74.26 & 98.34 & 116.58\\
@@ -52,75 +51,77 @@ Bidir. replay & 72.19 & 72.99 & 3352 & 2701 & 50.35 & 80.67 & 87.59 & 121.93 & 1
 Expanded & 74.02 & 74.21 & 2906 & 2747 & 53.81 & 81.54 & 82.23 & 113.66 & 118.55\\
 Scaled & 74.52 & 74.13 & 2611 & 2935 & 54.93 & 81.93 & 88.21 & 121.52 & 115.26\\
 Noncausal 27B & 74.77 & 74.36 & 2570 & 2920 & 55.03 & 80.86 & 285.95 & 466.53 & 4.93\\
-\bottomrule\end{tabular}\caption{All 21,762 decisions. Both is the percentage of requests with both decisions correct. Rank counts strictly higher scores for positives. Med. and p95 are eager batch-one milliseconds over 448 calls. Dec./s measures batched throughput. Noncausal 27B spans three GPUs. The MLX row uses the CUDA port.}\end{table}
-\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3.4pt}
-\begin{tabular}{lrrrr}\toprule
-Judge & AgentSelect & AgentSearchBench & LiveMCPBench & BFCL\\\midrule
-ModernBERT v3 & 83.46 / 83.75 & 47.91 / 33.08 & 56.06 / 48.21 & 85.30 / 86.52\\
-Curated encoder & 82.71 / 82.75 & 48.32 / 35.44 & 56.82 / 51.28 & 81.01 / 83.28\\
-Reranker & 65.91 / 70.02 & 50.29 / 16.28 & 57.58 / 34.88 & 78.54 / 74.40\\
-Curated reranker & 64.69 / 63.87 & 50.39 / 32.39 & 59.09 / 48.08 & 85.22 / 84.57\\
-Qwen3 4B & 61.66 / 66.12 & 49.48 / 38.36 & 62.88 / 64.23 & 91.46 / 91.72\\
-Curated 4B & 63.85 / 66.40 & 50.06 / 32.44 & 61.36 / 58.54 & 91.86 / 92.01\\
-Duo & 78.88 / 77.45 & 49.75 / 26.64 & 56.82 / 42.42 & 88.42 / 88.72\\
-Trio & 77.68 / 76.63 & 49.83 / 24.81 & 60.61 / 48.00 & 91.74 / 91.99\\
-Kev & 55.70 / 66.33 & 50.77 / 66.23 & 56.06 / 69.15 & 65.71 / 73.99\\
-Chinese Decision & 63.28 / 57.66 & 50.23 / 37.73 & 59.85 / 54.70 & 82.63 / 83.06\\
-MLX port & 50.21 / 13.60 & 49.83 / 4.58 & 50.00 / 0.00 & 52.19 / 16.18\\
-d1-2B & 68.22 / 61.04 & 51.08 / 31.12 & 58.33 / 35.29 & 86.96 / 85.59\\
-Action only & 64.45 / 61.16 & 47.93 / 38.65 & 59.85 / 60.15 & 81.42 / 81.62\\
-Causal replay & 69.59 / 73.29 & 47.99 / 50.18 & 64.39 / 68.87 & 87.49 / 88.56\\
-Bidir. replay & 70.70 / 73.21 & 48.30 / 43.84 & 62.88 / 66.67 & 88.38 / 89.12\\
-Expanded & 73.90 / 76.67 & 48.20 / 35.32 & 63.64 / 65.71 & 90.81 / 91.31\\
-Scaled & 76.86 / 78.31 & 48.20 / 36.57 & 60.61 / 60.00 & 89.80 / 90.39\\
-Noncausal 27B & 76.35 / 77.21 & 51.22 / 36.88 & 64.39 / 70.81 & 92.71 / 92.92\\
-\bottomrule\end{tabular}\caption{Accuracy / positive F1 (\%) by track. Each column covers the full source track, including the long panels excluded from the smaller public comparison.}\end{table}
+\bottomrule\end{tabular}\caption{All 21,762 decisions. Both is the percentage of requests with both decisions correct. Rank counts strictly higher scores for positives. Med. and p95 are eager batch-one milliseconds over 448 calls. Dec./s measures batched throughput. Noncausal 27B spans three GPUs. The \href{https://ruoye123456.github.io/agent-discovery-transfer/\#results}{interactive report} also lists an exploratory MLX port excluded here because native parity was unverified.}\label{tab:pooled}\end{table}
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}\toprule
+Judge & AgentSelect & Search & MCP & BFCL & ToolRet & SGD & CrossAction\\\midrule
+ModernBERT v3 & 83.46/83.75 & 47.91/33.08 & 56.06/48.21 & 85.30/86.52 & 73.19/73.53 & 86.35/86.69 & 94.54/94.56\\
+Curated encoder & 82.71/82.75 & 48.32/35.44 & 56.82/51.28 & 81.01/83.28 & 72.03/72.39 & 80.69/82.46 & 93.28/93.36\\
+Reranker & 65.91/70.02 & 50.29/16.28 & 57.58/34.88 & 78.54/74.40 & 60.58/50.90 & 59.01/39.34 & 77.52/77.28\\
+Curated reranker & 64.69/63.87 & 50.39/32.39 & 59.09/48.08 & 85.22/84.57 & 68.70/65.16 & 73.77/74.92 & 90.34/90.34\\
+Qwen3 4B & 61.66/66.12 & 49.48/38.36 & 62.88/64.23 & 91.46/91.72 & 73.33/73.94 & 79.93/80.42 & 84.87/84.28\\
+Curated 4B & 63.85/66.40 & 50.06/32.44 & 61.36/58.54 & 91.86/92.01 & 74.35/74.01 & 82.19/82.59 & 87.18/87.32\\
+Duo & 78.88/77.45 & 49.75/26.64 & 56.82/42.42 & 88.42/88.72 & 69.57/65.80 & 83.03/83.98 & 94.75/94.74\\
+Trio & 77.68/76.63 & 49.83/24.81 & 60.61/48.00 & 91.74/91.99 & 72.75/69.48 & 84.18/84.68 & 96.85/96.82\\
+Kev & 55.70/66.33 & 50.77/66.23 & 56.06/69.15 & 65.71/73.99 & 60.43/67.54 & 52.17/66.76 & 52.94/67.91\\
+Chinese Decision & 63.28/57.66 & 50.23/37.73 & 59.85/54.70 & 82.63/83.06 & 68.26/64.85 & 66.88/69.17 & 76.47/72.14\\
+d1-2B & 68.22/61.04 & 51.08/31.12 & 58.33/35.29 & 86.96/85.59 & 68.84/59.20 & 66.83/56.35 & 87.39/85.71\\
+Action only & 64.45/61.16 & 47.93/38.65 & 59.85/60.15 & 81.42/81.62 & 65.80/64.02 & 51.76/52.58 & 93.49/93.42\\
+Causal replay & 69.59/73.29 & 47.99/50.18 & 64.39/68.87 & 87.49/88.56 & 70.29/71.57 & 82.63/83.79 & 93.28/93.07\\
+Bidir. replay & 70.70/73.21 & 48.30/43.84 & 62.88/66.67 & 88.38/89.12 & 71.01/71.01 & 84.97/85.44 & 93.28/93.13\\
+Expanded & 73.90/76.67 & 48.20/35.32 & 63.64/65.71 & 90.81/91.31 & 71.59/71.84 & 86.79/87.07 & 93.70/93.53\\
+Scaled & 76.86/78.31 & 48.20/36.57 & 60.61/60.00 & 89.80/90.39 & 73.04/73.50 & 85.51/85.37 & 92.44/92.11\\
+Noncausal 27B & 76.35/77.21 & 51.22/36.88 & 64.39/70.81 & 92.71/92.92 & 81.88/83.40 & 82.07/82.94 & 96.01/96.05\\
+\bottomrule\end{tabular}
+\caption{Accuracy / positive F1 (\%) on each full track. Search and MCP abbreviate AgentSearchBench and LiveMCPBench. Each request contributes once to Table~\ref{tab:pooled}. CrossAction also serves as an action diagnostic.}
+\end{table}
 \clearpage
-\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3.4pt}
-\begin{tabular}{lrrr}\toprule
-Judge & ToolRet & SGD & CrossAction\\\midrule
-ModernBERT v3 & 73.19 / 73.53 & 86.35 / 86.69 & 94.54 / 94.56\\
-Curated encoder & 72.03 / 72.39 & 80.69 / 82.46 & 93.28 / 93.36\\
-Reranker & 60.58 / 50.90 & 59.01 / 39.34 & 77.52 / 77.28\\
-Curated reranker & 68.70 / 65.16 & 73.77 / 74.92 & 90.34 / 90.34\\
-Qwen3 4B & 73.33 / 73.94 & 79.93 / 80.42 & 84.87 / 84.28\\
-Curated 4B & 74.35 / 74.01 & 82.19 / 82.59 & 87.18 / 87.32\\
-Duo & 69.57 / 65.80 & 83.03 / 83.98 & 94.75 / 94.74\\
-Trio & 72.75 / 69.48 & 84.18 / 84.68 & 96.85 / 96.82\\
-Kev & 60.43 / 67.54 & 52.17 / 66.76 & 52.94 / 67.91\\
-Chinese Decision & 68.26 / 64.85 & 66.88 / 69.17 & 76.47 / 72.14\\
-MLX port & 49.86 / 9.90 & 51.51 / 16.58 & 51.89 / 11.58\\
-d1-2B & 68.84 / 59.20 & 66.83 / 56.35 & 87.39 / 85.71\\
-Action only & 65.80 / 64.02 & 51.76 / 52.58 & 93.49 / 93.42\\
-Causal replay & 70.29 / 71.57 & 82.63 / 83.79 & 93.28 / 93.07\\
-Bidir. replay & 71.01 / 71.01 & 84.97 / 85.44 & 93.28 / 93.13\\
-Expanded & 71.59 / 71.84 & 86.79 / 87.07 & 93.70 / 93.53\\
-Scaled & 73.04 / 73.50 & 85.51 / 85.37 & 92.44 / 92.11\\
-Noncausal 27B & 81.88 / 83.40 & 82.07 / 82.94 & 96.01 / 96.05\\
-\bottomrule\end{tabular}\caption{Accuracy / positive F1 (\%) by track. CrossAction also appears in the action diagnostics. These observations count once in the seven-track pool.}\end{table}
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{lrrrrr}\toprule
 Judge & Dock & NearAction & CrossAction & Earlier sectors & Close actions\\\midrule
 Noncausal 27B & 96.25 / 96.23 & 82.50 / 84.56 & 96.01 / 96.05 & 97.40 / 97.41 & 97.92 / 97.87\\
-Trio & 85.83 / 85.95 & 93.75 / 93.90 & 96.85 / 96.82 & 94.79 / 94.74 & 89.58 / 89.36\\
-Jev 1.16 & 93.75 / 93.45 & 79.17 / 81.41 & 94.54 / 94.47 & 94.79 / 94.57 & 97.92 / 97.87\\
 Expanded bi. & 82.50 / 81.74 & 90.00 / 90.00 & 93.70 / 93.53 & 87.50 / 85.88 & 95.83 / 95.65\\
 Replay bi. & 82.50 / 82.05 & 91.04 / 91.13 & 93.28 / 93.13 & 86.98 / 85.21 & 93.75 / 93.62\\
 Scaled bi. & 81.25 / 80.18 & 89.79 / 89.55 & 92.44 / 92.11 & 85.94 / 83.83 & 95.83 / 95.65\\
-Duo & 82.92 / 83.53 & 91.25 / 91.50 & 94.96 / 94.96 & 94.27 / 94.24 & 81.25 / 83.02\\
 Replay causal & 81.25 / 80.85 & 90.00 / 90.16 & 93.28 / 93.07 & 85.42 / 83.53 & 91.67 / 91.30\\
 Kev + action labels & 81.67 / 81.82 & 89.58 / 90.04 & 93.49 / 93.42 & 86.46 / 85.06 & 89.58 / 89.36\\
-Curated encoder & 77.50 / 79.39 & 88.96 / 89.55 & 93.28 / 93.36 & 90.62 / 90.62 & 79.17 / 81.48\\
 LiquidAI d1-2B & 82.08 / 78.82 & 84.38 / 85.03 & 87.39 / 85.71 & 95.31 / 95.19 & 79.17 / 75.00\\
-Reranker curated & 73.75 / 72.73 & 86.04 / 86.35 & 90.55 / 90.53 & 88.02 / 88.21 & 83.33 / 83.33\\
-4B curated & 78.33 / 79.20 & 85.00 / 86.10 & 86.97 / 87.19 & 81.25 / 83.78 & 89.58 / 89.36\\
-ModernBERT v3 & 71.25 / 71.84 & 85.00 / 84.81 & 94.75 / 94.78 & 90.10 / 90.16 & 72.92 / 76.36\\
-Qwen3 4B Instruct & 75.00 / 76.19 & 83.96 / 84.87 & 84.45 / 83.77 & 76.04 / 79.82 & 87.50 / 86.96\\
-Chinese Decision & 72.50 / 69.72 & 70.21 / 68.71 & 76.47 / 72.14 & 71.35 / 73.68 & 70.83 / 66.67\\
-Reranker & 64.17 / 67.67 & 73.54 / 74.55 & 77.94 / 77.80 & 76.04 / 78.30 & 66.67 / 68.00\\
-Kev 0.8B & 52.08 / 66.86 & 51.67 / 67.14 & 52.94 / 67.91 & 53.65 / 68.33 & 54.17 / 67.65\\
-MLX port & 51.25 / 7.87 & 50.42 / 1.65 & 51.89 / 11.58 & 52.60 / 24.79 & 50.00 / 14.29\\
-\bottomrule\end{tabular}\caption{Five action diagnostics, accuracy / positive F1 (\%). We retain the original scores for the curated ensemble family and v3. Full-track reruns may differ slightly owing to precision and batching. Each action test contributes one fifth to the mean, irrespective of its size.}\end{table}
+\bottomrule\end{tabular}\caption{Single-model action results supplementing Table~\ref{tab:main}. Entries give accuracy / positive F1 (\%). Each test contributes one fifth to the mean. The \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/diagnostics.md}{complete results} include all exploratory baselines.}\end{table}
 
 \paragraph{Reading the model differences.}
-The noncausal 27B model achieves the highest five-test mean, yet Expanded makes 36 fewer errors on NearAction (48 versus 84). On Dock the ordering reverses (42 versus nine). The d1 model records only 1,309 false approvals on the full benchmark but misses 5,973 of the 10,881 sufficient teams. This asymmetry helps explain why its F1 trails its accuracy. Different prompts and decision heads prevent attributing these gaps to model scale alone.
+Noncausal 27B leads on mean action accuracy, yet Expanded makes 36 fewer errors on NearAction (48 versus 84). On Dock the ordering reverses (42 versus nine). The d1 model records only 1,309 false approvals on the full benchmark but misses 5,973 of the 10,881 sufficient teams. This asymmetry helps explain why its F1 trails its accuracy. Different prompts and decision heads prevent attributing these gaps to model scale alone.
+
+\section{When correct rankings require incompatible cutoffs}
+\label{sec:ceilings}
+For every strictly ordered pair, record the two endpoints of $(s_i^-,s_i^+]$. Sweep distinct scores in ascending order. At each value, count intervals already open, then remove intervals ending there and add intervals starting there. This order keeps ties together for the rule $s\ge t$. Reversed or tied pairs can never have both decisions correct. The largest count gives $B^*$ in $O(N\log N)$ time.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Sample & Requests & Strict wins & Both fixed & Both best & Gain & Residual\\\midrule
+v3, all tracks &10,881&8,933&6,350&6,396&46&2,537\\
+\quad One entry &6,880&5,217&3,682&3,729&47&1,488\\
+\quad Multiple entries &4,001&3,716&2,668&2,684&16&1,032\\\midrule
+Trio, Dock &120&118&86&86&0&32\\
+\quad After insertion &120&117&74&78&4&39\\
+Trio, NearAction &240&236&210&211&1&25\\
+\quad After insertion &240&237&188&192&4&45\\
+Trio, CrossAction &238&238&223&223&0&15\\
+\quad After insertion &238&238&201&214&13&24\\\bottomrule
+\end{tabular}
+\end{center}
+Fixed uses $-0.2$ for the original v3 and zero for Trio. Best uses the test labels within each row. Gain is the net increase over Fixed. Residual is the gap from Best to strict wins. Separate optima need not coincide. Even \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/threshold.csv}{optimizing each track separately} yields 6,536 fully correct v3 pairs, still 2,397 short of strict wins.
+
+\paragraph{Can subset checks outperform a threshold change?}
+We compare the best cutoff on three-skill scores with the maximum over the full team and its three two-skill subsets at cutoff zero. We repeat after omitting each of twelve sectors, recomputing the ceiling each time.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+After insertion & Single-call ceiling & Subset rule & Difference & Omit one sector\\\midrule
+Dock &78&85&$+7$&$[+4,+9]$\\
+NearAction &192&190&$-2$&$[-7,+2]$\\
+CrossAction &214&219&$+5$&$[+1,+6]$\\\bottomrule
+\end{tabular}
+\end{center}
+We count requests with both decisions correct. The final column reports the range of differences across omissions. These are sensitivity checks. On NearAction, subset checks raise per-decision accuracy from 89.17\% to 89.58\% but fall two pairs short of the single-call ceiling.

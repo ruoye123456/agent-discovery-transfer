@@ -31,7 +31,18 @@ Trio rank, three skills &97.50&98.75&100.00\\
 \end{figure}
 
 \paragraph{A selective loss of approvals.}
-On CrossAction, Trio ranks the capable team first on all 238 requests before and after insertion (Fig.~\ref{fig:rank}). Yet it rejects both teams on 31 requests after insertion, up from ten. It loses 24 fully correct pairs and gains two. The pattern extends to the other tests. Ranking accuracy changes by less than one point on each, while decision accuracy falls by 5.42 points on Dock, 4.58 on NearAction and 4.62 on CrossAction (Table~\ref{tab:insertion}). Across the three tests, Trio withdraws 59 correct approvals and gains three. On incomplete teams it withdraws 14 approvals and adds 15. Most of the loss comes from rejecting teams that still have every required skill.
+On CrossAction, Trio ranks the capable team first on all 238 requests before and after insertion (Fig.~\ref{fig:rank}). Yet it rejects both teams on 31 requests after insertion, up from ten. It loses 24 fully correct pairs and gains two. The pattern extends to the other tests. Ranking accuracy changes by less than one point on each, while decision accuracy falls by 5.42 points on Dock, 4.58 on NearAction and 4.62 on CrossAction (Table~\ref{tab:insertion}). Across the three tests, Trio withdraws 59 correct approvals and gains three. On incomplete teams it withdraws 14 approvals and adds 15. The loss comes mainly from new rejections of qualified teams.
+
+\paragraph{How much can one cutoff fix?}
+For each request $i$, a correct decision on both teams requires a threshold in $(s_i^-,s_i^+]$, where $s_i^-$ and $s_i^+$ score the negative and positive team. Correct ranking makes this interval nonempty. Different requests can still require incompatible thresholds. The largest number of simultaneously correct pairs is
+\begin{equation}
+ B^*=\max_t\sum_i \mathbf{1}\{s_i^- < t \leq s_i^+\}.
+\end{equation}
+We compute this upper bound with test labels, keeping the models and their deployed thresholds unchanged. This bound counts whole requests.
+
+Of 4,001 multi-entry requests, the original v3 encoder ranks 3,716 correctly and gets both decisions right on 2,668. The best shared threshold solves 2,684. Of the 1,048-pair gap, at most 16 can be recovered on net.
+
+On CrossAction, Trio's ceiling falls from 223 to 214 correct pairs after insertion despite perfect rankings. Checking subsets at the original cutoff solves 219. It changes the scores themselves, exceeding the best cutoff on the three-skill scores alone. This advantage persists when we omit any one sector on CrossAction and Dock, but varies in sign on NearAction (Appendix~\ref{sec:ceilings}).
 
 \paragraph{Can a scalar correction recover the loss?}
 Let $z(q,S)$ be Trio's logit. On the 800 development panels we estimate
@@ -81,19 +92,17 @@ Tasks & Candidates & Rank & Accuracy & Ceiling\\\midrule
 2,168 & Original &51.29&49.84&51.13\\
  & Rematched &49.12&49.58&50.42\\
 1,952 & Original &51.28&50.13&50.69\\
- & Rematched &49.90&49.97&50.64\\
-58 & Original &48.28&45.69&53.45\\
- & Rematched &43.10&45.69&52.59\\\bottomrule
+ & Rematched &49.90&49.97&50.64\\\bottomrule
 \end{tabular}
-\caption{Trio on AgentSearchBench (\%). The first group fits both decoders, the second also retains the entire encoder input and the third overlaps the original remote comparison. The latter two are subsets of the first. Ceiling uses test labels to bound accuracy over all common thresholds on each row.}
+\caption{Trio on AgentSearchBench (\%). The second group restricts the first to requests that fit the encoder as well as both decoders under either assignment. Ceiling uses test labels to bound accuracy over all common thresholds on each row.}
 \label{tab:trio-match}
 \end{table}
 
 \paragraph{Does the same explanation hold for Trio?}
-We score both candidate assignments for the 2,168 requests that fit the two decoders. One request exceeds the small decoder's 512-token budget. Table~\ref{tab:trio-match} shows a change of $-0.25$ points after rematching, with paired 95\% interval $[-1.41,0.90]$. For the 58 eligible requests from the earlier 64-request comparison, accuracy stays at 45.69\%. On the larger rematched set, Trio rejects both candidates on 1,533 requests. Restricting the comparison to the 1,952 requests with no encoder truncation under either assignment gives 49.97\% accuracy. Truncation alone cannot explain the low score.
+We score both candidate assignments for the 2,168 requests that fit the two decoders. One request exceeds the small decoder's 512-token budget. Table~\ref{tab:trio-match} shows a change of $-0.25$ points after rematching, with paired 95\% interval $[-1.41,0.90]$. Trio rejects both rematched candidates on 1,533 requests. Restricting the comparison to the 1,952 requests with no encoder truncation under either assignment gives 49.97\% accuracy. Truncation alone cannot explain the low score.
 
 \paragraph{How much can a threshold recover?}
-For $N$ pairs and acceptance rule $z\geq t$, let $F_-(t)$ and $F_+(t)$ be the empirical fractions of negative and positive scores strictly below $t$. Then
+Here we bound accuracy per decision. For $N$ pairs and acceptance rule $z\geq t$, let $F_-(t)$ and $F_+(t)$ be the empirical fractions of negative and positive scores strictly below $t$. Then
 \begin{equation}
  \max_t \operatorname{Acc}(t)
  =\tfrac12+\tfrac12\max_t\{F_-(t)-F_+(t)\}.

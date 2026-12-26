@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[交互研究报告](https://ruoye123456.github.io/agent-discovery-transfer/) · [论文](paper/main.pdf) · [快速开始](#run-the-judge) · [模型选择](#选哪个模型) · [评测基准](#what-is-in-agentdecision) · [Go 同题对比](#head-to-head-with-opencode-go) · [适配器](agentdecision/frontier/artifacts/)
+[交互研究报告](https://ruoye123456.github.io/agent-discovery-transfer/?lang=zh) · [论文](paper/main.pdf) · [快速开始](#run-the-judge) · [模型选择](#选哪个模型) · [评测基准](#what-is-in-agentdecision) · [Go 同题对比](#head-to-head-with-opencode-go) · [适配器](agentdecision/frontier/artifacts/)
 
 **AgentDecision** 提供一套评测基准和可本地运行的模型。输入任务描述和团队的技能清单，模型判断这支团队能否完成每一步，只返回 `true` 或 `false`。
 
@@ -28,7 +28,7 @@
 * **看综合成绩，选 [ModernBERT v3](agentdecision/#run-the-judge)。** 在七个数据集的 21,762 次判决中，它的准确率（76.35%）和 F1（75.71%）均排在 18 种配置之首。
 * **用一个 0.8B 模型区分相似动作，选 [Expanded](#single-model)。** 48 次相似动作判决中，Expanded 和 Scaled 都答对 46 次，精选版答对 38 次。看五项动作测试的平均准确率，Expanded 略高（89.91% 对 89.05%）。
 
-[按误判成本和时延预算选模型](https://ruoye123456.github.io/agent-discovery-transfer/#deploy) · [各数据集的成绩与速度](agentdecision/single/results/full.md) · [五项动作测试](agentdecision/single/results/diagnostics.md) · [论文方法和置信区间](paper/main.pdf#page=12)
+[按误判成本和时延预算选模型](https://ruoye123456.github.io/agent-discovery-transfer/?lang=zh#deploy) · [各数据集的成绩与速度](agentdecision/single/results/full.md) · [五项动作测试](agentdecision/single/results/diagnostics.md) · [论文方法和置信区间](paper/main.pdf#page=12)
 
 ### 速度与质量总览
 
@@ -137,7 +137,7 @@ echo '{"task":"Find the hazardous cargo load moving this week and block it from 
 
 基准包含 **10,881 个请求**。每个请求配两份等长的技能清单，只替换一个条目。按数据源的标准，一份合格，一份不合格。模型每次只看一份，共做 **21,762 次判决**。只根据任务或条目数作固定判断，准确率恰好是 50%。只有 AgentSearchBench 的标签来自实际执行记录。其他数据集的正例不保证实际执行成功。
 
-**只看排序会漏掉什么？** 在每份清单包含多项技能的 4,001 个请求中，原版 ModernBERT v3 有 3,716 次把合格团队排在前面，却只有 2,668 次把两队都判对。剩下 **1,048 次**虽然排对了，模型却把两队一起放行或一起拒绝。[分组计数](agentdecision/results/by_skill_count.csv) · [复算方法](paper/README.md#reproduce-the-ranking-gap-in-appendix-a)
+**只看排序会漏掉什么？** 在每份清单包含多项技能的 4,001 个请求中，原版 ModernBERT v3 有 3,716 次把合格团队排在前面，却只有 2,668 次把两队都判对。剩下 **1,048 次**虽然排对了，模型却把两队一起放行或一起拒绝。即使利用测试答案挑一个统一阈值，最多也只能把两队都判对的请求从 2,668 个增至 2,684 个。[分组计数](agentdecision/results/by_skill_count.csv) · [复算方法](paper/README.md#reproduce-the-ranking-gap-in-appendix-a) · [试调放行阈值](https://ruoye123456.github.io/agent-discovery-transfer/?lang=zh#diagnosis) · [各数据集的上界](agentdecision/results/threshold.csv)
 
 | 数据来源 | 判决次数 | 怎样算合格 | 原始 v3 准确率 / F1（%） |
 |---|---:|---|---:|
@@ -149,7 +149,7 @@ echo '{"task":"Find the hazardous cargo load moving this week and block it from 
 | [CrossAction（本文）](agentdecision/data/contrasts.json) | 476 | 在留出的合成行业中覆盖确切操作 | 94.75 / 94.78 |
 | [LiveMCPBench](https://github.com/icip-cas/LiveMCPBench) | 132 | 包含标注的 MCP 工具 | 55.30 / 47.79 |
 
-上表沿用论文表 1 的原始 v3 成绩（阈值 `-0.2`，正类为 `true`）。18 种配置的对比用 BF16 重测了 v3，精度和批量大小会影响个别判决。
+上表沿用论文表 1 的原始 v3 成绩（阈值 `-0.2`，正类为 `true`）。全量对比用 BF16 重测了 v3，精度和批量大小会影响个别判决。网页保留 18 种配置，论文附录 D 列出 17 种，去掉了尚未核对原生输出的 MLX 移植版。
 
 [数据集构建](agentdecision/#data-sources) · [配对样本索引](agentdecision/results/index.csv) · [完整基准结果](agentdecision/results/metrics.csv)
 

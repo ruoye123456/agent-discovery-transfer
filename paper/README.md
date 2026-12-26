@@ -2,7 +2,7 @@
 
 [English PDF](main.pdf) · [Source](main.tex) · [Research plan](PAPER_PLAN.md) · [Claim review](PAPER_CLAIM_AUDIT.md)
 
-[AgentDecision](../agentdecision/) asks whether one team can carry out every step of a request. Start with [Table 3](main.pdf#page=5) to compare [single models](../agentdecision/single/) with [ensembles](../agentdecision/frontier/). [Appendix D](main.pdf#page=12) covers training and [all 18 configurations](../agentdecision/single/results/full.md). Section 8 extends the study to [retrieval under outages](../discovery/).
+[AgentDecision](../agentdecision/) asks whether one team can carry out every step of a request. Start with [Table 3](main.pdf#page=5) to compare [single models](../agentdecision/single/) with [ensembles](../agentdecision/frontier/). [Appendix D](main.pdf#page=12) reports 17 configurations. The [full archive](../agentdecision/single/results/full.md) retains an additional MLX port without verified native parity. Section 8 extends the study to [retrieval under outages](../discovery/).
 
 ## Reproduce the ranking gap in Appendix A
 
@@ -26,6 +26,12 @@ for model, column, threshold in [("v2", 1, -0.1), ("v3", 7, -0.2)]:
 ```
 
 For v3 the multi-entry row gives 4,001 requests, 3,716 strict wins, 2,668 fully correct pairs and 1,048 strict wins with one wrong decision.
+
+## Reproduce the shared-threshold bounds in Appendix E
+
+From the repository root, run `uv run --locked python -m agentdecision.threshold` to regenerate [threshold.csv](../agentdecision/results/threshold.csv) from the published v3 scores and [Trio insertion scores](../agentdecision/frontier/predictions/trio-insert.npz). No model calls are needed. [Try the CrossAction thresholds](https://ruoye123456.github.io/agent-discovery-transfer/#diagnosis) or read [Appendix E](main.pdf#page=14).
+
+Each row maximizes the number of requests with both decisions correct. The calculation uses test labels to bound what any one cutoff can achieve. It never updates a deployed threshold. The last two columns give the smallest and largest difference between subset scoring at zero and the single-call ceiling after omitting one sector at a time. Both methods use the same retained requests. Only the three-skill rows have subset controls.
 
 ## How we prepared the paper
 

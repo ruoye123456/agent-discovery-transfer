@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Interactive report (中文)](https://ruoye123456.github.io/agent-discovery-transfer/) · [Paper](paper/main.pdf) · [Quick start](#run-the-judge) · [Models](#which-model-should-i-use) · [Benchmark](#what-is-in-agentdecision) · [Go results](#head-to-head-with-opencode-go) · [Adapters](agentdecision/frontier/artifacts/)
+[Interactive report](https://ruoye123456.github.io/agent-discovery-transfer/) · [Paper](paper/main.pdf) · [Quick start](#run-the-judge) · [Models](#which-model-should-i-use) · [Benchmark](#what-is-in-agentdecision) · [Go results](#head-to-head-with-opencode-go) · [Adapters](agentdecision/frontier/artifacts/)
 
 **AgentDecision** tests whether a team has the skills to complete every step of a task. Our local models take a request and a skill list and return `true` or `false`.
 
@@ -136,7 +136,7 @@ On this CrossAction example Expanded returned `true`, while Scaled incorrectly r
 
 Each of **10,881 requests** comes with two skill lists that differ by one entry. One meets the source’s criterion and the other fails it. We judge the lists separately for **21,762 decisions**. A deterministic rule using only the task or list size scores exactly 50%. Only AgentSearchBench uses observed runs. A positive label on the other tracks does not guarantee execution.
 
-**What does ranking miss?** Of the 4,001 requests with multiple entries per list, the original ModernBERT v3 ranked the positive team higher 3,716 times but judged both teams correctly only 2,668 times. That leaves **1,048 correct rankings** where the judge accepted both teams or rejected both. [Counts by source](agentdecision/results/by_skill_count.csv) · [Reproduce the gap](paper/README.md#reproduce-the-ranking-gap-in-appendix-a)
+**What does ranking miss?** Of the 4,001 requests with multiple entries per list, the original ModernBERT v3 ranked the positive team higher 3,716 times but judged both teams correctly only 2,668 times. That leaves **1,048 correct rankings** where the judge accepted both teams or rejected both. Even with the test labels, the best single threshold raises the number of fully correct pairs from 2,668 to just 2,684. [Counts by source](agentdecision/results/by_skill_count.csv) · [Reproduce the gap](paper/README.md#reproduce-the-ranking-gap-in-appendix-a) · [Try different thresholds](https://ruoye123456.github.io/agent-discovery-transfer/#diagnosis) · [Ceilings by dataset](agentdecision/results/threshold.csv)
 
 | Source | Decisions | What counts as a positive | Original v3 Acc. / F1 (%) |
 |---|---:|---|---:|
@@ -148,7 +148,7 @@ Each of **10,881 requests** comes with two skill lists that differ by one entry.
 | [CrossAction (ours)](agentdecision/data/contrasts.json) | 476 | Exact operation in a held-out synthetic sector | 94.75 / 94.78 |
 | [LiveMCPBench](https://github.com/icip-cas/LiveMCPBench) | 132 | Includes annotated MCP tools | 55.30 / 47.79 |
 
-Table 1 reports the original v3 run (threshold `-0.2`, positive label `true`). The 18-model comparison reruns v3 in BF16. Precision and batch size can affect individual decisions.
+Table 1 reports the original v3 run (threshold `-0.2`, positive label `true`). The full comparison reruns v3 in BF16. Precision and batch size can affect individual decisions. The website keeps all 18 configurations. Appendix D reports 17, excluding the MLX port because native parity was unverified.
 
 [Construction](agentdecision/#data-sources) · [Manifest](agentdecision/results/index.csv) · [Full metrics](agentdecision/results/metrics.csv)
 

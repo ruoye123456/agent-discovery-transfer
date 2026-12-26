@@ -30,8 +30,8 @@ AgentDecision tests that decision directly. A judge sees a request $q$ and the s
 This gives us a way to test a judge without running the team. We can add an irrelevant skill and count how often the judge withdraws approval. On 598 requests our ensemble withdraws 59 correct approvals and gains just three, even though its ranking accuracy stays at or above 97.5\% on each test.
 
 \begin{enumerate}
-\item \textbf{Benchmark.} We vary one skill entry at a time across 10,881 matched requests. On the 4,001 requests with multiple entries per team, our v3 encoder ranks 3,716 pairs correctly but makes both decisions correctly on only 2,668.
-\item \textbf{Local judges.} We test whether combining judges reduces false approvals and whether a single 0.8B model can distinguish similar operations without losing accuracy on other tasks.
+\item \textbf{Benchmark.} We vary one skill entry at a time across 10,881 matched requests. We measure how many correctly ranked pairs a shared acceptance threshold can separate and how many fall outside its reach.
+\item \textbf{Local judges.} Combining three judges cuts false approvals on Dock from 38 to 18 at the same false rejection count. We also test how much a single 0.8B judge retains in one forward pass.
 \item \textbf{Tool selection.} When tools vote, an extra tool can change what a system retrieves. We select tools by the evidence they retain across outages and test the rule on 2,100 independent questions.
 \end{enumerate}
 
@@ -82,7 +82,7 @@ Dock tests the same distinction by removing skills. For either request the full 
 The v2 encoder is ModernBERT-base adapted to AgentSelect and synthetic operations. For v3, we update its attention layers with rank-eight adapters on crossed blocks, AgentSelect replay, recomposed operations and SGD training pairs. The objective combines binary cross-entropy, squared probability error and a term favoring the correct assignment of both requests in a block. We retain the original v3 threshold of $-0.2$.
 
 \paragraph{Error diagnosis.}
-On CrossAction, v3 solves all four decisions in 97 of 119 blocks, up from 68 for v2. Accuracy rises 10.29 points (paired 95\% interval $[6.30,14.92]$ over 12 sectors). We asked Jev 1.16 to tag 500 training contrasts by scope, state change and opposite effects for sampling, keeping the original labels. On NearAction (480 synthetic decisions), uniform and tag-based replay both reach 87.29\%, up from 85.00\% for v3. Adaptive replay reaches 88.75\%. Its 1.46-point gain over uniform replay has a paired 95\% interval of $[-0.63,3.54]$.
+On CrossAction, v3 solves all four decisions in 97 of 119 blocks, up from 68 for v2. Accuracy rises 10.29 points (paired 95\% interval $[6.30,14.92]$ over 12 sectors). A remaining error is to approve an agent that can inspect a state when the request requires changing it.
 
 \paragraph{Constructing harder contrasts.}
 Only 77 of 1,000 hard training requests combine a connective (and, after or then) with a token Jaccard overlap of at least 0.25 between the contrasting skills. The corresponding count on Dock is 90 of 120. This observation motivated a new pool of training contrasts. GLM-5.3-Flash generated 943 crossed blocks varying the target, direction, effect or format of an operation, followed by 734 paraphrases. The same generator checked the four assignments in each block. We excluded seven batches flagged during inspection, filtered paraphrase batches with frequent character-level alignment errors and deduplicated normalized requests. The curated pool retains 823 originals and 423 rewrites.
@@ -263,17 +263,15 @@ We fix the supervised head trained with seed 17. Mean, Product and Maximin aggre
 \paragraph{Measured consequences.}
 Table~\ref{tab:route} shows that the shared rule gains 27 successes and loses six versus maximin. The difference is 1.00 percentage point with a paired 95\% interval of $[0.48,1.57]$ from 10,000 question resamples stratified by corpus. MuSiQue accounts for 16 of the 21 net gains. Normal coverage falls by 3.86 points. Mean removal coverage also falls, from 74.77\% to 72.55\%. Of the 1,628 nominal successes for maximin, 174 fail under at least one deletion. Shared evidence reduces this count to 72 of 1,547. Avoiding 102 fragile successes offsets the loss of 81 nominal successes. For an outage sampled uniformly among the four modules, Mean achieves the highest average coverage in Table~\ref{tab:route}.
 
-We also compare training signals for the shared score. We sample eight toolkits per question, reward joint success plus 0.1 times nominal success and apply REINFORCE with a leave-one-out baseline~\cite{reinforce,loo}. Across three seeds this gives 69.48--69.71\% joint coverage. Initializing from the supervised scorer and retaining a weighted membership loss gives 70.24--70.43\%.
-
 \section{Discussion}
 \paragraph{Scope of the evidence.}
-Our two interventions isolate different sources of error. Adding an optional skill leaves the task and the original team intact. Rematching agents holds the task fixed but changes who attempts it. A failed run may reflect a mistake by a capable agent. The action tests were visible during development, and the insertion experiment recombines existing texts. Our intervals describe sampling variation for the fitted models and exclude training randomness.
+Our interventions test two different failure modes. Adding an optional skill leaves the task and the original team intact. Rematching agents holds the task fixed but changes who attempts it. A failed run may reflect a mistake by a capable agent. The action tests were visible during development, and the insertion experiment recombines existing texts. Our intervals describe sampling variation for the fitted models and exclude training randomness.
 
 \paragraph{Choosing the evaluation target.}
 Under an optional-skill contract, withdrawing approval after insertion violates feasibility. A policy that charges for every assigned tool changes that premise. For voting modules, shared evidence preserves the annotated support across more outage scenarios jointly, whereas Mean succeeds more often on a randomly chosen single outage.
 
 \section{Conclusion}
-The right response to a dispatch error depends on where the judge fails. On CrossAction, Trio still ranks every pair correctly after an optional skill is added, but it rejects both teams on 31 requests. Checking smaller teams recovers many of these approvals. For observed executions, Trio ranks the successful agent first on only 49.12\% of the rematched requests. Adjusting a threshold cannot repair that ordering. Finally, a team must be free to ignore the extra skill for the subset rule to make sense. When every retrieval module votes, adding one can displace evidence that the original team found.
+A ranking tells us which team scores higher. Dispatch also requires scores that separate qualified from unqualified teams across requests. On CrossAction, adding an optional skill reduces the number of pairs that any one cutoff can separate. On rematched execution records, the ordering itself is near chance. For those tasks, a dispatcher needs evidence beyond the skill descriptions.
 
 \clearpage
 {\small
@@ -286,10 +284,10 @@ The right response to a dispatch error depends on where the judge fails. On Cros
 \section{Training contrasts and data preparation}
 \label{sec:ablate}
 \paragraph{What does a matched pair control?}
-We verified all 10,881 pair hashes against the manifest. After case folding and splitting on non-word characters, every request is unique. Both lists have the same size and differ by one substitution. A rule using only the request or the list size must give the same answer twice and gets exactly 50\% accuracy. Neither normalized requests nor complete lists match the training and development examples enumerated in \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/test_benchmark.py}{the original integrity test}. Individual skills and paraphrases can recur. A list entry may describe an entire agent.
+We verified all 10,881 pair hashes against the manifest. After case folding and splitting on non-word characters, every request is unique. Both lists have the same size and differ by one substitution. A deterministic rule using only the request or the list size must give the same answer twice and gets exactly 50\% accuracy. Neither normalized requests nor complete lists match the training and development examples enumerated in \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/test_benchmark.py}{the original integrity test}. Individual skills and paraphrases can recur. A list entry may describe an entire agent.
 
 \paragraph{Where ranking misses errors.}
-We group the original logits in Table~\ref{tab:original} by entries per candidate. For 6,880 single-entry requests, v3 strictly ranks the positive higher on 5,217 and gets both decisions right on 3,682. For 4,001 requests with two to eight entries, the counts are 3,716 and 2,668. Both decisions require $s_- < t \le s_+$, which implies correct ranking. Thus 1,048 correctly ordered multi-entry pairs receive two approvals or two rejections. AgentSelect supplies 3,466 of these 4,001 requests, so differences between size groups also reflect source mix. We release \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/by_skill_count.csv}{counts by source and list size}.
+We group the original logits underlying Table~\ref{tab:original} by entries per candidate. For 6,880 single-entry requests, v3 strictly ranks the positive higher on 5,217 and gets both decisions right on 3,682. For 4,001 requests with two to eight entries, the counts are 3,716 and 2,668. Both decisions require $s_- < t \le s_+$, which implies correct ranking. Thus 1,048 correctly ordered multi-entry pairs receive two approvals or two rejections. AgentSelect supplies 3,466 of these 4,001 requests, so differences between size groups also reflect source mix. We release \href{https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/by_skill_count.csv}{counts by source and list size}.
 
 \begin{table}[!ht]
 \centering\small
@@ -302,7 +300,7 @@ Model & Dev. quality & Dock & Close actions & Earlier sectors & NearAction & Cro
 \caption{Training ablations. Development quality averages accuracy and both-correct rate. Other columns are accuracies in percent. For Duo and Trio development values use out-of-fold readouts.}\label{tab:train}
 \end{table}
 \paragraph{Variants.}
-In Table~\ref{tab:train}, modern, small and large start from v3, the Qwen reranker and the instruction model. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses binary loss with curated additions. Trap replaces 400 blocks per epoch with examples where inspection echoes an execution command.
+In Table~\ref{tab:train}, modern, small and large start from v3, the Qwen reranker and the instruction model. BCE uses raw additions, pair adds the weaker-margin penalty and clean uses binary loss with curated additions. We also tested sampling by Jev 1.16 tags on 500 training contrasts, retaining the original labels. Uniform and tag-based replay both score 87.29\% on NearAction.
 
 \paragraph{Training and word overlap.}
 The curated encoder gains 6.25 points over v3 on Dock and loses 1.47 on CrossAction. The paired penalty has no consistent advantage. We use curated data for all three judges, though raw data scores slightly higher on development for the large decoder. Word overlap favors the correct operation on 56 Dock requests. Trio scores 89.29\% there and 82.81\% on the other 64. On NearAction the rates are 93.93\% and 93.50\%.

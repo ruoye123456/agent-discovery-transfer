@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3faf8">
-<title>AgentDecision · 这支智能体团队能完成任务吗？</title>
-<meta name="description" content="从 10,881 个配对请求出发，探索智能体的技能是否覆盖任务，比较本地判决模型与 OpenCode Go，并按延迟和误判成本选型。">
+<title>AgentDecision · Can this team complete the task?</title>
+<meta name="description" content="Compare agent teams on 10,881 matched requests, explore how thresholds affect dispatch and choose a local judge." data-cn="从 10,881 个配对请求出发，探索智能体的技能是否覆盖任务，比较本地判决模型与 OpenCode Go，并按延迟和误判成本选型。">
 <style>
 :root{--ink:#102d37;--sub:#49616b;--muted:#587079;--green:#007a68;--mint:#e3f6f0;--line:#dbe7e5;--pale:#f4f8f8;--orange:#bc4c20;--nav:72px}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ header{position:sticky;top:0;background:#fffffff5;z-index:9;border-bottom:1px so
 .eyebrow{color:var(--green);font:600 13px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.09em;display:flex;gap:12px;align-items:center}
 .eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
 h1{font-size:clamp(40px,4vw,57px);letter-spacing:-.05em;line-height:1.23;margin:22px 0 21px;font-weight:800}
-h1 span{color:var(--green)}
+h1>span:last-child{color:var(--green)}
 .intro p{font-size:17px;max-width:27em;margin-bottom:26px;line-height:1.85}
 .art{position:relative;min-width:0}
 .scene{display:block;width:106%;margin:-4% -3% -.5%;overflow:visible}
@@ -117,7 +117,7 @@ details p{margin-top:10px}
 .step{padding:25px 26px}
 .step+.step{border-top:1px solid var(--line)}
 .step h3{font-size:18px}
-.step span{font:600 12px/1.6 monospace;letter-spacing:.08em;display:block;color:var(--green);margin-bottom:5px}
+.step>span{font:600 12px/1.6 monospace;letter-spacing:.08em;display:block;color:var(--green);margin-bottom:5px}
 .path{align-self:stretch;border:1px solid var(--line);border-radius:17px;overflow:hidden}
 .path h3:first-child{background:var(--ink);color:white;margin:0;padding:20px 26px}
 .path:last-child h3:first-child{background:#086e63}
@@ -221,6 +221,65 @@ footer .refs{margin:0}
  h1{font-size:31px}.stats strong{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.lang{display:flex;align-items:center;gap:5px;padding:6px;font-size:14px;color:var(--green);white-space:nowrap;font-weight:650}
+.lang{border-radius:7px;background:var(--pale);min-width:54px;justify-content:center}.lang:hover{background:var(--mint)}
+html:lang(en) body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.62}
+html:lang(en) .intro p{line-height:1.65}
+html:lang(en) h1{font-size:clamp(39px,4.1vw,58px);line-height:1.12;letter-spacing:-.055em}
+html:lang(en) .hero h1 span{white-space:nowrap}
+html:lang(en) .test{max-width:570px}
+html:lang(en) .test b{font-size:14px}
+html:lang(en) .key{font-size:12px;gap:5px 12px}
+html:lang(en) .nav nav{gap:clamp(12px,1.65vw,25px)}
+html:lang(en) .nav nav a{font-size:14px}
+html:lang(en) .sources th{overflow-wrap:anywhere}
+html:lang(en) .stats span{margin-top:4px}
+html:lang(en) .cost table th{white-space:normal;line-height:1.25}
+.lab{border-top:1px solid var(--line);padding-top:18px;margin-top:19px}
+.lab input{width:100%;margin:10px 0}
+.lab button{border:1px solid #b6d7d0;border-radius:7px;padding:6px 10px;font-size:14px;color:var(--green);font-weight:600;background:white}
+.lab button:hover{background:var(--mint)}
+.lab output{font:600 17px monospace;color:var(--green)}
+#ceiling{font-weight:bold;display:block;margin:10px 0 2px}
+#scores .winner{background:#e6f7f1;color:#006c5d}
+@media(max-width:1100px){
+ .nav .btn.light span{display:none}
+ html:lang(en) .test{display:grid;grid-template-columns:1fr auto;gap:8px}
+ html:lang(en) .test .switch{grid-area:2/1/3/3;width:100%}
+ html:lang(en) .test button{flex:1}
+}
+@media(min-width:881px) and (max-width:1000px){
+ .nav .btn .icon,.lang svg{display:none}
+ .nav .actions,.nav{gap:6px}.nav .btn{padding:0 8px}
+}
+@media(max-width:880px){
+ html:lang(en) h1{font-size:clamp(33px,8.6vw,49px)}
+ .intro p{margin-bottom:20px}
+}
+@media(max-width:600px){
+ .nav.wrap{width:94%;gap:4px}.nav .actions{gap:6px}
+ .lang{font-size:13px;padding:4px}.lang svg{display:none}
+ .nav .btn{padding:0 7px;font-size:12px}.nav .brand{font-size:17px;gap:4px}
+ .nav .brand svg{width:24px}.nav .menu svg{width:20px}
+ html:lang(en) .intro .btn{font-size:13px;padding:0 12px;gap:5px}
+ html:lang(en) .key{gap:7px 10px}
+ html:lang(en) .eyebrow{letter-spacing:.025em;font-size:11px}
+ html:lang(en) .cost table :is(th,td){font-size:12px;padding:10px 4px}
+ html:lang(en) .cost table th{font-size:11px}
+ .matrix{margin:14px 0}.readout .switch{margin-top:12px}
+}
+@media(max-width:395px){
+ .nav .actions{gap:4px}.nav .btn.light{padding:0 4px;border:0}.lang{min-width:auto;font-size:12px;padding:5px 3px}.nav .brand{font-size:16px}
+ html:lang(en) .intro .btn{font-size:12px;padding:0 9px}
+ html:lang(en) .intro .actions{gap:6px}
+ .toolbar .switch button{font-size:12px}
+}
+@media(max-width:345px){
+ .nav .btn{padding:0 4px;font-size:11px}.nav .brand{font-size:14px}.nav .actions{gap:2px}.nav .brand svg{width:20px}
+ html:lang(en) .intro .btn .icon{display:none}
+ html:lang(en) .test b{font-size:12px}
+ html:lang(en) .toolbar .switch button{font-size:11px}
+}
 </style>
 </head>
 <body id="top">
@@ -234,25 +293,26 @@ footer .refs{margin:0}
 <header>
 <div class="wrap nav">
 <a href="#top" class="brand"><svg width="33" height="33"><use href="#logo"/></svg>AgentDecision</a>
-<nav aria-label="站内导航" id="nav">
-<a href="#overview" class="on">研究概览</a><a href="#benchmark">基准构建</a><a href="#training">模型训练</a><a href="#results">实验结果</a><a href="#deploy">工程选型</a>
+<nav aria-label="Section navigation" data-label="站内导航" id="nav">
+<a href="#overview" class="on" data-zh="研究概览">Overview</a><a href="#benchmark" data-zh="基准构建">Benchmark</a><a href="#training" data-zh="模型训练">Training</a><a href="#results" data-zh="实验结果">Results</a><a href="#deploy" data-zh="工程选型">Deployment</a>
 </nav>
 <div class="actions">
-<a class="btn light" aria-label="GitHub 仓库" href="https://github.com/ruoye123456/agent-discovery-transfer"><svg class="gh"><use href="#github"/></svg><span>GitHub</span></a>
-<a class="btn" href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf"><svg class="icon"><use href="#paper"/></svg>论文 PDF</a>
-<button class="menu" aria-label="切换导航" aria-expanded="false" aria-controls="nav"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="btn light" aria-label="GitHub repository" data-label="GitHub 仓库" href="https://github.com/ruoye123456/agent-discovery-transfer"><svg class="gh"><use href="#github"/></svg><span>GitHub</span></a>
+<a class="btn" href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf"><svg class="icon"><use href="#paper"/></svg><span data-zh="论文 PDF">Paper PDF</span></a>
+<button id="language" class="lang" lang="zh-CN" aria-label="切换为中文">中文</button>
+<button class="menu" aria-label="Toggle navigation" data-label="切换导航" aria-expanded="false" aria-controls="nav"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></div></header>
 <main>
 <div id="overview" class="hero">
 <div class="wrap intro">
 <div>
-<div class="eyebrow">AGENT DISCOVERY &nbsp;/&nbsp; 智能体调度研究</div>
-<h1>这支智能体团队，<br><span>能完成整项任务吗？</span></h1>
-<p>调度员要找到一批危险品，并禁止它走沿海线。只会查货和查看路线的团队能接单吗？<br><b>AgentDecision</b> 逐队检查技能能否覆盖每一步，只回答能或不能。</p>
-<div class="actions"><a href="#results" class="btn">查看实验结果 <svg class="icon" style="transform:rotate(90deg)"><use href="#arr"/></svg></a><a href="#deploy" class="btn light">选择部署模型 <svg class="icon"><use href="#arr"/></svg></a></div>
+<div class="eyebrow" data-zh="AGENT DISCOVERY  /  智能体调度研究">AGENT DISCOVERY / RESEARCH REPORT</div>
+<h1><span data-zh="这支智能体团队，">Can this team</span><br><span data-zh="能完成整项任务吗？">finish the whole job?</span></h1>
+<p><span data-zh="调度员要找到一批危险品，并禁止它走沿海线。只会查货和查看路线的团队能接单吗？">A dispatcher needs to find a hazardous shipment and bar it from the coastal line. Is a team that can find the load and display its route qualified?</span><br><b>AgentDecision</b><span data-zh=" 逐队检查技能能否覆盖每一步，只回答能或不能。"> checks one team at a time. Its answer is yes or no.</span></p>
+<div class="actions"><a href="#results" class="btn"><span data-zh="查看实验结果 ">Explore results</span><svg class="icon" style="transform:rotate(90deg)"><use href="#arr"/></svg></a><a href="#deploy" class="btn light"><span data-zh="选择部署模型 ">Choose a model</span><svg class="icon"><use href="#arr"/></svg></a></div>
 </div>
 <figure class="art">
-<svg class="scene" viewBox="0 0 640 364" role="img" aria-label="沿海铁路示意图，货运列车正驶过跨海桥梁。切换团队技能查看合成任务的参考答案。">
+<svg class="scene" viewBox="0 0 640 364" role="img" aria-label="A freight train crosses a coastal bridge. Switch the team’s skill to see the synthetic reference label." data-label="沿海铁路示意图，货运列车正驶过跨海桥梁。切换团队技能查看合成任务的参考答案。">
 <defs>
  <linearGradient id="water" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d2f2ed"/><stop offset="1" stop-color="#87d7d5"/></linearGradient>
  <linearGradient id="land" x2="1" y2=".5"><stop stop-color="#c9eadd"/><stop offset="1" stop-color="#86cfb4"/></linearGradient>
@@ -347,184 +407,193 @@ footer .refs{margin:0}
 </g>
 </svg>
 <figcaption class="test">
-<div><b>共同技能 · 查找货物</b><small><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/data/contrasts.json#L4783-L4789">CrossAction 合成示例</a></small></div>
-<div class="switch" aria-label="选择团队的第二项技能">
-<button aria-pressed="true">查看路线</button><button aria-pressed="false">设置禁行</button>
+<div><b data-zh="共同技能 · 查找货物">Both teams can find the load</b><small><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/data/contrasts.json#L4783-L4789" data-zh="CrossAction 合成示例">Synthetic CrossAction case</a></small></div>
+<div class="switch" aria-label="Choose the team’s second skill" data-label="选择团队的第二项技能">
+<button aria-pressed="true" data-zh="查看路线">Show route</button><button aria-pressed="false" data-zh="设置禁行">Restrict line</button>
 </div>
-<output aria-live="polite">参考答案 · 不能</output>
+<output aria-live="polite">Label · No</output>
 </figcaption></figure></div></div>
 <div class="numbers"><div class="wrap stats">
-<div><strong>10,881</strong><span>配对请求 · 7 个数据来源</span></div>
-<div><strong>21,762</strong><span>单团队判决 · 正负各半</span></div>
-<div><strong>18 <em>种</em></strong><span>全量评测的模型配置</span></div>
-<div><strong>3.58 <em>ms</em></strong><span>精选版 · Dock 本地中位耗时</span></div>
+<div><strong>10,881</strong><span data-zh="配对请求 · 7 个数据来源">Requests across 7 tracks</span></div>
+<div><strong>21,762</strong><span data-zh="单团队判决 · 正负各半">Decisions · balanced labels</span></div>
+<div><strong>18 <em data-zh="种"></em></strong><span data-zh="全量评测的模型配置">Configurations on all tracks</span></div>
+<div><strong>3.58 <em>ms</em></strong><span data-zh="精选版 · Dock 本地中位耗时">Curated encoder · Dock median</span></div>
 </div></div>
 
 <section id="benchmark">
 <div class="wrap">
 <div class="eyebrow">01 / BENCHMARK</div>
-<h2>只换一项技能，团队还合格吗？</h2>
-<p class="lead">先从六个公开来源提取有明确判据的请求，再加入我们构造的 CrossAction。每个请求配两份等长的技能清单，一份符合来源标准，另一份恰好替换一个条目。打乱后，判决模型每次只看到任务和一份清单。<b>只看任务或条目数，都只能答对一半。</b></p>
+<h2 data-zh="只换一项技能，团队还合格吗？">What if we swap a single skill?</h2>
+<p class="lead"><span data-zh="先从六个公开来源提取有明确判据的请求，再加入我们构造的 CrossAction。每个请求配两份等长的技能清单，一份符合来源标准，另一份恰好替换一个条目。打乱后，判决模型每次只看到任务和一份清单。">We turn six public sources and our synthetic CrossAction set into matched pairs. Each request comes with two lists of equal size. Replacing one entry changes the reference label. After shuffling, the judge sees only the request and one list at a time. </span><b data-zh="只看任务或条目数，都只能答对一半。">A rule based only on the task or list size gets exactly half right.</b></p>
 <div class="panel">
-<table class="sources" aria-label="七个来源的请求数和配对规则">
-<thead><tr><th>数据来源</th><th class="num">请求数</th><th>如何配对</th></tr></thead>
+<table class="sources" aria-label="Request counts and pairing rules for each source" data-label="七个来源的请求数和配对规则">
+<thead><tr><th data-zh="数据来源">Source</th><th class="num" data-zh="请求数">Requests</th><th data-zh="如何配对">How we build a pair</th></tr></thead>
 <tbody>
-<tr><th>AgentSelect</th><td><div class="share"><i style="--value:100%"></i>3,546</div></td><td>取 Part II 测试请求，把参考方案与替换一项能力后的方案配对。完整团队与训练集分开。</td></tr>
-<tr><th>SGD</th><td><div class="share"><i style="--value:85.73%"></i>3,040</div></td><td>从首轮对话提取明确意图，与同一服务的另一种意图配对。</td></tr>
-<tr><th>AgentSearchBench</th><td><div class="share"><i style="--value:68%"></i>2,411</div></td><td>在单体智能体的验证集里，按哈希选一条执行评价为正和一条为负的描述。</td></tr>
-<tr><th>BFCL</th><td><div class="share"><i style="--value:34.83%"></i>1,235</div></td><td>从多函数或并行调用题中取参考函数，用题目提供的干扰函数替换其中一个。</td></tr>
-<tr><th>ToolRet</th><td><div class="share"><i style="--value:9.73%"></i>345</div></td><td>从七个测试集合取相关工具，在同一集合内替换一个。</td></tr>
-<tr><th>CrossAction</th><td><div class="share"><i style="--value:6.71%"></i>238</div></td><td>固定两个团队，交换任务要求，使正确答案反转。测试覆盖 12 个留出的合成行业。</td></tr>
-<tr><th>LiveMCPBench</th><td><div class="share"><i style="--value:1.86%"></i>66</div></td><td>只保留工具名可唯一解析的请求，优先用同一 MCP 服务器的另一工具替换。</td></tr>
+<tr><th>AgentSelect</th><td><div class="share"><i style="--value:100%"></i>3,546</div></td><td data-zh="取 Part II 测试请求，把参考方案与替换一项能力后的方案配对。完整团队与训练集分开。">On Part II test requests, replace one capability in the reference team. Complete teams are disjoint from training.</td></tr>
+<tr><th>SGD</th><td><div class="share"><i style="--value:85.73%"></i>3,040</div></td><td data-zh="从首轮对话提取明确意图，与同一服务的另一种意图配对。">Match the explicit intent in the opening turn against another intent from the same service.</td></tr>
+<tr><th>AgentSearchBench</th><td><div class="share"><i style="--value:68%"></i>2,411</div></td><td data-zh="在单体智能体的验证集里，按哈希选一条执行评价为正和一条为负的描述。">Use a stable hash to sample two agent descriptions from the single-agent validation set, one with a positive execution judgment and one negative.</td></tr>
+<tr><th>BFCL</th><td><div class="share"><i style="--value:34.83%"></i>1,235</div></td><td data-zh="从多函数或并行调用题中取参考函数，用题目提供的干扰函数替换其中一个。">In multiple and parallel-multiple calls, replace a required function with a distractor offered in the question.</td></tr>
+<tr><th>ToolRet</th><td><div class="share"><i style="--value:9.73%"></i>345</div></td><td data-zh="从七个测试集合取相关工具，在同一集合内替换一个。">Replace a relevant tool with another from the same collection across seven test collections.</td></tr>
+<tr><th>CrossAction</th><td><div class="share"><i style="--value:6.71%"></i>238</div></td><td data-zh="固定两个团队，交换任务要求，使正确答案反转。测试覆盖 12 个留出的合成行业。">Hold two teams fixed and swap the required action to reverse the labels. The test covers 12 held-out synthetic sectors.</td></tr>
+<tr><th>LiveMCPBench</th><td><div class="share"><i style="--value:1.86%"></i>66</div></td><td data-zh="只保留工具名可唯一解析的请求，优先用同一 MCP 服务器的另一工具替换。">Resolve each tool name uniquely. Prefer a replacement from the same MCP server.</td></tr>
 </tbody></table>
 </div>
-<p class="help">条形长度相对于最大来源。每个请求对应两次判决。只有 AgentSearchBench 使用实际执行评价；其他来源衡量参考能力、工具、意图或指定动作。缺少参考项的团队仍可能找到替代方案。</p>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/data/build.py">构建规则</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/index.csv">配对清单</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/test_benchmark.py">完整性检查</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/README.md#evaluate-another-model">评测自己的模型</a></div>
+<p class="help" data-zh="条形长度相对于最大来源。每个请求对应两次判决。只有 AgentSearchBench 使用实际执行评价；其他来源衡量参考能力、工具、意图或指定动作。缺少参考项的团队仍可能找到替代方案。">Bars are relative to the largest track. Each request yields two decisions. Only AgentSearchBench uses observed executions. Elsewhere, the label reflects reference capabilities, tools, intents or actions. A different plan might still succeed.</p>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/data/build.py" data-zh="构建规则">Construction</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/index.csv" data-zh="配对清单">Pair manifest</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/test_benchmark.py" data-zh="完整性检查">Integrity checks</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/README.md#evaluate-another-model" data-zh="评测自己的模型">Evaluate your model</a></div>
 <div class="evidence">
-<article><div class="kicker">10,881 / 10,881</div><h3>配对能复原吗？</h3><p>逐条核对哈希，全部与清单一致。规范化后没有重复请求，所有配对都只换一项。6,880 对只有一个条目，另有 4,001 对含 2 到 8 项。一条描述也可能代表整个智能体。</p></article>
-<article><div class="kicker">68 → 97 <small>/ 119</small></div><h3>能区分模型的能力吗？</h3><p>CrossAction 每组有两项请求、两支团队。由 ModernBERT v2 换到 v3，四次全对的组数从 68 增至 97。逐条准确率提升 10.29 个百分点，按行业配对重采样的 95% 区间为 +6.30 至 +14.92。</p></article>
-<article><div class="kicker">1,048 <small>对</small></div><h3>单看排序会漏掉什么？</h3><p>4,001 个多条目请求中，原版 v3 有 3,716 次把合格团队排在前面，却只有 2,668 次既放行合格团队、又拒绝另一队。差出的 1,048 次，两个团队得到了相同的判决。</p></article>
+<article><div class="kicker">10,881 / 10,881</div><h3 data-zh="配对能复原吗？">Can we reconstruct every pair?</h3><p data-zh="逐条核对哈希，全部与清单一致。规范化后没有重复请求，所有配对都只换一项。6,880 对只有一个条目，另有 4,001 对含 2 到 8 项。一条描述也可能代表整个智能体。">All hashes match the manifest. Normalized requests are unique. Each pair differs by one substitution. Of these pairs, 6,880 have a single entry per list and 4,001 have two to eight. One entry may describe an entire agent.</p></article>
+<article><div class="kicker">68 → 97 <small>/ 119</small></div><h3 data-zh="能区分模型的能力吗？">Can the test tell models apart?</h3><p data-zh="CrossAction 每组有两项请求、两支团队。由 ModernBERT v2 换到 v3，四次全对的组数从 68 增至 97。逐条准确率提升 10.29 个百分点，按行业配对重采样的 95% 区间为 +6.30 至 +14.92。">Each CrossAction block crosses two requests with two teams. ModernBERT v2 passed all four decisions in 68 blocks and v3 in 97. Per-decision accuracy rose 10.29 percentage points (paired 95% interval across sectors, +6.30 to +14.92).</p></article>
+<article><div class="kicker">1,048 <small data-zh="对">pairs</small></div><h3 data-zh="单看排序会漏掉什么？">What does ranking miss?</h3><p data-zh="4,001 个多条目请求中，原版 v3 有 3,716 次把合格团队排在前面，却只有 2,668 次既放行合格团队、又拒绝另一队。差出的 1,048 次，两个团队得到了相同的判决。">On the 4,001 multi-entry requests, the original v3 ranked the positive team higher 3,716 times. It got both decisions right only 2,668 times. On the other 1,048 correctly ranked pairs it gave both teams the same answer.</p></article>
 </div>
-<details><summary>这三项检查各能说明什么？</summary>
-<p>在 BFCL、ToolRet、LiveMCPBench 和 SGD 中，从可选项里挑与原条目用词最相似的替代项，按词集 Jaccard 相似度计算，平局按哈希打破。与原始完整性测试列出的训练和开发数据相比，规范化任务、完整技能清单的精确重合均为零。单项技能、近义改写和预训练文本仍可能重复。CrossAction 以行业分组，训练、开发、测试分别为 50、10、12 个行业。生成样本经过结构检查与抽查，未逐条人工裁定。</p>
-<p>交叉配对能排除只读一侧的规则，但词语重合仍能提供线索。只按请求与差异技能的词集 Jaccard 相似度排序，平局计半分，在 CrossAction 上可得 83.82%，Dock 上为 65.00%。模型间的差距只反映这些任务上的区分度。</p>
-<p>多条目组中 3,466 对来自 AgentSelect。两组来源构成不同，无法把成绩差归因于清单长度。以原始 v3 的固定阈值 −0.2 计算，两边都判对必然满足“正例分数严格高于负例”。反向推论不成立。</p>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/by_skill_count.csv">分组计数</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/README.md#reproduce-the-ranking-gap-in-appendix-a">复算方法</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/metrics.csv">原始分数汇总</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/intervals.csv">分组区间</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/lexical.csv">词语重合基线</a></div>
+<p class="callout" data-zh="换个阈值就能解决吗？原版 v3 在这 4,001 个请求中原本判对 2,668 对。即使用测试答案选择一个统一阈值，最多也只能判对 2,684 对，净增 16 对。不同请求能同时判对两队的阈值范围并不总是重合。">Can a different cutoff fix this? On these 4,001 requests, even choosing one threshold with access to every test label raises v3’s fully correct count from 2,668 to at most 2,684. That is a net gain of just 16. The thresholds that work for one request can be wrong for another.</p>
+<details><summary data-zh="这三项检查各能说明什么？">What do these checks establish?</summary>
+<p data-zh="在 BFCL、ToolRet、LiveMCPBench 和 SGD 中，从可选项里挑与原条目用词最相似的替代项，按词集 Jaccard 相似度计算，平局按哈希打破。与原始完整性测试列出的训练和开发数据相比，规范化任务、完整技能清单的精确重合均为零。单项技能、近义改写和预训练文本仍可能重复。CrossAction 以行业分组，训练、开发、测试分别为 50、10、12 个行业。生成样本经过结构检查与抽查，未逐条人工裁定。">In BFCL, ToolRet, LiveMCPBench and SGD, we maximize word-set Jaccard similarity to the removed entry and break ties by hash. We found no exact matches of normalized requests or complete lists against the training and development data in the original integrity check. Skills, paraphrases and pretraining text can recur. CrossAction uses 50 training, 10 development and 12 test sectors. We checked the structure of generated blocks and inspected a sample by hand.</p>
+<p data-zh="交叉配对能排除只读一侧的规则，但词语重合仍能提供线索。只按请求与差异技能的词集 Jaccard 相似度排序，平局计半分，在 CrossAction 上可得 83.82%，Dock 上为 65.00%。模型间的差距只反映这些任务上的区分度。">Crossing requests and teams rules out one-sided preferences. Word overlap still helps. Ranking by Jaccard similarity between the request and each contrasting skill scores 83.82% on CrossAction and 65.00% on Dock, with half credit for ties.</p>
+<p data-zh="多条目组中 3,466 对来自 AgentSelect。两组来源构成不同，无法把成绩差归因于清单长度。以原始 v3 的固定阈值 −0.2 计算，两边都判对必然满足“正例分数严格高于负例”。反向推论不成立。">AgentSelect contributes 3,466 of the multi-entry pairs. The source mix varies with list size, so we cannot attribute score differences to length alone. At the original v3 threshold of −0.2, two correct decisions require the positive score to exceed the negative score. The reverse need not hold.</p>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/by_skill_count.csv" data-zh="分组计数">Counts by group</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/README.md#reproduce-the-ranking-gap-in-appendix-a" data-zh="复算方法">Reproduce the gap</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/metrics.csv" data-zh="原始分数汇总">Original metrics</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/intervals.csv" data-zh="分组区间">Paired intervals</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/lexical.csv" data-zh="词语重合基线">Word overlap</a></div>
 </details>
 </div></section>
 <section class="tinted" id="diagnosis">
 <div class="wrap">
 <div class="eyebrow">02 / DIAGNOSTICS</div>
-<h2>多一项可选技能，为什么反而派不出团队？</h2>
-<p class="lead">如果团队可以忽略一项技能，原来能执行的计划仍然可行。我们给两队加上同一项可选技能，保持 Trio 的放行阈值不变。下图每个点代表一个 CrossAction 请求，按结果分组。</p>
+<h2 data-zh="多一项可选技能，为什么反而派不出团队？">Why would one extra skill leave a job unassigned?</h2>
+<p class="lead" data-zh="如果团队可以忽略一项技能，原来能执行的计划仍然可行。我们给两队加上同一项可选技能，保持 Trio 的放行阈值不变。下图每个点代表一个 CrossAction 请求，按结果分组。">If a team can ignore a skill, its original plan still works. We add the same optional skill to both teams and keep Trio’s threshold fixed. Each dot is one CrossAction request, grouped by outcome.</p>
 <div class="split wide">
 <figure class="panel dots"><div>
-<div class="row"><b>Trio · CrossAction</b><span class="small">238 个请求</span></div>
+<div class="row"><b>Trio · CrossAction</b><span class="small" data-zh="238 个请求">238 requests</span></div>
 <div class="matrix" aria-hidden="true"></div>
-<figcaption class="key"><span><i></i>两队都判对 <b id="both"></b></span><span><i class="reject"></i>都拒绝 <b id="reject"></b></span><span><i class="accept"></i>都放行 <b id="accept"></b></span></figcaption>
+<figcaption class="key"><span><i></i><span data-zh="两队都判对 ">Both correct </span><b id="both"></b></span><span><i class="reject"></i><span data-zh="都拒绝 ">Both rejected </span><b id="reject"></b></span><span><i class="accept"></i><span data-zh="都放行 ">Both approved </span><b id="accept"></b></span></figcaption>
 </div></figure>
 <div class="readout">
 <div class="big" aria-live="polite" id="change">31 / 238</div>
-<h3>两队都被拒绝的请求</h3>
+<h3 data-zh="两队都被拒绝的请求">Requests where both teams were rejected</h3>
 <p id="shift"></p>
-<p>两种情况下，Trio 的排序都对了 238 次。加入技能后，合格团队的平均原始分数下降 2.17，另一队上升 0.25。统一调低阈值也会增加误放行。</p>
-<div id="toggle" class="switch" aria-label="比较可选技能插入前后"><button aria-pressed="false">原始两项技能</button><button aria-pressed="true">加入可选技能</button></div>
+<p data-zh="两种情况下，Trio 的排序都对了 238 次。加入技能后，合格团队的平均原始分数下降 2.17，另一队上升 0.25。统一调低阈值也会增加误放行。">Trio ranks all 238 pairs correctly in both settings. After insertion, the mean positive score falls by 2.17 while the mean negative score rises by 0.25. Lowering the threshold can also admit more incomplete teams.</p>
+<div id="toggle" class="switch" aria-label="Compare before and after adding a skill" data-label="比较可选技能插入前后"><button aria-pressed="false" data-zh="原始两项技能">Two skills</button><button aria-pressed="true" data-zh="加入可选技能">Add a skill</button></div>
+<div class="lab">
+<div class="row"><label for="cut" data-zh="试调统一阈值">Try a shared threshold</label><output id="cutValue" for="cut"></output></div>
+<input id="cut" type="range" min="0" step="1">
+<div class="actions"><button id="zero" data-zh="恢复原阈值">Reset to zero</button><button id="oracle" data-zh="查看测试集上界">Show test ceiling</button></div>
+<b id="ceiling"></b>
+<div class="small" data-zh="按原始分数从低到高逐档切换，显示值取三位小数。上界使用测试标签，仅用于诊断，不能用来选部署阈值。">Steps follow observed scores, displayed to three decimals. The ceiling uses test labels for diagnosis only. Choose operating thresholds on separate data.</div>
 </div>
 </div>
-<p class="callout"><b>什么时候连排序也不可靠？</b> 在 AgentSearchBench 的同一批 2,169 个请求中，直接选描述较短者能排对 63.99%。限定同平台且描述长度比不超过 1.2 后，这个比例降至 50.76%，v3 也只有 49.75%。另有一题超过输入上限，Trio 在其余 2,168 个请求上排对 49.12%。涉及真实执行时，应当另做权限检查和试运行。</p>
-<details><summary>三个动作集的插入、删除和子集检查</summary>
-<p>Dock、NearAction 和 CrossAction 合计 598 个请求。插入后没有输入被编码器截断。Trio 撤回 59 次正确放行，只新增 3 次，三组判决准确率分别下降 5.42、4.58 和 4.62 个百分点，各组排序仍至少为 97.5%（平局计半）。</p>
-<p>如果三项技能中任意两项已足够，能否直接放行？在 Dock 上，Trio 对完整团队和两种删减结果全部判对的请求从 51/120 增至 86/120。但在缺一项必要技能的对照组中，误放行从 14 增至 21。NearAction 插入实验新增 24 次正确放行，也新增 22 次误放行。子集检查默认关闭，最多需要四次推理。</p>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/deletion.csv">移除必要技能</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/closure.csv">误放行对照</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/skill_changes.csv">逐类变化</a></div>
+</div>
+<p class="callout" data-zh="检查子集能超过这个上界吗？加入可选技能后，Trio 额外检查三种两项技能子集，保持原阈值。CrossAction 上两队都判对的请求有 219 个，比只看三项技能的最优统一阈值多 5 个。Dock 多 7 个，NearAction 少 2 个。每次去掉一个行业再算，三组差值范围分别为 +1 到 +6、+4 到 +9、−7 到 +2。这里比较的是请求数，子集检查最多需要四次推理。">Can extra calls beat this ceiling? After insertion, Trio checks the three two-skill subsets at its original cutoff. It gets both decisions right on 219 CrossAction requests, five more than the best common threshold on the full teams alone. The gap is +7 on Dock and −2 on NearAction. Dropping one sector at a time gives ranges of +1 to +6, +4 to +9 and −7 to +2 requests, respectively. Subset checks require up to four calls.</p>
+<p style="margin-top:20px"><b data-zh="什么时候连排序也不可靠？">When does ranking itself fail?</b><span data-zh=" 在 AgentSearchBench 的同一批 2,169 个请求中，直接选描述较短者能排对 63.99%。限定同平台且描述长度比不超过 1.2 后，这个比例降至 50.76%，v3 也只有 49.75%。另有一题超过输入上限，Trio 在其余 2,168 个请求上排对 49.12%。涉及真实执行时，应当另做权限检查和试运行。"> On the same 2,169 AgentSearchBench requests, the shorter description wins 63.99% of pairs. Matching platform and keeping the length ratio at or below 1.2 brings this down to 50.76%. The v3 encoder ranks 49.75% correctly. One request exceeds Trio’s input limit. On the remaining 2,168, Trio scores 49.12%. Check permissions and run a trial before relying on real execution.</span></p>
+<details><summary data-zh="三个动作集的插入、删除和子集检查">Inserting, removing and checking subsets of skills</summary>
+<p data-zh="Dock、NearAction 和 CrossAction 合计 598 个请求。插入后没有输入被编码器截断。Trio 撤回 59 次正确放行，只新增 3 次，三组判决准确率分别下降 5.42、4.58 和 4.62 个百分点，各组排序仍至少为 97.5%（平局计半）。">On 598 requests across Dock, NearAction and CrossAction, the encoder truncated no inputs after insertion. Trio withdrew 59 correct approvals and gained three. Accuracy fell by 5.42, 4.58 and 4.62 points respectively. Ranking stayed at or above 97.5% on each test, with half credit for ties.</p>
+<p data-zh="如果三项技能中任意两项已足够，能否直接放行？在 Dock 上，Trio 对完整团队和两种删减结果全部判对的请求从 51/120 增至 86/120。但在缺一项必要技能的对照组中，误放行从 14 增至 21。NearAction 插入实验新增 24 次正确放行，也新增 22 次误放行。子集检查默认关闭，最多需要四次推理。">What if we approve any three-skill team with a sufficient two-skill subset? On Dock, Trio got the full team and both deletions right on 86/120 requests, up from 51/120. False approvals rose from 14 to 21 on incomplete controls. On NearAction, the rule added 24 true and 22 false approvals after insertion. It takes up to four calls and is off by default.</p>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/deletion.csv" data-zh="移除必要技能">Deletion</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/closure.csv" data-zh="误放行对照">Incomplete controls</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/skill_changes.csv" data-zh="逐类变化">Changes by label</a></div>
 </details>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/insertion.csv">插入实验</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/ranking.png">原始分数散点图</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/rematch.csv">同平台重配</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/transfer_match.csv">Trio 重配</a></div>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/results/threshold.csv" data-zh="统一阈值上界">Threshold ceilings</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/insertion.csv" data-zh="插入实验">Insertion</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/ranking.png" data-zh="原始分数散点图">Score plots</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/rematch.csv" data-zh="同平台重配">Rematching</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/transfer_match.csv" data-zh="Trio 重配">Trio rematching</a></div>
 </div></section>
 <section id="training"><div class="wrap">
 <div class="eyebrow">03 / TRAINING</div>
-<h2>为什么要训练多个模型？</h2>
-<p class="lead">在线调度要快，区分相似操作要减少误放行，部署到单张卡又希望只跑一次模型。我们用两条训练路线分别检验，<b>多个模型的判断能否互补，以及一个小模型能保留多少能力。</b></p>
+<h2 data-zh="为什么要训练多个模型？">Why train several models?</h2>
+<p class="lead"><span data-zh="在线调度要快，区分相似操作要减少误放行，部署到单张卡又希望只跑一次模型。我们用两条训练路线分别检验，">Online services need fast answers. Near-identical actions invite false approvals. A single GPU favors one forward pass. We ask two questions. </span><b data-zh="多个模型的判断能否互补，以及一个小模型能保留多少能力。">Can different judges catch one another’s mistakes? How much can a single small model retain?</b></p>
 <div class="split story">
 <div class="path">
-<h3>路线 A　从快速筛查到联合判决</h3>
-<div class="step"><span>01　ModernBERT v3</span><h3>让模型同时读懂任务与技能</h3><p>在 v2 上用秩 8 的 LoRA 训练。把交叉动作、重组操作、AgentSelect 和 SGD 放在一起，除逐条分类外，还约束预测概率和两支团队的相对分数。v3 在七项合并评测的 18 种配置中准确率最高，达到 76.35%。</p></div>
-<div class="step"><span>02　ModernBERT · 精选版</span><h3>补上“查询”和“执行”之间的差别</h3><p>Jev 1.16 给 500 组训练对比标注操作范围、状态变化等类型，用于抽样，保留原答案。在 NearAction 上，标签抽样与均匀抽样同为 87.29%。我们转向补充难例，从 GLM 生成内容中保留 823 组原例和 423 组改写，继续微调 v3。Dock 准确率从 71.25% 升至 77.50%，CrossAction 则从 94.75% 降至 93.28%。</p></div>
-<div class="step"><span>03　Duo / Trio</span><h3>把不同模型的原始分数放在一起</h3><p>Duo 使用精选版与微调后的 Qwen3-Reranker-0.6B。Trio 同时读取这两个分数和微调后的 Qwen3-4B-Instruct-2507 分数。两者各拟合一个逻辑回归。Dock 上，精选版、Duo、Trio 依次误放行 38、25、18 次，都误拒 16 次。</p></div>
+<h3 data-zh="路线 A　从快速筛查到联合判决">A　From fast screening to an ensemble</h3>
+<div class="step"><span>01　ModernBERT v3</span><h3 data-zh="让模型同时读懂任务与技能">Read the request and the skills together</h3><p data-zh="在 v2 上用秩 8 的 LoRA 训练。把交叉动作、重组操作、AgentSelect 和 SGD 放在一起，除逐条分类外，还约束预测概率和两支团队的相对分数。v3 在七项合并评测的 18 种配置中准确率最高，达到 76.35%。">We adapt v2 with rank-8 LoRA on crossed actions, recomposed operations, AgentSelect and SGD. We train on individual labels, probability errors and the relative scores of the two teams. At 76.35%, v3 leads the 18 configurations in pooled accuracy.</p></div>
+<div class="step"><span data-zh="02　ModernBERT · 精选版">02　ModernBERT · Curated</span><h3 data-zh="补上“查询”和“执行”之间的差别">Separate checking from acting</h3><p data-zh="Jev 1.16 给 500 组训练对比标注操作范围、状态变化等类型，用于抽样，保留原答案。在 NearAction 上，标签抽样与均匀抽样同为 87.29%。我们转向补充难例，从 GLM 生成内容中保留 823 组原例和 423 组改写，继续微调 v3。Dock 准确率从 71.25% 升至 77.50%，CrossAction 则从 94.75% 降至 93.28%。">Jev 1.16 tagged 500 training contrasts by scope, state change and related features for sampling. We kept the original labels. Tag-based and uniform sampling both reached 87.29% on NearAction. We then continued v3 on harder contrasts, retaining 823 GLM originals and 423 rewrites. Dock accuracy rose from 71.25% to 77.50%, while CrossAction fell from 94.75% to 93.28%.</p></div>
+<div class="step"><span>03　Duo / Trio</span><h3 data-zh="把不同模型的原始分数放在一起">Combine the raw scores</h3><p data-zh="Duo 使用精选版与微调后的 Qwen3-Reranker-0.6B。Trio 同时读取这两个分数和微调后的 Qwen3-4B-Instruct-2507 分数。两者各拟合一个逻辑回归。Dock 上，精选版、Duo、Trio 依次误放行 38、25、18 次，都误拒 16 次。">Duo uses the curated encoder and a tuned Qwen3-Reranker-0.6B. Trio takes those two raw scores and the score from a tuned Qwen3-4B-Instruct-2507. Each ensemble fits its own logistic regression. The encoder, Duo and Trio made 38, 25 and 18 false approvals on Dock, respectively. All three rejected 16 qualified teams.</p></div>
 </div>
 <div class="path">
-<h3>路线 B　一次推理的 0.8B 单体模型</h3>
-<div class="step"><span>01　Kev 0.8B</span><h3>只学动作，换个任务就吃力</h3><p>冻结 Kev 的二元读出头，只训练最后九层的秩 8 适配器，共 565,248 个参数。用 5,490 个动作请求训练后，五项动作平均准确率有 88.16%，七项合并却只有 59.82%。</p></div>
-<div class="step"><span>02　混合训练与双向注意力</span><h3>用相同训练数据检验注意力的作用</h3><p>从同一检查点分别训练两个版本，各混合 2,400 个动作、2,200 个 AgentSelect 和 1,000 个 SGD 请求。因果版已提高到 70.99%。仅将全注意力层改为双向、各自选阈值后，准确率再高 1.20 个百分点，F1 低 0.32 个百分点。</p></div>
-<div class="step"><span>03　Expanded / Scaled</span><h3>增加数据，给更难判的一侧更大权重</h3><p>双向版继续训练，损失同时考虑两侧平均误差与较大误差。Expanded 和 Scaled 两轮分别使用 12,000 和 30,000 个请求，包含重复回放。下表比较准确率（%）。</p>
-<table class="train"><thead><tr><th>检查点</th><th>七项合并</th><th>五项动作均值</th></tr></thead>
-<tbody><tr><td>双向版</td><td>72.19</td><td>89.51</td></tr><tr><td>Expanded</td><td>74.02</td><td>89.91</td></tr><tr><td>Scaled</td><td>74.52</td><td>89.05</td></tr></tbody></table></div>
+<h3 data-zh="路线 B　一次推理的 0.8B 单体模型">B　A single pass with 0.8B parameters</h3>
+<div class="step"><span>01　Kev 0.8B</span><h3 data-zh="只学动作，换个任务就吃力">Action training alone transfers poorly</h3><p data-zh="冻结 Kev 的二元读出头，只训练最后九层的秩 8 适配器，共 565,248 个参数。用 5,490 个动作请求训练后，五项动作平均准确率有 88.16%，七项合并却只有 59.82%。">We freeze Kev’s binary head and tune 565,248 parameters in rank-8 adapters on its last nine layers. After training on 5,490 action requests, mean action accuracy reaches 88.16%. Accuracy on the full benchmark is only 59.82%.</p></div>
+<div class="step"><span data-zh="02　混合训练与双向注意力">02　Mixed replay and bidirectional attention</span><h3 data-zh="用相同训练数据检验注意力的作用">Hold the training mix fixed</h3><p data-zh="从同一检查点分别训练两个版本，各混合 2,400 个动作、2,200 个 AgentSelect 和 1,000 个 SGD 请求。因果版已提高到 70.99%。仅将全注意力层改为双向、各自选阈值后，准确率再高 1.20 个百分点，F1 低 0.32 个百分点。">Two runs start from the same checkpoint. Each uses 2,400 action, 2,200 AgentSelect and 1,000 SGD requests. Causal replay reaches 70.99%. Switching only the full-attention layers to bidirectional attention and selecting thresholds separately gains 1.20 points in accuracy but loses 0.32 in F1.</p></div>
+<div class="step"><span>03　Expanded / Scaled</span><h3 data-zh="增加数据，给更难判的一侧更大权重">Add data and weight the harder decision</h3><p data-zh="双向版继续训练，损失同时考虑两侧平均误差与较大误差。Expanded 和 Scaled 两轮分别使用 12,000 和 30,000 个请求，包含重复回放。下表比较准确率（%）。">We continue the bidirectional model with a loss that considers both the average and the larger error. Expanded uses 12,000 requests and Scaled uses 30,000, including replay. The table shows accuracy (%).</p>
+<table class="train"><thead><tr><th data-zh="检查点">Checkpoint</th><th data-zh="七项合并">Pooled</th><th data-zh="五项动作均值">Action mean</th></tr></thead>
+<tbody><tr><td data-zh="双向版">Bidirectional replay</td><td>72.19</td><td>89.51</td></tr><tr><td>Expanded</td><td>74.02</td><td>89.91</td></tr><tr><td>Scaled</td><td>74.52</td><td>89.05</td></tr></tbody></table></div>
 </div></div>
-<details><summary>检查点如何选择？哪些提升能归因于训练方法？</summary>
-<p>在 400 个开发请求上按 10 个行业做五折验证，精选版、Duo、Trio 把同一请求的两队都判对的比例依次为 79.25%、85.25%、87.25%。只有最后的读出层做交叉验证，底层模型已经用开发集挑过检查点。精选版训练使用种子 291。原始样本上的配对惩罚未稳定优于二元交叉熵，精选版采用后者。</p>
-<p>0.8B 的三轮继续训练固定种子 702。按动作、AgentSelect、SGD 三组开发数据等权，组内平均准确率、正类 F1 和两队均判对率，选出 Scaled。Expanded 同时更换损失并扩充数据，不能单独归功于损失函数。其五项动作准确率比双向版高 0.40 个百分点，配对 95% 区间为 −0.56 至 +1.54，仍包含零。</p>
+<details><summary data-zh="检查点如何选择？哪些提升能归因于训练方法？">How did we select checkpoints? What can the comparisons establish?</summary>
+<p data-zh="在 400 个开发请求上按 10 个行业做五折验证，精选版、Duo、Trio 把同一请求的两队都判对的比例依次为 79.25%、85.25%、87.25%。只有最后的读出层做交叉验证，底层模型已经用开发集挑过检查点。精选版训练使用种子 291。原始样本上的配对惩罚未稳定优于二元交叉熵，精选版采用后者。">We grouped 400 development requests by ten sectors for five-fold validation. The curated encoder, Duo and Trio got both decisions right on 79.25%, 85.25% and 87.25% of requests. Only the readout was cross-validated. Development labels had already informed checkpoint selection. Curated training used seed 291. The paired penalty gave no consistent gain over binary cross-entropy on raw examples. The curated model uses binary cross-entropy.</p>
+<p data-zh="0.8B 的三轮继续训练固定种子 702。按动作、AgentSelect、SGD 三组开发数据等权，组内平均准确率、正类 F1 和两队均判对率，选出 Scaled。Expanded 同时更换损失并扩充数据，不能单独归功于损失函数。其五项动作准确率比双向版高 0.40 个百分点，配对 95% 区间为 −0.56 至 +1.54，仍包含零。">All three 0.8B continuations used seed 702. We averaged accuracy, positive F1 and the both-correct rate within each development set, then weighted actions, AgentSelect and SGD equally. This selected Scaled. Expanded changes both loss and data. Its 0.40-point gain in mean action accuracy over bidirectional replay has a paired 95% interval of −0.56 to +1.54, which includes zero.</p>
 </details>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/README.md#training">训练 v3</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/curriculum/README.md">标签采样</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/README.md">组合模型与消融</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/BENCHMARK.md">0.8B 训练细节</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/folds.csv">五折结果</a></div>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/README.md#training" data-zh="训练 v3">Train v3</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/curriculum/README.md" data-zh="标签采样">Tag sampling</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/README.md" data-zh="组合模型与消融">Ensemble ablations</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/BENCHMARK.md" data-zh="0.8B 训练细节">0.8B training</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/folds.csv" data-zh="五折结果">Fold results</a></div>
 </div></section>
 
 <section class="tinted" id="results"><div class="wrap">
 <div class="eyebrow">04 / RESULTS</div>
-<h2>换一组题，领先的模型也会变</h2>
-<p class="lead">七项全量评测看多来源综合表现，动作诊断检验细微差别，OpenCode Go 对比只看双方都回答过的题。先选一组题，再按你关心的指标排序。</p>
+<h2 data-zh="换一组题，领先的模型也会变">The leader changes with the task</h2>
+<p class="lead" data-zh="七项全量评测看多来源综合表现，动作诊断检验细微差别，OpenCode Go 对比只看双方都回答过的题。先选一组题，再按你关心的指标排序。">The full benchmark spans seven sources. Action tests isolate subtle differences. OpenCode Go covers only shared questions. Pick a test, then sort by the metric that matters to you.</p>
 <div class="toolbar">
-<div class="switch" id="sets" aria-label="选择评测范围">
-<button aria-pressed="true">七项基准</button><button aria-pressed="false">动作诊断</button><button aria-pressed="false">OpenCode Go</button>
+<div class="switch" id="sets" aria-label="Choose a test family" data-label="选择评测范围">
+<button aria-pressed="true" data-zh="七项基准">Seven tracks</button><button aria-pressed="false" data-zh="动作诊断">Actions</button><button aria-pressed="false">OpenCode Go</button>
 </div>
-<div class="filters"><select id="subset" aria-label="选择数据子集"></select><select id="sort" aria-label="排序指标"></select></div>
+<div class="filters"><select id="subset" aria-label="Select a subset" data-label="选择数据子集"></select><select id="sort" aria-label="Sort metric" data-label="排序指标"></select></div>
 </div>
 <div class="help" id="scope" aria-live="polite"></div>
 <div class="panel results">
-<div class="scroll" role="region" aria-label="可左右滚动查看完整指标" tabindex="0"><table id="scores" aria-label="实验结果"><thead></thead><tbody></tbody></table></div>
+<div class="scroll" role="region" aria-label="Scroll sideways for more metrics" data-label="可左右滚动查看完整指标" tabindex="0"><table id="scores" aria-label="Results" data-label="实验结果"><thead></thead><tbody></tbody></table></div>
 <button class="more" aria-expanded="false"></button>
 </div>
 <p id="caption" class="help"></p>
 <p class="callout" id="interpret"></p>
-<details><summary>各测试集如何复用？为什么不能把样本数相加？</summary>
-<p><b>七项基准</b>有 10,881 个请求。<b>五项动作诊断</b>合计 1,436 次判决，每项各占 20%，复用基准中全部 476 次 CrossAction 判决。合成动作集在开发期间查看过，Dock 的历史名称为 blind，开发时用于构造难例。</p>
-<p><b>Go 同题对比</b>的 1,456 次判决包含 608 个 AgentSelect 请求（1,216 次判决，三组不重叠，仅一组保留服务商名）以及动作诊断中的早期跨行业 192 次和相似动作 48 次。五个远程模型使用归档回答。相对 Go 中准确率最高的 Gemini Decision 1，精选版领先 5.43 个百分点（按请求配对重采样 5,000 次，95% 区间 +3.23 至 +7.49）。相对 F1 最高的 Jev 1.16，F1 领先 6.79 个百分点（+4.51 至 +9.05）。</p>
-<p><b>另六个公开子集</b>从七项基准中除 CrossAction 外的来源筛出 700 次判决，其中 12 个 AgentSelect 请求也在 Go 对比中。六组等权，Trio 和 Jev 1.16 的准确率 / F1 分别为 73.98% / 66.62% 和 72.51% / 70.28%。Jev 没有七项全量成绩。</p>
+<details><summary data-zh="各测试集如何复用？为什么不能把样本数相加？">Where do the samples overlap?</summary>
+<p><b data-zh="七项基准">Seven tracks</b><span data-zh="有 10,881 个请求。"> cover 10,881 requests. </span><b data-zh="五项动作诊断">Five action tests</b><span data-zh="合计 1,436 次判决，每项各占 20%，复用基准中全部 476 次 CrossAction 判决。合成动作集在开发期间查看过，Dock 的历史名称为 blind，开发时用于构造难例。"> account for 1,436 decisions with 20% weight per test. They reuse all 476 CrossAction decisions. We inspected the synthetic tests during development. Dock, historically called blind, informed the design of harder examples.</span></p>
+<p><b data-zh="Go 同题对比">The Go comparison</b><span data-zh="的 1,456 次判决包含 608 个 AgentSelect 请求（1,216 次判决，三组不重叠，仅一组保留服务商名）以及动作诊断中的早期跨行业 192 次和相似动作 48 次。五个远程模型使用归档回答。相对 Go 中准确率最高的 Gemini Decision 1，精选版领先 5.43 个百分点（按请求配对重采样 5,000 次，95% 区间 +3.23 至 +7.49）。相对 F1 最高的 Jev 1.16，F1 领先 6.79 个百分点（+4.51 至 +9.05）。"> covers 1,456 decisions. It includes 608 AgentSelect requests (1,216 decisions across three disjoint samples, only one retaining provider names) plus the same 192 earlier-sector and 48 close-action decisions. We use archived replies from five remote models. The curated encoder leads Gemini Decision 1, the strongest Go model on accuracy, by 5.43 points (95% interval +3.23 to +7.49, 5,000 paired request resamples). Its F1 leads Jev 1.16, the strongest Go model on F1, by 6.79 points (+4.51 to +9.05).</span></p>
+<p><b data-zh="另六个公开子集">Six public subsets</b><span data-zh="从七项基准中除 CrossAction 外的来源筛出 700 次判决，其中 12 个 AgentSelect 请求也在 Go 对比中。六组等权，Trio 和 Jev 1.16 的准确率 / F1 分别为 73.98% / 66.62% 和 72.51% / 70.28%。Jev 没有七项全量成绩。"> contribute 700 decisions filtered from the six tracks other than CrossAction. Twelve AgentSelect requests also appear in the Go pool. Weighting subsets equally, Trio scores 73.98% accuracy and 66.62% F1 versus 72.51% and 70.28% for Jev 1.16. Jev has no full seven-track score here.</span></p>
 </details>
-<details><summary>单请求时延如何测量？</summary>
-<p>全量表的时延采用 RTX 3090 预热后的即时执行模式（eager），每个来源取同一批 32 个请求、64 次调用，合并计时共 448 次。主要为 BF16，精选版为 FP16。非因果 27B 使用三张 GPU，包含跨卡开销。MLX 行来自 PyTorch 移植，未验证原生等价。部分输入上限和模型提示不同。</p>
-<p>下方成本计算使用另一批固定的 Dock 短输入测时。两套本地时延都包含分词和传输，不含 HTTP。Go 远程时延含网络和排队，只统计成功尝试，剔除失败与重试等待。合并逐次耗时后用线性插值计算 p95。两份 Gemini 日志的 shared 分组各排除前 128 次校准。所有时延单位均为毫秒，不能跨环境推算硬件加速比。</p>
+<details><summary data-zh="单请求时延如何测量？">How did we time single requests?</summary>
+<p data-zh="全量表的时延采用 RTX 3090 预热后的即时执行模式（eager），每个来源取同一批 32 个请求、64 次调用，合并计时共 448 次。主要为 BF16，精选版为 FP16。非因果 27B 使用三张 GPU，包含跨卡开销。MLX 行来自 PyTorch 移植，未验证原生等价。部分输入上限和模型提示不同。">The full table uses warmed eager execution on RTX 3090 GPUs. Each track contributes the same 32 requests per model, giving 64 calls per track and 448 in total. Most models use BF16, the curated encoder uses FP16. Noncausal 27B spans three GPUs including transfer overhead. The MLX row is a PyTorch port without native parity verification. Prompts and input limits vary.</p>
+<p data-zh="下方成本计算使用另一批固定的 Dock 短输入测时。两套本地时延都包含分词和传输，不含 HTTP。Go 远程时延含网络和排队，只统计成功尝试，剔除失败与重试等待。合并逐次耗时后用线性插值计算 p95。两份 Gemini 日志的 shared 分组各排除前 128 次校准。所有时延单位均为毫秒，不能跨环境推算硬件加速比。">The calculator below uses a separate set of short Dock inputs. Both local protocols include tokenization and transfers and exclude HTTP. Go times include network and queueing for successful attempts, excluding failures and retry waits. We use a linearly interpolated p95 over pooled calls, dropping 128 calibration calls from each Gemini shared log. Times are in milliseconds. Ratios across environments cannot establish hardware speedups.</p>
 </details>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/full.csv">七项原始表</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/diagnostics.md">动作诊断</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf#page=11">Go 同题与测速</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/go_intervals.csv">配对区间</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/macro.csv">公开子集</a></div>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/full.csv" data-zh="七项原始表">Seven-track CSV</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/diagnostics.md" data-zh="动作诊断">Actions</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf#page=11" data-zh="Go 同题与测速">Go results and timing</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/go_intervals.csv" data-zh="配对区间">Paired intervals</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/frontier/results/macro.csv" data-zh="公开子集">Public subsets</a></div>
 </div></section>
 <section id="deploy"><div class="wrap">
 <div class="eyebrow">05 / DEPLOYMENT</div>
-<h2>工程上，先用哪个模型？</h2>
-<p class="lead">普通在线服务，建议先用 <b>ModernBERT 精选版</b> 做技能初筛。上线前，用自己的流量复测误放行、误拒和端到端时延。训练与评测以英文为主，长任务要检查关键约束有没有被截断。</p>
+<h2 data-zh="工程上，先用哪个模型？">Which model should I deploy?</h2>
+<p class="lead"><span data-zh="普通在线服务，建议先用 ">For an online service, start with </span><b data-zh="ModernBERT 精选版">ModernBERT (curated)</b><span data-zh=" 做技能初筛。上线前，用自己的流量复测误放行、误拒和端到端时延。训练与评测以英文为主，长任务要检查关键约束有没有被截断。"> to screen skills. Validate false approvals, false rejections and end-to-end latency on your traffic. Most training and evaluation text is English. Check long requests for truncated constraints.</span></p>
 <div class="panel plan">
-<div class="choices" aria-label="按使用场景选模型">
-<button aria-pressed="true">低延迟在线服务</button><button aria-pressed="false">多来源综合评测</button>
-<button aria-pressed="false">单模型辨别相似动作</button><button aria-pressed="false">重点复核复杂动作</button>
+<div class="choices" aria-label="Choose a deployment scenario" data-label="按使用场景选模型">
+<button aria-pressed="true" data-zh="低延迟在线服务">Low-latency service</button><button aria-pressed="false" data-zh="多来源综合评测">Mixed workloads</button>
+<button aria-pressed="false" data-zh="单模型辨别相似动作">Similar actions, one model</button><button aria-pressed="false" data-zh="重点复核复杂动作">Complex action review</button>
 </div>
 <div id="pick" aria-live="polite"><h3></h3><p></p><a></a></div>
 </div>
 <div class="split wide cost">
 <div>
-<h3>误放行一次，相当于误拒几次？</h3>
-<p>在 240 次 Dock 离线判决上，把一次误拒记为 1 分，误放行按你设定的倍数计分。先筛去本地 p95 超出预算的配置，再比较总成本，越低越好。</p>
+<h3 data-zh="误放行一次，相当于误拒几次？">What does a false approval cost?</h3>
+<p data-zh="在 240 次 Dock 离线判决上，把一次误拒记为 1 分，误放行按你设定的倍数计分。先筛去本地 p95 超出预算的配置，再比较总成本，越低越好。">Count a false rejection as one unit and set the cost of a false approval. We first filter models by local p95, then compare total error costs over 240 offline Dock decisions. Lower is better.</p>
 <fieldset>
-<div class="row"><label for="ratio">误放行相对成本</label><output id="factor" for="ratio"></output></div>
+<div class="row"><label for="ratio" data-zh="误放行相对成本">Cost of a false approval</label><output id="factor" for="ratio"></output></div>
 <input type="range" min="1" max="10" step=".5" value="2" id="ratio">
-<div class="row"><label for="limit">本地 p95 预算</label>
-<select id="limit"><option value="5">5 ms</option><option value="12">12 ms</option><option value="15" selected>15 ms</option><option value="125">125 ms</option><option value="0">不限</option></select></div>
+<div class="row"><label for="limit" data-zh="本地 p95 预算">Local p95 budget</label>
+<select id="limit"><option value="5">5 ms</option><option value="12">12 ms</option><option value="15" selected>15 ms</option><option value="125">125 ms</option><option value="0" data-zh="不限">No limit</option></select></div>
 </fieldset>
 <p class="callout" id="best" aria-live="polite"></p>
 </div>
 <div class="panel">
-<table aria-label="Dock 错误成本"><thead><tr><th>模型</th><th>误放行</th><th>误拒</th><th>p95</th><th>成本</th></tr></thead><tbody id="costs"></tbody></table>
-<div class="small" style="padding:16px">浅绿色为预算内最低成本，灰色超时。仅比较这六种配置。误判成本未计入推理开销。d1 在这里仅误放行 3 次，却误拒 40 次。</div>
+<table aria-label="Dock error cost" data-label="Dock 错误成本"><thead><tr><th data-zh="模型">Model</th><th data-zh="误放行">False approvals</th><th data-zh="误拒">False rejections</th><th>p95</th><th data-zh="成本">Cost</th></tr></thead><tbody id="costs"></tbody></table>
+<div class="small" style="padding:16px" data-zh="浅绿色为预算内最低成本，灰色超时。仅比较这六种配置。误判成本未计入推理开销。d1 在这里仅误放行 3 次，却误拒 40 次。">Green marks the lowest cost within budget. Gray rows exceed the limit. This comparison covers six configurations and ignores compute costs. Here d1 made just 3 false approvals but rejected 40 qualified teams.</div>
 </div>
 </div>
-<p class="help">Dock 包含 120 个合成请求，正负各半。采用预热的 RTX 3090、CUDA Graphs、batch 1，Trio 共用 GPU。成本基于离线批量成绩，逐条测速时精选版与 Trio 的判决不变，Expanded 与 d1 各变化 1 次，Duo 与 Scaled 各变化 2 次。这是选型示例，实际业务的正例比例和代价可能不同。</p>
-<details><summary>查看 Dock 和 Go 的完整速度、质量对比</summary>
-<div class="scroll" tabindex="0" role="region" aria-label="速度与质量表">
+<p class="help" data-zh="Dock 包含 120 个合成请求，正负各半。采用预热的 RTX 3090、CUDA Graphs、batch 1，Trio 共用 GPU。成本基于离线批量成绩，逐条测速时精选版与 Trio 的判决不变，Expanded 与 d1 各变化 1 次，Duo 与 Scaled 各变化 2 次。这是选型示例，实际业务的正例比例和代价可能不同。">Dock has 120 synthetic requests with balanced labels. Timings use a warmed RTX 3090 with CUDA Graphs and batch size one. Trio shared its GPU. Costs use offline decisions. Single calls changed none for the encoder or Trio, one each for Expanded and d1, and two each for Duo and Scaled. Production prevalence and error costs may differ.</p>
+<details><summary data-zh="查看 Dock 和 Go 的完整速度、质量对比">All Dock and Go timings and scores</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Latency and quality" data-label="速度与质量表">
 <table id="latency" style="white-space:nowrap">
-<thead><tr><th>模型 / 远程批次</th><th>本地 Dock 中位 / p95</th><th>远程中位 / p95</th><th>Dock 准确率 / F1</th><th>Go 准确率 / F1</th></tr></thead>
+<thead><tr><th data-zh="模型 / 远程批次">Model / remote sample</th><th data-zh="本地 Dock 中位 / p95">Local Dock median / p95</th><th data-zh="远程中位 / p95">Remote median / p95</th><th data-zh="Dock 准确率 / F1">Dock accuracy / F1</th><th data-zh="Go 准确率 / F1">Go accuracy / F1</th></tr></thead>
 <tbody></tbody></table></div>
-<p>本地与远程 Dock 使用相同的 240 个判决输入，计时边界不同。Jev 1.16 在 Dock 误放行 2 次、误拒 13 次，该批次未报告 p95。Go 为另一批 1,456 次判决。横线代表未报告或不适用。时延单位为毫秒，成绩单位为百分比。</p>
+<p data-zh="本地与远程 Dock 使用相同的 240 个判决输入，计时边界不同。Jev 1.16 在 Dock 误放行 2 次、误拒 13 次，该批次未报告 p95。Go 为另一批 1,456 次判决。横线代表未报告或不适用。时延单位为毫秒，成绩单位为百分比。">Local and remote Dock runs use the same 240 inputs with different timing boundaries. Jev 1.16 made 2 false approvals and 13 false rejections on Dock. Its Dock p95 was unreported. Go covers a separate 1,456 decisions. Dashes mean unreported or inapplicable. Times are in milliseconds and scores are percentages.</p>
 </details>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.zh-CN.md#run-the-judge">启动本地服务</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/single/artifacts/">0.8B 适配器</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/frontier/artifacts/">精选版和组合权重</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/timing.csv">单体计时</a></div>
+<div class="refs"><a id="local" href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.md#run-the-judge" data-zh="启动本地服务">Run locally</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/single/artifacts/" data-zh="0.8B 适配器">0.8B adapters</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/tree/main/agentdecision/frontier/artifacts/" data-zh="精选版和组合权重">Curated and ensemble weights</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/agentdecision/single/results/timing.csv" data-zh="单体计时">Single-model timing</a></div>
 </div></section>
 <section class="aside tinted"><div class="wrap">
-<div class="eyebrow">06 / EXTENSION</div><h2>扩展研究 · 如果工具必须参与投票呢？</h2>
+<div class="eyebrow">06 / EXTENSION</div><h2 data-zh="扩展研究 · 如果工具必须参与投票呢？">Extension · What if every tool votes?</h2>
 <div class="split">
-<p>前面的技能检查假定团队可以忽略多余能力。检索系统中，每个模块都投票，额外一票可能挤掉关键证据。我们在 HotpotQA、2WikiMultiHopQA 和 MuSiQue 各取 700 题。有 1,586 题出现过三模块成功、加到四个反而失败的情况。</p>
-<p>从八个模块选四个，先全部运行，再依次停用一个。与 Maximin 相比，按共同证据选组合，五次都找齐证据的比例从 <b>69.24% 升至 70.24%</b>，净增 21 题；正常覆盖却从 77.52% 降至 73.67%。这项独立实验衡量检索覆盖，单独计分。</p>
+<p data-zh="前面的技能检查假定团队可以忽略多余能力。检索系统中，每个模块都投票，额外一票可能挤掉关键证据。我们在 HotpotQA、2WikiMultiHopQA 和 MuSiQue 各取 700 题。有 1,586 题出现过三模块成功、加到四个反而失败的情况。">Teams can ignore spare skills. In retrieval, every module votes and an extra vote can displace crucial evidence. We took 700 questions each from HotpotQA, 2WikiMultiHopQA and MuSiQue. On 1,586 questions, at least one three-module set succeeded where its four-module superset failed.</p>
+<p><span data-zh="从八个模块选四个，先全部运行，再依次停用一个。与 Maximin 相比，按共同证据选组合，五次都找齐证据的比例从 ">Choose four of eight modules, run all four, then disable each in turn. Compared with Maximin, choosing by shared evidence raises coverage across all five runs from </span><b data-zh="69.24% 升至 70.24%">69.24% to 70.24%</b><span data-zh="，净增 21 题；正常覆盖却从 77.52% 降至 73.67%。这项独立实验衡量检索覆盖，单独计分。">, a net gain of 21 questions. Normal coverage falls from 77.52% to 73.67%. This independent experiment measures retrieval coverage and is scored separately.</span></p>
 </div>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf#page=7">论文第 8 节</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/discovery/README.md">检索实验</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/discovery/results/scores.csv">原始成绩</a></div>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf#page=7" data-zh="论文第 8 节">Paper §8</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/discovery/README.md" data-zh="检索实验">Retrieval study</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/discovery/results/scores.csv" data-zh="原始成绩">Raw scores</a></div>
 </div></section>
 </main>
 <footer><div class="wrap footer">
 <a class="brand" href="#top"><svg width="30" height="30"><use href="#logo"/></svg>AgentDecision</a>
-<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf">英文论文</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.md">English README</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.zh-CN.md">中文说明</a><a href="#top">返回顶部</a></div>
+<div class="refs"><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/paper/main.pdf" data-zh="英文论文">Paper in English</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.md">English README</a><a href="https://github.com/ruoye123456/agent-discovery-transfer/blob/main/README.zh-CN.md" data-zh="中文说明">Chinese README</a><a href="#top" data-zh="返回顶部">Back to top</a></div>
 </div></footer>
-<noscript>请启用 JavaScript 使用交互表和成本计算器，或查看上方论文和中文说明中的静态结果。</noscript>
+<noscript>Enable JavaScript to use the interactive tables and calculator, or see the linked paper and README for static results.</noscript>
 <script>
 "use strict";
 // Frozen tables from agentdecision/single/results/full.md. Percentages, counts and eager milliseconds.
@@ -545,7 +614,7 @@ const benchmark = [
   ["Noncausal 27B (3 GPUs)", 74.77, 74.36, 2570.0, 2920.0, 55.03, 80.86, 285.95, 466.53],
   ["Duo", 74.58, 72.5, 1940.0, 3591.0, 53.97, 83.23, 71.83, 83.66],
   ["Scaled 0.8B", 74.52, 74.13, 2611.0, 2935.0, 54.93, 81.93, 88.21, 121.52],
-  ["ModernBERT 精选版", 74.07, 74.07, 2822.0, 2821.0, 53.93, 81.53, 20.58, 26.91],
+  ["ModernBERT (curated)", 74.07, 74.07, 2822.0, 2821.0, 53.93, 81.53, 20.58, 26.91],
   ["Expanded 0.8B", 74.02, 74.21, 2906.0, 2747.0, 53.81, 81.54, 82.23, 113.66],
   ["Replay bidirectional", 72.19, 72.99, 3352.0, 2701.0, 50.35, 80.67, 87.59, 121.93],
   ["Replay causal", 70.99, 73.31, 4106.0, 2208.0, 47.93, 80.71, 74.26, 98.34],
@@ -561,7 +630,7 @@ const benchmark = [
  ],
  [
   ["ModernBERT v3 (BF16)", 83.46, 83.75, 649.0, 524.0, 67.96, 93.34, 27.32, 36.19],
-  ["ModernBERT 精选版", 82.71, 82.75, 621.0, 605.0, 66.84, 93.09, 21.52, 23.64],
+  ["ModernBERT (curated)", 82.71, 82.75, 621.0, 605.0, 66.84, 93.09, 21.52, 23.64],
   ["Duo", 78.88, 77.45, 525.0, 973.0, 58.54, 92.7, 74.04, 85.82],
   ["Trio", 77.68, 76.63, 632.0, 951.0, 56.09, 92.75, 118.95, 156.59],
   ["Scaled 0.8B", 76.86, 78.31, 1058.0, 583.0, 54.82, 92.1, 100.88, 118.72],
@@ -591,7 +660,7 @@ const benchmark = [
   ["MLX Decision 0.8B (port)", 49.83, 4.58, 66.0, 2353.0, 1.45, 44.46, 100.07, 111.54],
   ["Duo", 49.75, 26.64, 452.0, 1971.0, 13.4, 51.72, 71.9, 80.54],
   ["Qwen3 4B Instruct", 49.48, 38.36, 783.0, 1653.0, 17.17, 51.14, 45.57, 63.03],
-  ["ModernBERT 精选版", 48.32, 35.44, 765.0, 1727.0, 13.69, 46.08, 22.87, 30.08],
+  ["ModernBERT (curated)", 48.32, 35.44, 765.0, 1727.0, 13.69, 46.08, 22.87, 30.08],
   ["Replay bidirectional", 48.3, 43.84, 1055.0, 1438.0, 17.5, 46.58, 93.0, 114.55],
   ["Expanded 0.8B", 48.2, 35.32, 769.0, 1729.0, 15.43, 45.67, 79.45, 89.91],
   ["Scaled 0.8B", 48.2, 36.57, 807.0, 1691.0, 16.42, 45.25, 92.72, 111.01],
@@ -613,7 +682,7 @@ const benchmark = [
   ["Reranker curated", 59.09, 48.08, 13.0, 41.0, 21.21, 71.21, 46.59, 52.5],
   ["LiquidAI d1-2B", 58.33, 35.29, 4.0, 51.0, 18.18, 80.3, 39.68, 82.07],
   ["Qwen3-Reranker 0.6B", 57.58, 34.88, 5.0, 51.0, 15.15, 71.21, 35.11, 39.0],
-  ["ModernBERT 精选版", 56.82, 51.28, 21.0, 36.0, 13.64, 69.7, 20.88, 25.63],
+  ["ModernBERT (curated)", 56.82, 51.28, 21.0, 36.0, 13.64, 69.7, 20.88, 25.63],
   ["Duo", 56.82, 42.42, 12.0, 45.0, 16.67, 78.79, 73.22, 88.79],
   ["ModernBERT v3 (BF16)", 56.06, 48.21, 19.0, 39.0, 13.64, 74.24, 31.57, 46.93],
   ["Kev 0.8B", 56.06, 69.15, 57.0, 1.0, 12.12, 80.3, 90.74, 201.52],
@@ -634,7 +703,7 @@ const benchmark = [
   ["Reranker curated", 85.22, 84.57, 130.0, 235.0, 71.74, 94.82, 44.67, 48.4],
   ["Chinese Decision 0.8B", 82.63, 83.06, 246.0, 183.0, 65.99, 94.49, 87.1, 94.69],
   ["Kev + action labels", 81.42, 81.62, 243.0, 216.0, 65.83, 88.66, 84.92, 92.04],
-  ["ModernBERT 精选版", 81.01, 83.28, 402.0, 67.0, 63.48, 93.36, 18.67, 21.84],
+  ["ModernBERT (curated)", 81.01, 83.28, 402.0, 67.0, 63.48, 93.36, 18.67, 21.84],
   ["Qwen3-Reranker 0.6B", 78.54, 74.4, 65.0, 465.0, 57.73, 96.19, 34.82, 37.57],
   ["Kev 0.8B", 65.71, 73.99, 817.0, 30.0, 31.74, 94.74, 84.39, 92.32],
   ["MLX Decision 0.8B (port)", 52.19, 16.18, 60.0, 1121.0, 4.86, 87.53, 95.26, 111.12],
@@ -646,7 +715,7 @@ const benchmark = [
   ["ModernBERT v3 (BF16)", 73.19, 73.53, 97.0, 88.0, 47.83, 86.96, 25.55, 27.74],
   ["Scaled 0.8B", 73.04, 73.5, 99.0, 87.0, 46.96, 90.14, 92.46, 120.52],
   ["Trio", 72.75, 69.48, 57.0, 131.0, 46.67, 91.59, 110.07, 141.37],
-  ["ModernBERT 精选版", 72.03, 72.39, 101.0, 92.0, 45.8, 87.83, 19.96, 23.08],
+  ["ModernBERT (curated)", 72.03, 72.39, 101.0, 92.0, 45.8, 87.83, 19.96, 23.08],
   ["Expanded 0.8B", 71.59, 71.84, 101.0, 95.0, 44.64, 88.99, 80.58, 114.31],
   ["Replay bidirectional", 71.01, 71.01, 100.0, 100.0, 42.61, 88.12, 92.41, 121.43],
   ["Replay causal", 70.29, 71.57, 118.0, 87.0, 41.16, 88.41, 80.04, 98.41],
@@ -669,7 +738,7 @@ const benchmark = [
   ["Replay causal", 82.63, 83.79, 745.0, 311.0, 68.26, 90.33, 73.03, 75.32],
   ["4B curated", 82.19, 82.59, 611.0, 472.0, 67.6, 89.21, 51.86, 55.04],
   ["Noncausal 27B (3 GPUs)", 82.07, 82.94, 700.0, 390.0, 69.44, 87.5, 249.93, 292.89],
-  ["ModernBERT 精选版", 80.69, 82.46, 893.0, 281.0, 66.12, 89.61, 20.95, 23.96],
+  ["ModernBERT (curated)", 80.69, 82.46, 893.0, 281.0, 66.12, 89.61, 20.95, 23.96],
   ["Qwen3 4B Instruct", 79.93, 80.42, 685.0, 535.0, 63.65, 88.09, 45.17, 48.88],
   ["Reranker curated", 73.77, 74.92, 937.0, 658.0, 53.45, 82.93, 44.88, 51.39],
   ["Chinese Decision 0.8B", 66.88, 69.17, 1233.0, 781.0, 39.11, 78.82, 81.06, 84.65],
@@ -686,7 +755,7 @@ const benchmark = [
   ["ModernBERT v3 (BF16)", 94.54, 94.56, 14.0, 12.0, 89.5, 97.48, 28.96, 31.63],
   ["Expanded 0.8B", 93.7, 93.53, 9.0, 21.0, 88.24, 97.06, 96.94, 106.62],
   ["Kev + action labels", 93.49, 93.42, 13.0, 18.0, 88.24, 97.06, 84.83, 88.5],
-  ["ModernBERT 精选版", 93.28, 93.36, 19.0, 13.0, 86.97, 97.9, 18.27, 27.91],
+  ["ModernBERT (curated)", 93.28, 93.36, 19.0, 13.0, 86.97, 97.9, 18.27, 27.91],
   ["Replay causal", 93.28, 93.07, 9.0, 23.0, 86.97, 97.06, 73.65, 75.51],
   ["Replay bidirectional", 93.28, 93.13, 11.0, 21.0, 87.39, 97.06, 83.79, 91.46],
   ["Scaled 0.8B", 92.44, 92.11, 8.0, 28.0, 85.71, 96.64, 84.75, 87.64],
@@ -711,7 +780,7 @@ const actions = [
   ["Duo", [88.93, 89.45], [82.92, 83.53], [91.25, 91.5], [94.96, 94.96], [94.27, 94.24], [81.25, 83.02]],
   ["Replay causal", [88.32, 87.78], [81.25, 80.85], [90.0, 90.16], [93.28, 93.07], [85.42, 83.53], [91.67, 91.3]],
   ["Kev + action labels", [88.16, 87.94], [81.67, 81.82], [89.58, 90.04], [93.49, 93.42], [86.46, 85.06], [89.58, 89.36]],
-  ["ModernBERT 精选版", [85.91, 86.88], [77.5, 79.39], [88.96, 89.55], [93.28, 93.36], [90.62, 90.62], [79.17, 81.48]],
+  ["ModernBERT (curated)", [85.91, 86.88], [77.5, 79.39], [88.96, 89.55], [93.28, 93.36], [90.62, 90.62], [79.17, 81.48]],
   ["LiquidAI d1-2B", [85.67, 83.95], [82.08, 78.82], [84.38, 85.03], [87.39, 85.71], [95.31, 95.19], [79.17, 75.0]],
   ["Reranker curated", [84.34, 84.23], [73.75, 72.73], [86.04, 86.35], [90.55, 90.53], [88.02, 88.21], [83.33, 83.33]],
   ["4B curated", [84.23, 85.13], [78.33, 79.2], [85.0, 86.1], [86.97, 87.19], [81.25, 83.78], [89.58, 89.36]],
@@ -724,7 +793,7 @@ const actions = [
 ];
 // Go results
 const go = [
-  ["ModernBERT 精选版", [82.83, 82.9], [81.74, 81.74], [90.62, 90.62], [79.17, 81.48]],
+  ["ModernBERT (curated)", [82.83, 82.9], [81.74, 81.74], [90.62, 90.62], [79.17, 81.48]],
   ["Duo", [80.15, 78.95], [77.88, 76.17], [94.27, 94.24], [81.25, 83.02]],
   ["Trio", [78.71, 77.92], [75.74, 74.72], [94.79, 94.74], [89.58, 89.36]],
   ["Scaled 0.8B", [77.95, 78.67], [75.99, 77.4], [85.94, 83.83], [95.83, 95.65]],
@@ -737,7 +806,7 @@ const go = [
   ["GPT-6 Luna Decision", [72.25, 69.3], [68.67, 65.27], [90.1, 89.02], [91.67, 91.3]],
 ];
 const speed = [
-  ["ModernBERT 精选版", "3.58 / 3.69", "—", "77.50 / 79.39", "82.83 / 82.90"],
+  ["ModernBERT (curated)", "3.58 / 3.69", "—", "77.50 / 79.39", "82.83 / 82.90"],
   ["Expanded 0.8B", "11.16 / 11.38", "—", "82.50 / 81.74", "75.82 / 77.44"],
   ["Scaled 0.8B", "11.47 / 11.58", "—", "81.25 / 80.18", "77.95 / 78.67"],
   ["Duo", "13.55 / 14.13", "—", "82.92 / 83.53", "80.15 / 78.95"],
@@ -760,43 +829,573 @@ const errors = [
   [3, 40],
 ];
 const $ = selector => document.querySelector(selector);
+let zh = new URLSearchParams(location.search).get('lang') === 'zh';
+const t = (en,cn) => zh ? cn : en;
+const modelName = name => name.replace('ModernBERT (curated)',t('ModernBERT (curated)','ModernBERT 精选版'));
+const translations = [...document.querySelectorAll('[data-zh]')].map(node=>[node,node.textContent]);
+const labels = [...document.querySelectorAll('[data-label]')].map(node=>[node,node.getAttribute('aria-label')]);
+const englishTitle = document.title, description = $('meta[name=description]'), englishDescription = description.content;
 function controls(selector, initial, render) {
-  const buttons = [...document.querySelectorAll(selector + ' button')];
-  function activate(index) {
-    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(index === j)));
-    render(index);
-  }
-  buttons.forEach((b,i) => b.onclick = () => activate(i));
-  activate(initial);
-}
-controls('.test', 0, i => {
-  $('.art').classList.toggle('good', i === 1);
-  $('.test output').textContent = '参考答案 · ' + (i ? '能' : '不能');
-});
-controls('#toggle', 1, i => {
-  // With every pair strictly ordered, both correct = TP - FP.
-  const [tp,fp] = [[228,5],[207,6]][i];
-  const counts = [tp - fp,238 - tp,fp];
-  $('#change').textContent = counts[1] + ' / 238';
-  $('.matrix').replaceChildren();
-  ['both','reject','accept'].forEach((name,index) => {
-    $('#' + name).textContent = counts[index];
-    for (let k=0; k<counts[index]; k++) {
-      const dot = document.createElement('i');
-      dot.className = name;
-      $('.matrix').append(dot);
-    }
+  const buttons = [...document.querySelectorAll(selector+' button')];
+  buttons.forEach((b,i) => {
+    b.setAttribute('aria-pressed',String(i===initial));
+    b.onclick=()=>{
+      buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+      render();
+    };
   });
-  $('#shift').textContent = i ? '加入可选技能后，同时拒绝两队的次数从 10 增至 31。判决准确率降至 92.23%。' : '每队只有两项技能时，Trio 同时拒绝两队 10 次。判决准确率为 96.85%。';
-});
+  return ()=>buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+}
+const team = controls('.test',0,showTeam);
+function showTeam(){
+  $('.art').classList.toggle('good',team()===1);
+  $('.test output').textContent=team()?t('Label · Yes','参考答案 · 能'):t('Label · No','参考答案 · 不能');
+}
+
+// Frozen Trio logits from trio-insert.npz, cross[:,1] before and cross[:,0] after.
+// Columns: negative and positive. Every positive ranks strictly higher in this sample.
+const pairs = [
+  [
+    [-5.747032830861265, 5.814316524755361],
+    [-6.746980924409806, 1.4983664795984328],
+    [-3.6404286893771336, 4.183534353414872],
+    [-4.581522479556446, 4.590159553586917],
+    [-7.001836030336687, 4.591003842815056],
+    [-5.584364555203004, 2.1594644010528854],
+    [2.4664785189774077, 6.811563714869601],
+    [0.9410347807547514, 3.7263995989388525],
+    [-5.3133934822321365, 4.54494366321817],
+    [-7.685024965863038, 5.59384277092747],
+    [-8.402396587422153, 2.915578979806902],
+    [-8.512654096047513, 4.363596968069597],
+    [-7.8380500171328364, 2.513350810741895],
+    [-6.95421717719066, 3.0423962167523504],
+    [-4.789680454951766, 6.171798429464143],
+    [-6.013386895751903, 4.708900538529996],
+    [-4.243220440781888, 3.330343807963056],
+    [-2.9132499847846645, 4.052992100968517],
+    [-3.487760742996223, 5.940971312749996],
+    [-5.686426134458207, 4.217145944240911],
+    [-4.50464626025518, 7.4336978313748165],
+    [-3.6154406225933653, 5.720358016889943],
+    [-6.2036642601926175, 4.488198149953073],
+    [-6.107048759312612, 4.758310146686327],
+    [-7.0385606709116, 7.97928340581498],
+    [-6.615132038973, 4.8018239777555625],
+    [-4.153484899457419, -1.39633121525689],
+    [-8.124710863006246, 7.607124423737986],
+    [-0.11414600750306897, 6.48995278806834],
+    [-4.415063854330473, 3.6819005545449666],
+    [-9.079829863797356, 3.091097104878443],
+    [-2.025286088524418, 1.9893437384463306],
+    [-3.46852984443236, 5.933841486281768],
+    [-5.3488288917066775, 8.901064369004942],
+    [-6.179644513608952, 3.7265923546307294],
+    [-5.6106136619243525, 6.26301444442263],
+    [-7.1618921018111, 4.800738602942376],
+    [-5.8897450470166905, 3.156730889954915],
+    [-5.801447787562992, 3.2958069658850886],
+    [-7.558161099671798, 5.122062363454562],
+    [-5.714459747486941, 7.630992038295677],
+    [-7.607425509582379, 6.872247353039313],
+    [-6.94037099493146, 4.914723452965919],
+    [-7.131313749469557, 2.8663429517114114],
+    [-2.1081226779087117, 1.7102268592692615],
+    [-6.492128165424546, 3.9397927571394376],
+    [-3.5716334668557077, 3.644650748137058],
+    [-6.021267419851252, 0.9940861124653185],
+    [-3.7285460715471124, 5.314141936428294],
+    [-6.434690709275278, 2.0773214372258164],
+    [-6.123924593669548, 5.270374457063909],
+    [-6.132436047918388, 9.743189639202873],
+    [-7.678393324736687, 6.654077327587535],
+    [-7.180805830167255, 5.400690096496275],
+    [-5.351459847070275, 6.23040562388973],
+    [-7.116517029971941, 6.334418055141393],
+    [-5.058958293933598, 5.4455179500537],
+    [-6.408589117709164, 6.413212471434882],
+    [-5.17435356944778, 7.902165156779731],
+    [-5.571692019150836, 6.799062633213362],
+    [-5.928043918702667, 5.067872132864251],
+    [-6.425324773735886, 1.245350843115811],
+    [-0.41936883060657126, 6.603078035288142],
+    [-3.8157183459432846, 7.080497474969681],
+    [-5.169598722283942, 5.601029627033288],
+    [-0.2929067644740686, 2.4299391394590484],
+    [-7.273597243402476, 6.6407752105216105],
+    [-7.510680311422799, 6.1852369785377785],
+    [-4.37887353630896, 2.716567523758483],
+    [-7.929251287931082, 5.668550141286834],
+    [-6.098976905195261, 8.809623733389625],
+    [-0.9943253082405996, 6.415742171078369],
+    [-7.17494358514843, 8.540790816639124],
+    [-5.150748984396849, 4.247531996653706],
+    [-3.751299034641425, 8.12876403649486],
+    [-7.453899566854181, 6.7728129977159774],
+    [-6.821614396732132, 8.796690838013962],
+    [-3.7029718468840946, 5.887121247222167],
+    [-3.038150703318147, 7.286333488464512],
+    [-6.5836251227006635, 1.9437017081545893],
+    [-5.655636490848357, 4.007523392509739],
+    [-2.091582696821949, 4.432721438701565],
+    [-5.796290860854677, 1.8389512104126529],
+    [-7.42056604802865, 2.2393204652569647],
+    [-4.614603689802854, -1.0581321830336234],
+    [-5.716036181847926, -1.3680365714766316],
+    [-4.720708698236345, 0.3923973866085994],
+    [-7.189776469860773, 0.9239371552092904],
+    [-5.432013981420882, 5.2376725087851845],
+    [-5.493465109606758, 3.9864314208836427],
+    [-2.3569318918536353, 2.078329620896433],
+    [-4.548446565967218, 3.8146317581488822],
+    [-6.999289096749729, -2.8292575975470693],
+    [-7.652213116015103, -3.2065111891044373],
+    [-3.056733766918047, -0.315387692440253],
+    [-7.274764729802449, 5.99928569248635],
+    [-4.400791001793955, 4.886316407543028],
+    [-0.2085600384734254, 2.027814624073213],
+    [-5.423431820419321, 5.8328828627486455],
+    [-3.9510139228472156, 4.655391640090166],
+    [-6.88539736047152, 6.366713227064983],
+    [-6.924233857016629, 6.1048889491984895],
+    [-0.5495124865939752, 4.476976435886678],
+    [-2.893332007133638, 4.738446529389252],
+    [-2.888800971035531, 4.466919283740946],
+    [-3.887281856116594, 3.921603552381131],
+    [-6.891587295386405, 4.055318295277555],
+    [-8.596737834580074, 3.2924230755906474],
+    [-4.569738787447008, -0.4339793361816078],
+    [-4.640131956104685, 4.377011725139187],
+    [-3.282075326154968, 3.5916611451665545],
+    [-4.48249948821123, 3.2160585345968635],
+    [-6.147771085316352, 5.500112827805047],
+    [-4.231691110385812, 6.048795398424504],
+    [-4.539575265264613, 5.723875697047584],
+    [-3.3236027454946346, 6.041752756740106],
+    [-5.539631688032156, 3.3971057042161097],
+    [-5.329116077750662, 1.837250491767561],
+    [-7.469437734404714, 10.17282987895606],
+    [-7.20370671465855, 5.315239095095819],
+    [-4.291661215148784, 10.168703526258398],
+    [-5.94128360039716, 5.16626633081076],
+    [-3.957382798438078, 7.550253782695881],
+    [-8.168740366996113, 2.6947244542999274],
+    [-4.359751216523231, 7.278252630838104],
+    [-5.827654456677564, 4.306571086375232],
+    [-6.119076413458538, 8.18560953323149],
+    [-4.744953728976446, 4.682852970484058],
+    [-4.002263689841994, 8.487529826680474],
+    [-7.928475270074852, 7.114262848665149],
+    [-4.33433175456425, 4.4196519147059785],
+    [-1.9770060777426588, 4.166393953127859],
+    [-4.838683570910581, 7.214502068595166],
+    [-7.1583335494971845, 6.583035477832976],
+    [-5.088432926950874, 8.258434393002023],
+    [-7.519274303232811, 6.354698412640669],
+    [-4.825020541680633, 8.799357631981685],
+    [-4.756838081803362, 8.764712834340108],
+    [-7.210549639036218, 5.55309631770867],
+    [-7.293782967600444, 5.989917318281506],
+    [-6.938525071156782, -3.78933647264305],
+    [-4.301214978873881, 6.901253173196606],
+    [-4.614209793811341, 1.5770904241289738],
+    [-2.0900473514597957, 1.6144603313841763],
+    [-0.6390996537306154, 5.566760228361758],
+    [-6.341582551832095, 4.5391196089605135],
+    [-4.997689043232761, 0.45143460224122417],
+    [-2.6500830804226774, 2.166650278212689],
+    [-3.3696318770428504, 3.486296556277471],
+    [-4.341974822802442, 2.712811568117857],
+    [-5.792111291951139, -1.3636262854191874],
+    [-7.061209662732416, 6.272594983161364],
+    [0.3375539935979359, 2.2055698213956485],
+    [-0.5219846442718232, -0.1804388546993101],
+    [-3.5254132679666266, 5.293297942594604],
+    [-7.172532364156847, 4.683747692161534],
+    [-5.218806916175973, 1.8057456108466041],
+    [-4.548636050415098, 2.4968040265203313],
+    [-4.3351379583450935, 4.681163675536002],
+    [-3.292396842542244, 5.853542383472556],
+    [-7.538257637963513, 5.6621888143798635],
+    [-8.690826039633787, 7.621074715124642],
+    [-6.448270762484023, 1.5262536209580124],
+    [-4.051165462290234, 5.895750729795335],
+    [-8.6082130816758, 6.083537901388061],
+    [-7.759892118049448, 6.500663571308733],
+    [-5.166208077118, 2.0905132091967005],
+    [-6.818260492461928, 6.1873447712066625],
+    [-7.277801164204723, 1.9460190459098134],
+    [-5.655189158505749, 2.088476479723888],
+    [3.445476151051682, 5.219659679618797],
+    [-3.9601562310915015, 7.048788245742923],
+    [-6.220590209664797, 3.7651143923499326],
+    [-5.007826270734061, 1.8294719617785133],
+    [-4.026810628649168, 3.394247632921936],
+    [-6.599152584702068, 5.5965422573084265],
+    [-1.4399842303169161, 4.61125875545739],
+    [-5.431904025904437, 5.564046371284601],
+    [-5.2644384574145136, 4.739921610191743],
+    [-5.690756663992184, 5.9375498543510545],
+    [-6.192712537849376, 7.5489388006696],
+    [-2.675350002847095, 6.5280828012202115],
+    [-3.9354639856365936, 5.986271158155583],
+    [-3.2431596084494925, 3.1781909827745762],
+    [-6.1468607136724795, 6.059672820975729],
+    [-8.03518883389271, 5.448796378233256],
+    [-4.414766339840506, 5.671617324010398],
+    [-1.5694370628202154, 3.7965335323101033],
+    [-2.290124589921216, 4.64701251976504],
+    [-1.5563206308399893, 4.802604844229975],
+    [-4.65264923480402, 6.893022945919125],
+    [1.4883520435356972, 5.269604893496178],
+    [-3.6550102778324494, 6.892464249352393],
+    [-3.6629713561849084, 7.4800521255240096],
+    [-7.048491145508699, 6.284066944304868],
+    [-8.406398945064726, 5.947527117010402],
+    [-4.6859010944462955, 6.217108431853385],
+    [-1.6603716882187785, 6.161780647303376],
+    [-6.891523255833944, 0.21184168748472798],
+    [-7.102460700459323, 9.000476717149114],
+    [-2.3968252988244156, 3.779707748556713],
+    [-6.386997799018056, 0.05080863099403099],
+    [-7.109254576269352, 1.6642837070732563],
+    [-2.3451297344253565, 3.0035391803887657],
+    [-6.5972111561725075, 3.040001969562802],
+    [-6.316189716692181, 4.646398824095115],
+    [-4.5131823296918405, 6.9455540296282],
+    [-2.868787733261367, 6.61076491723472],
+    [-3.742885876390639, 1.3904162397138917],
+    [-6.686295158059563, 3.216377543215616],
+    [-6.618522467269708, 1.5422205219557061],
+    [-3.8101620947990464, 4.78476406372347],
+    [-5.477312591477915, 1.1138290548257415],
+    [-5.577137252056879, 2.932129448693496],
+    [-6.1825269290788665, 1.0057305200586286],
+    [-4.5929334590320305, 4.484241457231612],
+    [-6.755494839881369, 1.6994822474062083],
+    [-6.111887603162931, 1.1196807908949133],
+    [-4.984060687003796, 4.770327047585059],
+    [-1.6005954972328684, 7.486043007474237],
+    [-6.230759286884883, 5.454677923330239],
+    [-5.566035784802056, 2.0791233720432922],
+    [-4.570872596113004, 5.59558326991144],
+    [-6.128008049611834, 5.420730769633835],
+    [-6.1740460974542195, 0.2689441746873793],
+    [-4.166434638098149, 7.399514598634491],
+    [-5.449907175110814, 6.163328393632314],
+    [-3.368197757372871, 3.4777328354067767],
+    [-5.758040927587473, 4.618550568345865],
+    [-3.8313179954635515, 4.678572349582545],
+    [-3.780085555362161, 2.0460686314659737],
+    [-7.115165986279042, 4.495751932359864],
+    [-6.208509821267748, 3.3251970198527343],
+    [-1.8285666100755282, 4.6125170113151235],
+    [-5.030325750510569, 6.213039712461235],
+    [-2.8490970998175826, 2.964246736965859],
+    [-5.946413866246816, 4.413668873728689],
+    [-1.8651740987713223, 6.574290374066997]
+  ],
+  [
+    [-5.442266459565394, 2.6519533880301194],
+    [-6.325979340608512, -1.0208145765365706],
+    [-2.8925914902925824, 4.183899632807318],
+    [-3.35154400246764, 4.020777339361688],
+    [-5.633912962740451, 2.3153095485189876],
+    [-5.6942869174348, 1.0005154734133344],
+    [0.8205676711169867, 3.9186065407237485],
+    [0.12670494943759622, 1.6025106024954867],
+    [-3.692198461023992, 4.841321021614272],
+    [-6.277522869797233, 5.231884398047791],
+    [-7.939214324176625, -0.5898451488034707],
+    [-7.7217817643502755, 0.09666665639956545],
+    [-8.98234988557283, 1.3669907114514313],
+    [-7.306963147447988, 1.521128995507013],
+    [-5.725065905835196, 3.5238973957389903],
+    [-3.925697430397561, 2.2219823731948263],
+    [-5.1121512040051496, 2.575030598028894],
+    [-2.9841269765109826, 1.7899096525209228],
+    [-4.0151874694588106, 2.5197721889258795],
+    [-4.170639349423068, 3.0157039578886775],
+    [-5.763491402053132, 1.7065018187731753],
+    [-5.466016822350317, 1.906095445590286],
+    [-6.311836958060638, 2.457875374299166],
+    [-6.077187349412629, 3.390282891458568],
+    [-6.76070649312344, 4.761301951900695],
+    [-6.290970797700695, 2.1946558924360757],
+    [-3.9595366562022476, -1.0022026007137035],
+    [-7.559080423442271, 3.38609388345377],
+    [0.4881327187774948, 4.803472398909415],
+    [-4.410745341550845, 1.4806748873468663],
+    [-7.167914508139258, 2.2698607513599414],
+    [-1.6105019693834308, 2.559956169474758],
+    [-3.3113783671043087, 3.578328102247545],
+    [-6.793660926696843, 4.75378180216736],
+    [-6.1162018430351015, 1.2901708510285865],
+    [-5.729925507791801, 3.955845278190263],
+    [-4.192585448075775, 3.2386730940412165],
+    [-5.069205785555605, 2.354635451533609],
+    [-4.192246745491474, 2.4681363228338493],
+    [-6.140934449176088, 4.840555387294058],
+    [-4.625789061895524, 6.718248223096683],
+    [-5.4097612152178325, 6.401662289008376],
+    [-6.067946589612616, 4.16163638091961],
+    [-6.086018943061033, 2.709638336493143],
+    [0.17104138062537644, 1.5396700305938578],
+    [-6.579596586311938, 3.5264011239600177],
+    [-3.786861199358991, 0.8199027458384931],
+    [-6.60102148545762, -2.835953117199468],
+    [-3.6006436785991425, 1.8580567457523007],
+    [-6.902392194109289, 0.1643762922796157],
+    [-3.875690881658151, 3.6359014013445385],
+    [-3.694248841389824, 7.199859009663729],
+    [-5.413030337920036, 4.719100418941933],
+    [-5.799224995557978, 3.9485693557229644],
+    [-3.920312167827024, 2.8556800791592303],
+    [-5.469037532709621, 3.4220001516315364],
+    [-3.9046318444041312, 5.019942386703523],
+    [-5.912390972530281, 4.7396067037372305],
+    [-4.110398915240159, 6.440549275343566],
+    [-4.841188918611229, 5.6190757094321615],
+    [-5.589595467706067, 4.331400072659832],
+    [-4.793871768620205, 0.7784862223481217],
+    [-1.312519953698499, 3.9835042467425485],
+    [-3.982362198164427, 2.833031911361662],
+    [-4.514319758694381, 4.148131050254616],
+    [-1.1630918514913797, 1.412573929309786],
+    [-6.38673836156484, 4.340809330672984],
+    [-5.689949673457782, 3.2524531786070265],
+    [-3.181535846294399, 2.464060163370492],
+    [-6.875203059765322, 2.451726276480938],
+    [-2.7938767000085196, 6.621601675402019],
+    [0.7789697208518843, 4.995256286815659],
+    [-5.952785960679945, 4.564475489603684],
+    [-4.417187545909654, 0.5699278520587809],
+    [-4.899930042661129, -1.1096501595794956],
+    [-6.592429037085607, -0.4067007422324539],
+    [-6.025370546071995, 7.347063070359512],
+    [-4.157714495845445, 5.8595729938179115],
+    [-3.9127948004142357, 3.6627758717716046],
+    [-7.104867381939021, -0.04469160555177992],
+    [-4.527177275586395, 2.4586791555618133],
+    [-0.7657923677461826, 3.6274663446411015],
+    [-5.7187814690595395, 3.835503444787418],
+    [-6.762913561121998, 2.4385488699819944],
+    [-5.866702542249721, -2.03538895256284],
+    [-5.024757109467979, -2.438400473264205],
+    [-4.3916357202143015, 0.26023912055910015],
+    [-7.255024475297331, -0.9841971213593634],
+    [-5.087797232442009, -0.09142945368736488],
+    [-6.931437391200438, 1.6500064101469871],
+    [-2.5695088918941793, 0.8885723895506092],
+    [-4.414461574856011, 1.8784781766315723],
+    [-6.175611280986017, -2.729598523879892],
+    [-6.841069631913026, -0.978761567769795],
+    [-3.709714193352075, -1.9146204435251137],
+    [-7.6931601326108705, 3.9146377411958087],
+    [-4.289504523467347, 3.54046316410932],
+    [-0.14764679016347915, 0.887510177579214],
+    [-4.10709443169354, 4.459178813180246],
+    [-2.0718583716753725, 2.7454776668761376],
+    [-7.472768437353972, 2.641757205101199],
+    [-6.663276278627029, 3.0058199963801777],
+    [-2.7821819505584746, 0.6448393434859118],
+    [-6.013953016862246, 0.10362043404076915],
+    [-2.9046148463770294, 2.0563862189035165],
+    [-3.2823379560702866, 1.956418968717121],
+    [-6.549882855572966, 1.2469138959907915],
+    [-8.324390496851503, 0.7417601000524425],
+    [-5.008837598222346, -0.06725076059795182],
+    [-3.857367482532585, 2.2199059263828542],
+    [-5.341959540334464, 0.7149325584080795],
+    [-3.7952412062715637, -0.4061813281603164],
+    [-6.195489738479369, 3.607461134766875],
+    [-3.9893695121256187, 4.4516095795531285],
+    [-6.083285534335419, 2.448105162973731],
+    [-6.325584587332166, 3.9232881363812058],
+    [-6.5905623643353906, 2.470693682700419],
+    [-6.999578188037395, 0.3433214551504553],
+    [-5.432408037204127, 6.804704941550515],
+    [-3.9586815047564445, 4.0463337297179365],
+    [-4.527936151190962, 1.6355680667392107],
+    [-6.055864980339356, 1.2431933298082487],
+    [-2.9740069618552334, 5.584747639860359],
+    [-5.344878427663803, 1.3258775644948964],
+    [-2.225891805449623, 4.0388659748091555],
+    [-4.106595953172469, 2.805645548980315],
+    [-6.164787102899933, 2.658737035264896],
+    [-4.373398981878161, 3.0927984314566954],
+    [-4.37780778846769, 4.1344789890687945],
+    [-5.1770570009301, 4.056619158008489],
+    [-4.476863332341072, 3.504028516353492],
+    [-1.6334330392566934, 3.68294994240838],
+    [-4.717244197962081, 1.0427472065120382],
+    [-3.27330679469468, 3.7752674276740845],
+    [-4.935607214631377, 4.201235183422364],
+    [-6.453451451004939, 3.820831090986928],
+    [-5.237121974057969, 3.6314630656802147],
+    [-5.223956766626955, 5.574830469034641],
+    [-5.975884051501163, 1.9668103150693241],
+    [-6.2896056624079115, 2.4027396518997697],
+    [-7.028404023978474, -4.528911648326076],
+    [-4.987090989740139, 3.919644824610227],
+    [-5.199155672915717, 1.342805813959561],
+    [-2.041092135128181, 0.5735826219782699],
+    [-0.23998883105837154, 3.4857642625933436],
+    [-4.608799593689142, 3.08118145265545],
+    [-5.323330081142968, 0.842272204764084],
+    [-1.6736399459837874, 0.7678800700296451],
+    [-5.70968423547283, 2.7968132057194217],
+    [-4.753480578490219, 0.24692370798337904],
+    [-5.858391200113093, -2.141766714009253],
+    [-6.695451162670565, 1.3597566271804657],
+    [-0.35373701622798925, 0.05929332996093417],
+    [-0.860588479266372, -0.005000719495624972],
+    [-2.345250757728366, 4.220125432504156],
+    [-6.5534439117689445, 4.136966644860536],
+    [-5.78852974949884, 0.6413940640461622],
+    [-5.244056664186228, 0.17644502245358518],
+    [-2.727275874015489, 3.209767272902181],
+    [-1.115231407912448, 5.059250822950384],
+    [-5.061068625592549, 5.121875009628374],
+    [-7.055021084737133, 6.471137527624746],
+    [-5.681542732392028, 0.9877676778676521],
+    [-2.598034474908935, 4.476000740879803],
+    [-7.810063439759219, 4.002428832848897],
+    [-7.023079733999243, 3.5713415130095867],
+    [-5.754952379431916, 2.2812066017870887],
+    [-6.647552868955556, 4.345376578632251],
+    [-6.249723419519688, 1.4997255723601153],
+    [-4.8138600332602905, 1.066841051523689],
+    [2.3009950995000086, 3.3319849537294055],
+    [-3.185671838541376, 4.596907113458567],
+    [-6.093966945489797, 0.8010445572197803],
+    [-3.4854492720673615, 1.6128089799511198],
+    [-4.480508301913872, 3.0512887287283186],
+    [-6.1683181834566785, 5.316813797237206],
+    [-2.12735575986285, 4.254242398852311],
+    [-5.715450891280016, 4.683643287677858],
+    [-5.8519030273607076, -0.1435009625536558],
+    [-6.071595021798787, -0.3614510065581218],
+    [-6.038876012093191, -0.3504312888517884],
+    [-4.150853712651289, 1.7329464528118956],
+    [-3.4741203936921727, 1.1665018071043258],
+    [-3.280085413592046, 0.9298176206865603],
+    [-6.132215092175068, -1.2267817396291125],
+    [-8.071759188537873, 1.588083705361776],
+    [-4.32935692347438, 1.1320480044725392],
+    [-3.388282053534564, 0.06936484088709038],
+    [-4.193164654124006, -1.6819252772204298],
+    [-5.104439258019562, 0.33645846283161795],
+    [-4.6690696606626005, 1.5663316988336957],
+    [-0.009107450424722163, 2.5108292919538076],
+    [-5.882676231422318, -2.6476631248309794],
+    [-6.80215490242197, -0.5971617484259082],
+    [-7.320270237469179, -0.36140037259056723],
+    [-7.246884836166712, 2.3085409022735544],
+    [-5.005941555425929, -1.769857511502262],
+    [-4.648930101556942, 0.2796828313890766],
+    [-4.689769546217338, 0.5094679963598255],
+    [-5.590510555055014, 5.820562272796877],
+    [-0.9558825388151913, 2.9171242197446103],
+    [-6.57287881721331, -0.10955305009950833],
+    [-4.7381798234929065, 0.5267100872435817],
+    [-2.459478654427421, 1.5635541740634389],
+    [-7.749844619595402, 1.3275320990690012],
+    [-6.319244437354197, 0.32673879138719153],
+    [-3.847623017800202, 5.1658235837919815],
+    [-3.0395402421760536, 5.1076757139642],
+    [-4.552502754969412, 1.3855690999057337],
+    [-6.558025235516567, 2.3088667488811936],
+    [-7.303787246240038, -0.7472769112209126],
+    [-5.795845254606498, 1.7625796680898773],
+    [-4.676779981773015, 0.1121896791270014],
+    [-6.533487192993009, 1.766063169108645],
+    [-6.872524259649909, 0.3831457130438516],
+    [-5.255538764534146, 2.6213533151728194],
+    [-5.336444980916525, 1.2695626952565497],
+    [-5.165301099568428, -0.1382110829779466],
+    [-4.525527144440245, 3.687961745475512],
+    [-2.189246188743208, 5.363721079298381],
+    [-6.258613899998846, 4.518506374159305],
+    [-5.81629410143837, 1.7268102460615944],
+    [-5.041289138500137, 3.805162079780024],
+    [-6.224244101033799, 3.8458275700999116],
+    [-5.193781443836423, 0.8010514324073443],
+    [-4.225978892503498, 3.9906439659753854],
+    [-5.599423498296696, 4.751555847492858],
+    [-3.800576531208455, 2.157058398218362],
+    [-4.809345392622072, 4.2492634754333025],
+    [-3.6868088176778877, 3.920833463788482],
+    [-4.511965265434895, 1.5718784440550269],
+    [-6.200563260530014, 3.26513483797462],
+    [-4.540704127044203, 3.0481606536593273],
+    [-1.528626031526455, 4.1269798901398715],
+    [-4.519854852877778, 3.35811229796269],
+    [-2.1329500695491324, 2.2210184814988883],
+    [-6.268624199291272, 2.929333819885912],
+    [-2.3854843781709927, 6.004902457834509]
+  ]
+];
+const cut = $('#cut');
+const cutoffs = [...new Set([...pairs.flat(2),0])].sort((a,b)=>a-b);
+cutoffs.push(Math.ceil(cutoffs.at(-1))+1);
+cut.max=cutoffs.length-1;
+cut.value=cutoffs.indexOf(0);
+const condition=controls('#toggle',1,showPairs);
+function counts(rows,threshold){
+  let rejected=0, approved=0;
+  for(const [neg,pos] of rows){
+    if(pos<threshold) rejected++;
+    if(neg>=threshold) approved++;
+  }
+  return [rows.length-rejected-approved,rejected,approved];
+}
+const optimum=pairs.map(rows=>cutoffs.reduce((best,c,i)=>{
+  const wins=counts(rows,c)[0];
+  return wins>best.wins || (wins===best.wins && Math.abs(c)<Math.abs(cutoffs[best.index])) ? {index:i,wins} : best;
+},{wins:-1,index:0}));
+const dots=Array.from({length:238},()=>document.createElement('i'));
+$('.matrix').append(...dots);
+function showPairs(){
+  const i=condition(), threshold=cutoffs[cut.value];
+  const [both,reject,accept]=counts(pairs[i],threshold);
+  $('#change').textContent=reject+' / 238';
+  $('#both').textContent=both;
+  $('#reject').textContent=reject;
+  $('#accept').textContent=accept;
+  dots.forEach((dot,j)=>dot.className=j<both?'both':j<both+reject?'reject':'accept');
+  $('#shift').textContent=threshold===0 ?
+    (i?t('Adding the skill raises joint rejections from 10 to 31. Decision accuracy falls to 92.23%.','加入可选技能后，同时拒绝两队的次数从 10 增至 31。判决准确率降至 92.23%。')
+      :t('With two skills per team, Trio rejects both teams 10 times. Decision accuracy is 96.85%.','每队只有两项技能时，Trio 同时拒绝两队 10 次。判决准确率为 96.85%。'))
+    :t('At this cutoff, both decisions are correct on '+both+' requests.','此阈值下，两队都判对的请求有 '+both+' 个。');
+  $('#cutValue').textContent=threshold.toFixed(3);
+  cut.setAttribute('aria-valuetext',threshold.toFixed(3));
+  $('#ceiling').textContent=t('Best possible with one cutoff: '+optimum[i].wins+'/238 pairs.','单一阈值最多判对 '+optimum[i].wins+'/238 对。');
+}
+cut.oninput=showPairs;
+$('#zero').onclick=()=>{cut.value=cutoffs.indexOf(0);showPairs()};
+$('#oracle').onclick=()=>{cut.value=optimum[condition()].index;showPairs()};
 
 const groups = [
-  [['全部来源',21762], ...tracks.slice(1)],
-  [['五项等权均值',1436],['Dock',240],['NearAction',480],['CrossAction',476],['早期跨行业',192],['早期相似动作',48]],
-  [['全部同题',1456],['AgentSelect',1216],['早期跨行业',192],['早期相似动作',48]]
+  [['All tracks','全部来源',21762], ...tracks.slice(1).map(([name,n])=>[name,name,n])],
+  [['Five-test mean','五项等权均值',1436],['Dock','Dock',240],['NearAction','NearAction',480],['CrossAction','CrossAction',476],['Earlier sectors','早期跨行业',192],['Close actions','早期相似动作',48]],
+  [['All matched','全部同题',1456],['AgentSelect','AgentSelect',1216],['Earlier sectors','早期跨行业',192],['Close actions','早期相似动作',48]]
 ];
-const metricNames = ['模型','准确率','正类 F1','误放行','误拒','两队均对','严格排序','中位 ms','p95 ms'];
+const metrics = [
+  ['Model','Accuracy','F1 (+)','FP','FN','Both correct','Strict rank','Median ms','p95 ms'],
+  ['模型','准确率','正类 F1','误放行','误拒','两队均对','严格排序','中位 ms','p95 ms']
+];
 const lower = [3,4,7,8];
+const englishMessages = [
+  'ModernBERT v3 leads on pooled accuracy and F1. AgentSelect and SGD make up 60.5% of decisions. Scaled rejects 656 fewer qualified teams than Trio but approves 779 more incomplete teams.',
+  'Noncausal 27B on three GPUs leads on mean accuracy. Trio beats Jev 1.16 by 14.58 points on NearAction but trails by 7.92 on Dock. The mean gap of +0.13 points (95% interval −2.40 to +2.60) does not establish equivalence.',
+  'The curated encoder leads overall. It makes 98 fewer errors than Gemini Decision 1 on AgentSelect but 19 more across the action splits. Jev 1.14 leads on earlier sectors. Jev 1.16 and Gemini Decision 1 both get 47/48 close actions right.'
+];
+const englishNotes = [
+  'Accuracy and positive F1 score individual decisions. Both correct and strict rank (positive score higher) score requests. These four metrics are percentages. FP and FN count false approvals and rejections. The v3 rerun uses BF16. These batch-one eager timings are separate from the Dock CUDA Graph tests below.',
+  'Scores are percentages. The mean weights the five unrounded test scores equally. Each model uses its original diagnostic settings. Precision and batching can affect individual decisions. We inspected Dock during development.',
+  'Scores are percentages over the same decisions for every model. AgentSelect accounts for 83.5% of the pool.'
+];
 const messages = [
   'ModernBERT v3 在七项合并的准确率和 F1 上领先。AgentSelect 和 SGD 占 60.5%，合并成绩很大程度上取决于这两项。Scaled 比 Trio 少误拒 656 次，多误放行 779 次。',
   '三卡非因果 27B 的五项平均准确率最高。Trio 在 NearAction 比 Jev 1.16 高 14.58 个百分点，在 Dock 却低 7.92 个百分点。平均差为 +0.13 个百分点，95% 区间为 −2.40 至 +2.60，不能据此判定等效。',
@@ -807,12 +1406,28 @@ const notes = [
  '数值为百分比。五项均值按各项未舍入分数分别取平均。动作诊断沿用各模型原有评测设置，精度和批量大小会影响个别判决。Dock 在开发期间查看过。',
  '数值为百分比。所有系统逐题对齐，按判决汇总。AgentSelect 占全部判决的 83.5%。'
 ];
-let family = 0, expanded = false;
-function scores() {
+let expanded = false;
+const familyIndex=controls('#sets',0,()=>{
+  expanded=false;
+  setFilters(0,0);
+});
+function setFilters(subset,metric){
+  const i=familyIndex();
+  const names=metrics[Number(zh)];
+  $('#subset').replaceChildren(...groups[i].map((g,j)=>new Option(g[Number(zh)],j)));
+  $('#sort').replaceChildren(...names.slice(1,i?3:9).map((n,j)=>new Option(t('Sort by '+n,'按'+n+'排序'),j+1)));
+  $('#subset').selectedIndex=Math.max(0,subset);
+  $('#sort').selectedIndex=Math.max(0,metric);
+  scores();
+}
+function scores(){
+  const family=familyIndex();
+  const metricNames=metrics[Number(zh)];
   const j = $('#subset').selectedIndex;
   const k = Number($('#sort').value);
   const all = family === 0;
-  const [name, n] = groups[family][j];
+  const [en,cn,n] = groups[family][j];
+  const name=t(en,cn);
   const rows = all ? [...benchmark[j]] : (family === 1 ? actions : go).map(row => [row[0],...row[j+1]]);
   rows.sort((a,b) => (lower.includes(k) ? 1 : -1) * (a[k]-b[k]));
   const cols = metricNames.slice(0,rows[0].length).map((_,i)=>i);
@@ -821,7 +1436,7 @@ function scores() {
   $('#scores thead').innerHTML = '<tr>'+header.join('')+'</tr>';
   $('#scores tbody').innerHTML = rows.slice(0,expanded ? rows.length : 7).map((r,i) => {
     const cells = cols.map(c=>{
-      if (!c) return '<td><small>'+String(i+1).padStart(2,'0')+'</small>'+r[c]+'</td>';
+      if (!c) return '<td><small>'+String(i+1).padStart(2,'0')+'</small>'+modelName(r[c])+'</td>';
       const value = c===3 || c===4 ? r[c].toLocaleString('en-US') : r[c].toFixed(2);
       if (c!==k || lower.includes(c)) return '<td>'+value+'</td>';
       return '<td><div class="cell"><i class="meter" style="--value:'+r[c]+'%"></i><b>'+value+'</b></div></td>';
@@ -829,19 +1444,13 @@ function scores() {
     return '<tr class="'+(r[k]===rows[0][k]?'winner':'')+'">'+cells.join('')+'</tr>';
   }).join('');
   $('.results .scroll').scrollLeft=0;
-  $('#scope').textContent = name+'　·　'+n.toLocaleString('en-US')+' 次判决　·　'+rows.length+' 种配置　·　'+metricNames[k]+(lower.includes(k)?'从低到高':'从高到低');
-  $('.more').textContent = expanded ? '收起表格 ↑' : '展开全部 '+rows.length+' 种配置 ↓';
+  const count=n.toLocaleString('en-US');
+  $('#scope').textContent=name+' · '+count+t(' decisions · ',' 次判决 · ')+rows.length+t(' configurations · ',' 种配置 · ')+metricNames[k]+(lower.includes(k)?' ↑':' ↓');
+  $('.more').textContent=expanded ? t('Collapse table ↑','收起表格 ↑') : t('Show all '+rows.length+' configurations ↓','展开全部 '+rows.length+' 种配置 ↓');
   $('.more').setAttribute('aria-expanded',String(expanded));
-  $('#caption').textContent=notes[family];
-  $('#interpret').textContent='整组结论　'+messages[family];
+  $('#caption').textContent=t(englishNotes,notes)[family];
+  $('#interpret').textContent=t('Overall · ','整组结论　')+t(englishMessages,messages)[family];
 }
-controls('#sets',0,i=>{
-  family=i;
-  expanded=false;
-  $('#subset').replaceChildren(...groups[i].map(([name],j)=>new Option(name,j)));
-  $('#sort').replaceChildren(...metricNames.slice(1,i?3:9).map((name,j)=>new Option('按'+name+'排序',j+1)));
-  scores();
-});
 $('#subset').onchange=scores;
 $('#sort').onchange=scores;
 $('.more').onclick=()=>{
@@ -855,26 +1464,32 @@ const plans = [
   ['Expanded 0.8B','一次前向计算。五项动作平均准确率 89.91%，早期相似动作答对 46/48。早期跨行业仅 87.50%，低于 Trio 和 Jev 1.16 的 94.79%。这是事后分场景建议，预设开发目标选出的是 Scaled。需支持 BF16 的 CUDA，输入上限 512 个 token。','README.zh-CN.md#single-model','运行 0.8B'],
   ['Trio','NearAction 准确率 93.75%，Dock 比精选版少误放行 20 次。代价是三次模型计算、额外权重和 106.93 ms 的 Dock 本地中位耗时。需要 BF16 CUDA。若预算有限，Duo 的中位耗时为 13.55 ms，少误放行 13 次。','agentdecision/frontier/README.md#serve-duo-or-trio','部署 Duo 或 Trio']
 ];
-controls('.choices',0,i=>{
-  const [name,desc,path,label]=plans[i];
+const englishPlans = [
+  ['ModernBERT (curated)','Local median 3.58 ms and p95 3.69 ms on short Dock inputs. On the matched Go set, accuracy is 82.83% and F1 is 82.90%. Supports CPU and CUDA. Timings are GPU only. The encoder takes up to 224 tokens.','README.md#run-the-judge','Run the curated API'],
+  ['ModernBERT v3','With 76.35% accuracy and 75.71% F1 across seven tracks, v3 is a useful baseline for mixed requests. Check false approvals separately if similar actions are common.','agentdecision/README.md#run-the-judge','Run v3'],
+  ['Expanded 0.8B','One forward pass. Mean action accuracy is 89.91%, with 46/48 close actions correct. On earlier sectors it scores 87.50%, behind Trio and Jev 1.16 at 94.79%. This recommendation uses test results. The prespecified development objective selected Scaled. Requires BF16 CUDA and at most 512 input tokens.','README.md#single-model','Run 0.8B'],
+  ['Trio','Trio scores 93.75% accuracy on NearAction and makes 20 fewer false approvals than the curated encoder on Dock. It needs three model passes, extra weights and BF16 CUDA. Its Dock median is 106.93 ms. Duo takes 13.55 ms and avoids 13 false approvals relative to the encoder.','agentdecision/frontier/README.md#serve-duo-or-trio','Deploy Duo or Trio']
+];
+const plan=controls('.choices',0,showPlan);
+function showPlan(){
+  const [name,desc,path,label]=t(englishPlans,plans)[plan()];
   $('#pick h3').textContent=name;
   $('#pick p').textContent=desc;
   $('#pick a').href='https://github.com/ruoye123456/agent-discovery-transfer/blob/main/'+path;
   $('#pick a').textContent=label+' ↗';
-});
-$('#latency tbody').innerHTML=speed.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('');
+}
 function cost(){
   const ratio=Number($('#ratio').value), limit=Number($('#limit').value) || Infinity;
   $('#factor').textContent=ratio+' ×';
   const rows=errors.map(([fp,fn],i)=>{
-    const name=['精选版','Expanded','Scaled','Duo','Trio','d1-2B'][i];
+    const name=[t('Curated','精选版'),'Expanded','Scaled','Duo','Trio','d1-2B'][i];
     const p95=Number(speed[i][1].split(' / ')[1]);
     return {name,fp,fn,p95,total:fp*ratio+fn};
   });
   const valid=rows.filter(r=>r.p95<=limit);
   const low=Math.min(...valid.map(r=>r.total));
-  const best=valid.filter(r=>r.total===low).map(r=>r.name).join('、');
-  $('#best').textContent='符合预算的有 '+valid.length+' 种。'+best+' 的错误成本最低，为 '+low+' 分。';
+  const best=valid.filter(r=>r.total===low).map(r=>r.name).join(t(", ","、"));
+  $('#best').textContent=t(valid.length+' within budget. Lowest error cost for '+best+' ('+low+' units).','符合预算的有 '+valid.length+' 种。'+best+' 的错误成本最低，为 '+low+' 分。');
   $('#costs').innerHTML=rows.map(r=>{
     const style=r.p95>limit?'dim':r.total===low?'winner':'';
     return '<tr class="'+style+'"><td>'+[r.name,r.fp,r.fn,r.p95.toFixed(2),r.total].join('</td><td>')+'</td></tr>';
@@ -882,7 +1497,38 @@ function cost(){
 }
 $('#ratio').oninput=cost;
 $('#limit').onchange=cost;
-cost();
+function translate(){
+  document.documentElement.lang=t('en','zh-CN');
+  document.title=t(englishTitle,'AgentDecision · 这支智能体团队能完成任务吗？');
+  description.content=t(englishDescription,description.dataset.cn);
+  translations.forEach(([node,en])=>node.textContent=t(en,node.dataset.zh));
+  labels.forEach(([node,en])=>node.setAttribute('aria-label',t(en,node.dataset.label)));
+  $('#language').textContent=t('中文','English');
+  $('#language').lang=t('zh-CN','en');
+  $('#language').setAttribute('aria-label',t('切换为中文','Switch to English'));
+  $('#local').href='https://github.com/ruoye123456/agent-discovery-transfer/blob/main/'+t('README.md','README.zh-CN.md')+'#run-the-judge';
+  $('#latency tbody').innerHTML=speed.map(r=>'<tr><td>'+r.map(modelName).join('</td><td>')+'</td></tr>').join('');
+  showTeam();
+  showPairs();
+  showPlan();
+  cost();
+  setFilters($('#subset').selectedIndex, $('#sort').selectedIndex);
+}
+$('#language').onclick=()=>{
+  const sections=[...document.querySelectorAll('main > div,main > section,footer')];
+  const anchor=sections.filter(el=>el.getBoundingClientRect().top<=100).pop();
+  const y=anchor?.getBoundingClientRect().top;
+  const scrolls=[...document.querySelectorAll('.scroll')].map(el=>el.scrollLeft);
+  zh=!zh;
+  translate();
+  const url=new URL(location.href);
+  if(zh) url.searchParams.set('lang','zh'); else url.searchParams.delete('lang');
+  if(location.protocol!=='file:') history.replaceState(null,'',url);
+  document.querySelectorAll('.scroll').forEach((el,i)=>el.scrollLeft=scrolls[i]);
+  if(anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'});
+  mark();
+};
+translate();
 const menu=$('.menu');
 function toggleMenu(open) {
   $('.nav').classList.toggle('open',open);

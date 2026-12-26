@@ -55,6 +55,7 @@ def tables():
                 *[percent(data[s, r["model"]]["accuracy"]) for s in SPLITS[:5]],
             ]
             for r in read("development.csv")
+            if r["model"] != "modern-trap"
         ],
     )
     differences = {

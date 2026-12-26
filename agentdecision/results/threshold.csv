@@ -1,0 +1,17 @@
+model,sample,requests,strict_wins,both_fixed,both_ceiling,max_net_gain,strict_wins_minus_ceiling,subset_both,subset_minus_ceiling_drop_one_min,subset_minus_ceiling_drop_one_max
+v3,all,10881,8933,6350,6396,46,2537,,,
+v3,1,6880,5217,3682,3729,47,1488,,,
+v3,2+,4001,3716,2668,2684,16,1032,,,
+v3,AgentSelect,3546,3315,2413,2422,9,893,,,
+v3,AgentSearchBench,2411,1077,318,374,56,703,,,
+v3,LiveMCPBench,66,50,9,17,8,33,,,
+v3,BFCL,1235,1170,882,923,41,247,,,
+v3,ToolRet,345,299,162,171,9,128,,,
+v3,SGD,3040,2789,2353,2415,62,374,,,
+v3,CrossAction,238,233,213,214,1,19,,,
+Trio,Dock-2,120,118,86,86,0,32,,,
+Trio,Dock-3,120,117,74,78,4,39,85,4,9
+Trio,NearAction-2,240,236,210,211,1,25,,,
+Trio,NearAction-3,240,237,188,192,4,45,190,-7,2
+Trio,CrossAction-2,238,238,223,223,0,15,,,
+Trio,CrossAction-3,238,238,201,214,13,24,219,1,6
