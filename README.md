@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Paper](paper/main.pdf) · [Quick start](#run-the-judge) · [Models](#which-model-should-i-use) · [Benchmark](#what-is-in-agentdecision) · [Go results](#head-to-head-with-opencode-go) · [Adapters](agentdecision/frontier/artifacts/)
+[Interactive report (中文)](https://ruoye123456.github.io/agent-discovery-transfer/) · [Paper](paper/main.pdf) · [Quick start](#run-the-judge) · [Models](#which-model-should-i-use) · [Benchmark](#what-is-in-agentdecision) · [Go results](#head-to-head-with-opencode-go) · [Adapters](agentdecision/frontier/artifacts/)
 
 **AgentDecision** tests whether a team has the skills to complete every step of a task. Our local models take a request and a skill list and return `true` or `false`.
 
@@ -30,7 +30,7 @@ Even a perfect ranking can leave the job unassigned. After both teams gained an 
 * **Best overall on the benchmark.** [ModernBERT v3](agentdecision/#run-the-judge) led all 18 configurations on 21,762 decisions across seven tracks (76.35% accuracy, 75.71% F1).
 * **Similar actions on a single 0.8B model.** [Expanded](#single-model) and Scaled both got 46/48 close actions right, versus 38/48 for the curated encoder. Expanded led Scaled on mean accuracy across five action tests (89.91% vs. 89.05%).
 
-[Results by dataset](agentdecision/single/results/full.md) · [Five action tests](agentdecision/single/results/diagnostics.md) · [Methods and uncertainty](paper/main.pdf#page=12)
+[Compare error costs and latency budgets](https://ruoye123456.github.io/agent-discovery-transfer/#deploy) · [Results by dataset](agentdecision/single/results/full.md) · [Five action tests](agentdecision/single/results/diagnostics.md) · [Methods and uncertainty](paper/main.pdf#page=12)
 
 ### Speed and quality at a glance
 
@@ -134,7 +134,9 @@ On this CrossAction example Expanded returned `true`, while Scaled incorrectly r
 
 ## What is in AgentDecision?
 
-The benchmark pairs each of **10,881 requests** with two equally sized teams. One meets the source’s criterion and the other fails it. Each team gets a separate decision, giving **21,762 decisions** in all. Only AgentSearchBench uses observed runs. A positive label on the other tracks does not guarantee execution.
+Each of **10,881 requests** comes with two skill lists that differ by one entry. One meets the source’s criterion and the other fails it. We judge the lists separately for **21,762 decisions**. A deterministic rule using only the task or list size scores exactly 50%. Only AgentSearchBench uses observed runs. A positive label on the other tracks does not guarantee execution.
+
+**What does ranking miss?** Of the 4,001 requests with multiple entries per list, the original ModernBERT v3 ranked the positive team higher 3,716 times but judged both teams correctly only 2,668 times. That leaves **1,048 correct rankings** where the judge accepted both teams or rejected both. [Counts by source](agentdecision/results/by_skill_count.csv) · [Reproduce the gap](paper/README.md#reproduce-the-ranking-gap-in-appendix-a)
 
 | Source | Decisions | What counts as a positive | Original v3 Acc. / F1 (%) |
 |---|---:|---|---:|
@@ -210,11 +212,13 @@ Do not add the sample sizes. CrossAction contributes the same 476 decisions to b
 
 ## How the local judges are trained
 
-We pair two requests with two teams, as in the rail example. A rule that sees only the task or only the team gets exactly two of four decisions right.
+In our crossed examples, two requests share the same two teams, as in the rail example. A rule that sees only the task or only the team gets exactly two of four decisions right. On CrossAction, the number of blocks with all four decisions correct rose from 68/119 for v2 to 97/119 for v3. The gain in individual accuracy was 10.29 points ([95% interval across 12 sectors](agentdecision/results/intervals.csv) +6.30 to +14.92).
+
+We pursued two goals. Duo and Trio combine different models to reduce false approvals on similar actions. Our 0.8B models try to distinguish those actions in one forward pass while retaining accuracy on other tasks.
 
 ### What did the 0.8B model learn?
 
-We adapted Kev 0.8B to score a team in one pass. Training on similar actions alone gave 59.82% accuracy across the seven tracks. Mixing in AgentSelect and SGD requests raised it to 70.99%. Allowing full attention layers to read in both directions brought it to 72.19%.
+We froze Kev’s binary readout and trained rank-8 adapters in its last nine layers. Training on similar actions alone gave 59.82% accuracy across the seven tracks. From that checkpoint we mixed in AgentSelect and SGD requests. With the same training mix, causal attention reached 70.99% and bidirectional full-attention layers reached 72.19%. Expanded and Scaled continued from the bidirectional branch with more requests and a loss that gives extra weight to the harder decision in a pair.
 
 | Checkpoint | All 21,762 · Acc / F1 (%) | Five-test mean · Acc / F1 (%) |
 |---|---:|---:|

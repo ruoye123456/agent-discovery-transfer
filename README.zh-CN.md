@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[论文](paper/main.pdf) · [快速开始](#run-the-judge) · [模型选择](#选哪个模型) · [评测基准](#what-is-in-agentdecision) · [Go 同题对比](#head-to-head-with-opencode-go) · [适配器](agentdecision/frontier/artifacts/)
+[交互研究报告](https://ruoye123456.github.io/agent-discovery-transfer/) · [论文](paper/main.pdf) · [快速开始](#run-the-judge) · [模型选择](#选哪个模型) · [评测基准](#what-is-in-agentdecision) · [Go 同题对比](#head-to-head-with-opencode-go) · [适配器](agentdecision/frontier/artifacts/)
 
 **AgentDecision** 提供一套评测基准和可本地运行的模型。输入任务描述和团队的技能清单，模型判断这支团队能否完成每一步，只返回 `true` 或 `false`。
 
@@ -28,7 +28,7 @@
 * **看综合成绩，选 [ModernBERT v3](agentdecision/#run-the-judge)。** 在七个数据集的 21,762 次判决中，它的准确率（76.35%）和 F1（75.71%）均排在 18 种配置之首。
 * **用一个 0.8B 模型区分相似动作，选 [Expanded](#single-model)。** 48 次相似动作判决中，Expanded 和 Scaled 都答对 46 次，精选版答对 38 次。看五项动作测试的平均准确率，Expanded 略高（89.91% 对 89.05%）。
 
-[各数据集的成绩与速度](agentdecision/single/results/full.md) · [五项动作测试](agentdecision/single/results/diagnostics.md) · [论文方法和置信区间](paper/main.pdf#page=12)
+[按误判成本和时延预算选模型](https://ruoye123456.github.io/agent-discovery-transfer/#deploy) · [各数据集的成绩与速度](agentdecision/single/results/full.md) · [五项动作测试](agentdecision/single/results/diagnostics.md) · [论文方法和置信区间](paper/main.pdf#page=12)
 
 ### 速度与质量总览
 
@@ -135,7 +135,9 @@ echo '{"task":"Find the hazardous cargo load moving this week and block it from 
 
 ## AgentDecision 包含哪些数据？
 
-基准包含 **10,881 个请求**。每个请求配两个规模相同的团队，按数据源的标准，一个合格，一个不合格。模型每次只看一个团队，共做 **21,762 次判决**。只有 AgentSearchBench 的标签来自实际执行记录。其他数据集的正例不保证实际执行成功。
+基准包含 **10,881 个请求**。每个请求配两份等长的技能清单，只替换一个条目。按数据源的标准，一份合格，一份不合格。模型每次只看一份，共做 **21,762 次判决**。只根据任务或条目数作固定判断，准确率恰好是 50%。只有 AgentSearchBench 的标签来自实际执行记录。其他数据集的正例不保证实际执行成功。
+
+**只看排序会漏掉什么？** 在每份清单包含多项技能的 4,001 个请求中，原版 ModernBERT v3 有 3,716 次把合格团队排在前面，却只有 2,668 次把两队都判对。剩下 **1,048 次**虽然排对了，模型却把两队一起放行或一起拒绝。[分组计数](agentdecision/results/by_skill_count.csv) · [复算方法](paper/README.md#reproduce-the-ranking-gap-in-appendix-a)
 
 | 数据来源 | 判决次数 | 怎样算合格 | 原始 v3 准确率 / F1（%） |
 |---|---:|---|---:|
@@ -213,11 +215,13 @@ Trio 和 Jev 1.16 的平均准确率只差 **0.13 个百分点**。拆开看，T
 
 ## 本地判决模型如何训练？
 
-训练样本和铁路示例一样，用两项任务搭配两支团队。只看任务或只看团队，四次判决只能答对两次。
+在交叉配对样本中，两项任务共用两支团队，和铁路示例一样。只看任务或只看团队，四次判决只能答对两次。CrossAction 的 119 组测试中，四次全对的组数从 v2 的 68 组增至 v3 的 97 组。逐条准确率提升 10.29 个百分点（[按 12 个行业重采样的 95% 区间](agentdecision/results/intervals.csv)为 +6.30 至 +14.92）。
+
+后续训练分两条路线。Duo 和 Trio 组合不同模型，目标是减少相似动作上的误放行。0.8B 单体模型则希望只用一次前向计算就分清这些动作，同时保持其他任务的准确率。
 
 ### 0.8B 模型学到了什么？
 
-我们在 Kev 0.8B 上微调，模型只需一次前向计算就能判断一个团队。只用相似动作样本训练时，七个数据集合计准确率为 59.82%。加入 AgentSelect 和 SGD 的训练请求后，准确率升至 70.99%。再让全注意力层双向读取上下文，准确率达到 72.19%。
+我们冻结 Kev 的二元读出头，只训练最后九层的秩 8 适配器。只用相似动作训练时，七项合并准确率为 59.82%。从这个检查点出发，混入相同的 AgentSelect 和 SGD 训练请求，因果版达到 70.99%，全注意力层改为双向的版本达到 72.19%。Expanded 和 Scaled 沿双向路线继续增加训练请求，并让损失函数给每对样本中更难判的一侧更大权重。
 
 | 模型 | 全部 21,762 次 · 准确率 / F1（%） | 五项动作平均 · 准确率 / F1（%） |
 |---|---:|---:|
